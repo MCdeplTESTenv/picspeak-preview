@@ -486,7 +486,9 @@
     let rows = Math.max(1, page.grid.rows || 1, ...placed.map((n) => Number(n.dataset.row) + 1));
     // In modifica la tessera "+" occupa la prima casella libera: se la griglia è piena serve una riga in più
     if (el.grid.querySelector('.add-cell') && placed.length >= rows * cols && !data.hasFixedRows(page)) rows += 1;
-    const cellH = Math.max(minSide, (metrics.height - metrics.gap * (rows - 1)) / rows);
+    // L'altezza resta almeno quella comoda in ogni caso (se non entra, la pagina scorre): «Rispetta la griglia»
+    // riguarda solo la larghezza delle colonne
+    const cellH = Math.max(ZOOM.minTile, (metrics.height - metrics.gap * (rows - 1)) / rows);
     return { cols, rows, cellW, cellH };
   }
 
