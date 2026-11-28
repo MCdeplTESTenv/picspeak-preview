@@ -391,12 +391,19 @@
           }));
         if (draft.gridMode === 'general') {
           gridBox.append(el('small', 'editor-hint', t('editorGridGeneralHint').replace('{grid}', () => describe(draft.general))));
-          return;
+        } else {
+          boardsUi.gridControls(gridBox, { ...draft.layout, suggestedRows: folderPage.grid.rows }, (next) => {
+            draft.layout = next;
+            renderGrid();
+          }, { withHelp: false, count: folderPage.cells.length });
         }
-        boardsUi.gridControls(gridBox, { ...draft.layout, suggestedRows: folderPage.grid.rows }, (next) => {
-          draft.layout = next;
-          renderGrid();
-        }, { withHelp: false, count: folderPage.cells.length });
+        // Griglia fissa: come si comporta su schermi stretti (scelta generale, qui solo da leggere)
+        const effective = draft.gridMode === 'general' ? draft.general : draft.layout;
+        if (effective && effective.fixed) {
+          const keep = document.documentElement.dataset.narrowGrid === 'keep';
+          gridBox.append(el('small', 'editor-hint editor-narrow-hint',
+            t('editorGridNarrowHint').replace('{value}', () => t(keep ? 'valNarrowKeep' : 'valNarrowFit'))));
+        }
       };
       data.gridDefault().then((general) => {
         draft.general = general;
