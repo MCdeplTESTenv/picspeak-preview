@@ -524,6 +524,22 @@ a.link-btn { display: inline-flex; align-items: center; justify-content: center;
 .settings-section h3 { margin: 0; font-size: 20px; }
 .settings-section h4 { margin: 8px 0 0; font-size: 17px; }
 .settings-help { margin: 0; color: var(--text-muted); line-height: 1.45; }
+.guide-link {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--focus);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.pin-dialog.is-wide { width: min(96vw, 900px); }
+.guide-dialog { padding: 16px; }
+.guide-frame { width: 100%; height: min(68vh, 900px); border: 1px solid var(--border); border-radius: 8px; background: #fff; }
 .settings-list { margin: 0; padding-left: 22px; line-height: 1.5; }
 .settings-list li + li { margin-top: 4px; }
 

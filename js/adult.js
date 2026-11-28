@@ -356,6 +356,45 @@
     window.location.assign('guida.html');
   }
 
+  // Sezione della guida che spiega una sezione delle impostazioni (titolo della sezione → àncora in guida.html).
+  // Il testo sotto la voce resta di una frase: i dettagli si leggono qui, senza uscire dalle impostazioni.
+  const GUIDE_TOPICS = {
+    secTplTitle: 'schede-pronte', secMyTplTitle: 'modelli', secObfTitle: 'altre-app', secLayoutTitle: 'posizioni',
+    secLegendTitle: 'colori', secPrintTitle: 'stampa', secProfilesTitle: 'profili', secInstallTitle: 'installare',
+    secKeepOpenTitle: 'accesso-guidato', secVoiceTitle: 'voce', secSecurityTitle: 'pin', secPrivateTitle: 'pin-privacy',
+    secKeepDataTitle: 'conservazione', secSuggestTitle: 'previsione', secHabitsTitle: 'previsione',
+    habitsFileTitle: 'previsione', ctxTitle: 'contesti', ctxBuiltinTitle: 'contesti-pronti', secColorsTitle: 'aspetto',
+    secQuickTitle: 'pulsanti-rapidi', secTouchTitle: 'tocco', secSentenceOptTitle: 'frase', secBackupLocalTitle: 'backup',
+    secFolderTitle: 'backup-cartella', secBackupOnlineTitle: 'backup-online', secBackupRestoreTitle: 'ripristino',
+    secSourcesOnlineTitle: 'simboli',
+  };
+
+  // La guida si apre in una finestra sopra le impostazioni: chiudendola si torna dove si era
+  function openGuideTopic(anchor) {
+    el.dialog.classList.add('is-wide');
+    runPanelDialog({
+      title: t('secGuideTitle'),
+      className: 'guide-dialog',
+      build: () => {
+        const frame = document.createElement('iframe');
+        frame.className = 'guide-frame';
+        frame.title = t('secGuideTitle');
+        frame.src = `guida.html#${encodeURIComponent(anchor)}`;
+        return frame;
+      },
+    }).then(() => el.dialog.classList.remove('is-wide'));
+  }
+
+  function guideLink(anchor) {
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'guide-link';
+    link.textContent = `${t('guideLink')} ›`;
+    link.setAttribute('aria-label', t('guideLinkLabel'));
+    link.addEventListener('click', () => openGuideTopic(anchor));
+    return link;
+  }
+
   // ---------- Flussi del PIN ----------
   // store: archivio del PIN (quello delle impostazioni, oppure security.privatePin per la previsione);
   // texts: titolo e spiegazione propri della creazione
@@ -806,6 +845,7 @@
       help.textContent = t(helpKey);
       wrap.append(help);
     }
+    if (GUIDE_TOPICS[titleKey]) wrap.append(guideLink(GUIDE_TOPICS[titleKey]));
     currentPanel.append(wrap);
     return wrap;
   }
@@ -1155,7 +1195,7 @@
 
   function renderOnlineSection() {
     const wrap = section('secOnlineTitle', 'secOnlineHelp');
-    wrap.append(settingRow('optOnlineSearch', 'optOnlineSearchHelp', segmented(ONLINE_SEARCH_VALUES, onlineSearch, async (value) => {
+    wrap.append(settingRow('optOnlineSearch', `optOnlineSearchHelp_${onlineSearch}`, segmented(ONLINE_SEARCH_VALUES, onlineSearch, async (value) => {
       onlineSearch = value;
       await storage.set('onlineSearch', value);
       renderSettings();

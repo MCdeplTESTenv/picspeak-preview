@@ -5,6 +5,21 @@
  * Senza JavaScript ricerca e pulsante restano nascosti; restano indice, indice delle parole e Ctrl+P.
  */
 (() => {
+  // Aperta dentro PicSpeak (finestra sopra le impostazioni): niente «Torna a PicSpeak», ricerca e stampa
+  if (window.top !== window.self) {
+    document.documentElement.classList.add('is-embedded');
+    // Senza la barra in alto la sezione chiesta va portata in cima, quando la pagina ha preso le misure finali
+    window.addEventListener('load', () => {
+      let target = null;
+      try {
+        target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      } catch (error) {
+        // Àncora scritta male: la pagina resta in cima
+      }
+      if (target) target.scrollIntoView();
+    });
+  }
+
   const box = document.getElementById('guide-search');
   const input = document.getElementById('guide-search-input');
   const status = document.getElementById('guide-search-status');

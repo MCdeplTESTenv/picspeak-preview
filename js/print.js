@@ -134,7 +134,7 @@
     wrap.append(ui.settingRow('optPrintWhich', null, ui.segmented(
       [['page', 'valPrintPage'], ['all', 'valPrintAll']], options.which, (value) => save({ which: value }),
     )));
-    wrap.append(ui.settingRow('optPrintSize', 'optPrintSizeHelp', ui.segmented(
+    wrap.append(ui.settingRow('optPrintSize', options.size === 'fit' ? 'optPrintSizeHelp_fit' : 'optPrintSizeHelp_cm', ui.segmented(
       [['fit', 'valPrintFit'], ['3', 'valCm3'], ['4', 'valCm4'], ['5', 'valCm5']], options.size, (value) => save({ size: value }),
     )));
     const page = data.page(app.pageId) || data.page(data.homePageId);

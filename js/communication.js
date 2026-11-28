@@ -145,9 +145,11 @@
 
   // ---------- Impostazioni ----------
 
+  // helpKey: chiave fissa, oppure una funzione che dà la spiegazione della scelta attiva
   function seg(key, values, labelKey, helpKey, wrap) {
     const current = String(settings[key]);
-    wrap.append(ui.settingRow(labelKey, helpKey, ui.segmented(
+    const help = typeof helpKey === 'function' ? helpKey(current) : helpKey;
+    wrap.append(ui.settingRow(labelKey, help, ui.segmented(
       values.map(([v, k]) => [String(v), k]), current,
       (value) => {
         const original = values.find(([v]) => String(v) === value);
@@ -158,7 +160,7 @@
 
   function renderTouchSection() {
     const wrap = ui.section('secTouchTitle', 'secTouchHelp');
-    seg('activation', [['release', 'valOnRelease'], ['press', 'valOnPress']], 'optActivation', 'optActivationHelp', wrap);
+    seg('activation', [['release', 'valOnRelease'], ['press', 'valOnPress']], 'optActivation', (v) => `optActivationHelp_${v}`, wrap);
     seg('holdMs', [[0, 'valNo'], [300, 'valSec03'], [600, 'valSec06'], [1000, 'valSec1'], [1500, 'valSec15']],
       'optHold', 'optHoldHelp', wrap);
     seg('repeatMs', [[0, 'valNo'], [500, 'valSec05'], [1000, 'valSec1'], [2000, 'valSec2']],
@@ -167,7 +169,7 @@
 
   function renderSentenceSection() {
     const wrap = ui.section('secSentenceOptTitle', 'secSentenceOptHelp');
-    seg('speakWords', [['each', 'valEachWord'], ['sentence', 'valOnlySentence']], 'optSpeakWords', 'optSpeakWordsHelp', wrap);
+    seg('speakWords', [['each', 'valEachWord'], ['sentence', 'valOnlySentence']], 'optSpeakWords', (v) => `optSpeakWordsHelp_${v}`, wrap);
     seg('clearAfter', [[false, 'valNo'], [true, 'valYes']], 'optClearAfter', 'optClearAfterHelp', wrap);
     seg('autoHome', [[false, 'valNo'], [true, 'valYes']], 'optAutoHome', 'optAutoHomeHelp', wrap);
     renderFolderNames(wrap);

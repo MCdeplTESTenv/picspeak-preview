@@ -727,7 +727,7 @@
     }
     // Aggiornamento automatico o manuale (si parte da manuale): vale per questo profilo su questo dispositivo
     const auto = cloud.isAuto();
-    wrap.append(ui.settingRow('cloudAuto', 'cloudAutoHelp', ui.segmented(
+    wrap.append(ui.settingRow('cloudAuto', auto ? 'cloudAutoHelp_auto' : 'cloudAutoHelp_manual', ui.segmented(
       [['manual', 'valCloudManual'], ['auto', 'valCloudAuto']], auto ? 'auto' : 'manual',
       async (value) => {
         if ((value === 'auto') === auto) return;

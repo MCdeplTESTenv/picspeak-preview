@@ -525,7 +525,7 @@
   }
 
   function renderSource(wrap) {
-    wrap.append(ui.settingRow('ctxSource', 'ctxSourceHelp', ui.segmented(
+    wrap.append(ui.settingRow('ctxSource', `ctxSourceHelp_${draft.sourceMode}`, ui.segmented(
       [['rule', 'ctxSourceRule'], ['range', 'ctxSourceRange']], draft.sourceMode,
       (value) => { draft.sourceMode = value; refresh(); },
     )));
@@ -723,7 +723,7 @@
 
     const when = ui.section('ctxWhenTitle', 'ctxWhenHelp', { open: true });
     renderWhen(when);
-    when.append(ui.settingRow('ctxMode', 'ctxModeHelp', ui.segmented(
+    when.append(ui.settingRow('ctxMode', `ctxModeHelp_${draft.mode}`, ui.segmented(
       [['auto', 'ctxModeAuto'], ['on', 'ctxModeOn'], ['off', 'ctxModeOff']], draft.mode,
       (value) => { draft.mode = value; refresh(); },
     )));
