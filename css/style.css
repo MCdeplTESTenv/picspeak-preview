@@ -1733,6 +1733,9 @@ body:not(.mode-adult) .grid-full-note { display: none; }
   background: transparent;
   cursor: pointer;
 }
+/* Ogni casella libera aggiunge una tessera lì: «+» ben visibile (la scritta «Aggiungi» solo sulla prima, la tessera «+») */
+.grid-slot { color: var(--text-muted); }
+.grid-slot::after { content: '+'; font-size: clamp(32px, calc(var(--cell-size, 110px) * 0.4), 72px); font-weight: 300; line-height: 1; }
 .grid-slot:hover { border-color: #9aa1ab; }
 /* Spazio vuoto bloccato (cella «empty»): il bambino vede solo un buco; in modifica tratteggiato con il lucchetto */
 .symbol-cell.is-empty-cell { visibility: hidden; }

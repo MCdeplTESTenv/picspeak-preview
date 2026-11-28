@@ -128,6 +128,17 @@
     dialog.replaceChildren();
   }
 
+  // Prima casella libera della griglia con righe fisse, in ordine di lettura: è quella della tessera «+»
+  function firstFreeSlot(page) {
+    const used = new Set(page.cells.map((c) => `${c.row}:${c.col}`));
+    for (let row = 0; row < page.grid.rows; row += 1) {
+      for (let col = 0; col < page.grid.cols; col += 1) {
+        if (!used.has(`${row}:${col}`)) return { row, col };
+      }
+    }
+    return null;
+  }
+
   function openEditor({ pageId, cell, isNew, slot }) {
     const draft = {
       kind: cell ? cell.kind : 'symbol',
@@ -187,6 +198,28 @@
         window.PicSpeak.bulkAdd.open(pageId);
       }, 'editor-bulk-btn'));
       form.append(bulkRow);
+    }
+
+    // Tessera nuova dal «+» in una griglia con righe fisse: la casella del «+» si può anche lasciare vuota
+    // (come dalle caselle tratteggiate); il «+» passa alla casella libera successiva, le tessere restano ferme
+    const plusPage = isNew ? data.page(pageId) : null;
+    const plusSlot = plusPage && data.hasFixedRows(plusPage) ? (slot || firstFreeSlot(plusPage)) : null;
+    if (plusSlot) {
+      const emptyRow = el('div', 'editor-actions-row editor-empty-slot');
+      emptyRow.append(actionButton(t('slotLock'), async () => {
+        const started = labelInput.value.trim() || speakInput.value.trim() || draft.pending || draft.newImageBlob
+          || draft.imageId;
+        const ui = window.PicSpeak.settingsUi;
+        if (started && ui && !(await ui.runDialog({
+          title: t('slotLockDiscardTitle'), help: t('slotLockDiscardHelp'),
+          primary: t('slotLock'), secondary: t('cancel'),
+        }))) return;
+        if (app.mode !== 'adult') return;
+        await data.setEmptySlot(pageId, plusSlot.row, plusSlot.col, true);
+        close();
+        app.renderGrid();
+      }));
+      form.append(emptyRow, el('small', 'editor-hint', t('slotLockPlusHelp')));
     }
 
     const labelInput = textInput(draft.label, MAX_LABEL);

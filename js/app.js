@@ -194,7 +194,7 @@
         for (let col = 0; col < page.grid.cols; col += 1) {
           if (used.has(`${row}:${col}`)) continue;
           if (first) { first = false; continue; }
-          // Toccandola: aggiungere una tessera proprio lì o bloccare lo spazio vuoto (emptySlotChoice)
+          // Toccandola si aggiunge una tessera proprio lì (dalla stessa finestra si può anche bloccare lo spazio vuoto)
           const slot = document.createElement('button');
           slot.type = 'button';
           slot.className = 'grid-slot';
@@ -707,21 +707,17 @@
   }
 
   /*
-   * Griglia fissa, in modifica: tocco su una casella vuota (tratteggiata) o su uno spazio vuoto bloccato.
-   * Casella vuota: «Aggiungi una tessera qui» o «Blocca questo spazio vuoto».
-   * Spazio bloccato: «Sblocca lo spazio» o «Aggiungi una tessera qui» (lo spazio si sblocca e la tessera va lì).
+   * Griglia fissa, in modifica: tocco su uno spazio vuoto bloccato: «Sblocca lo spazio» o «Aggiungi una tessera qui»
+   * (lo spazio si sblocca e la tessera va lì). Le caselle libere invece aprono subito la creazione della tessera.
    */
-  async function emptySlotChoice(row, col, lockedEmpty) {
+  async function emptySlotChoice(row, col) {
     const pageId = state.pageId;
-    const add = { value: 'add', label: t('slotAddHere'), help: t('slotAddHereHelp') };
-    const options = lockedEmpty
-      ? [{ value: 'unlock', label: t('slotUnlock'), help: t('slotUnlockHelp') }, add]
-      : [add, { value: 'lock', label: t('slotLock'), help: t('slotLockHelp') }];
-    const choice = await chooseAction(t(lockedEmpty ? 'slotLockedTitle' : 'slotEmptyTitle'),
-      t(lockedEmpty ? 'slotLockedHelp' : 'slotEmptyHelp'), options);
+    const choice = await chooseAction(t('slotLockedTitle'), t('slotLockedHelp'), [
+      { value: 'unlock', label: t('slotUnlock'), help: t('slotUnlockHelp') },
+      { value: 'add', label: t('slotAddHere'), help: t('slotAddHereHelp') },
+    ]);
     if (!choice || state.mode !== 'adult' || state.pageId !== pageId) return;
-    if (choice === 'lock') await data.setEmptySlot(pageId, row, col, true);
-    else if (lockedEmpty) await data.setEmptySlot(pageId, row, col, false);
+    await data.setEmptySlot(pageId, row, col, false);
     renderGrid();
     if (choice === 'add' && window.PicSpeak.editor) window.PicSpeak.editor.add(pageId, { row, col });
   }
@@ -729,7 +725,9 @@
   function onCellTap(event) {
     const slot = event.target.closest('.grid-slot');
     if (slot && state.mode === 'adult' && !state.preview) {
-      emptySlotChoice(Number(slot.dataset.row), Number(slot.dataset.col), false);
+      // Griglia fissa: ogni casella libera aggiunge una tessera proprio lì (lo spazio si blocca dalla stessa finestra)
+      flash(slot);
+      if (window.PicSpeak.editor) window.PicSpeak.editor.add(state.pageId, { row: Number(slot.dataset.row), col: Number(slot.dataset.col) });
       return;
     }
     const cell = event.target.closest('.symbol-cell');
@@ -751,7 +749,7 @@
       const page = data.page(state.pageId);
       const item = page && page.cells.find((c) => c.id === cell.dataset.id);
       if (item && item.kind === 'empty' && !state.preview) {
-        emptySlotChoice(item.row, item.col, true);
+        emptySlotChoice(item.row, item.col);
         return;
       }
       if (item && item.kind === 'folder' && !event.target.closest('.folder-edit') && !state.preview) {
