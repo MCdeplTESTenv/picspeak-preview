@@ -10,6 +10,7 @@
   const t = i18n.t;
 
   const LOCK_KEY = 'lockPositions';
+  const NARROW_KEY = 'narrowGrid';
   // Stato di un'operazione lunga (download dei pittogrammi, applicazione di un modello)
   let busy = null; // { text } mentre lavora
   let notice = null; // { text, error } esito dell'ultima operazione
@@ -41,6 +42,14 @@
 
   async function restoreLock() {
     applyLock((await storage.get(LOCK_KEY)) === 'on');
+    applyNarrow(await storage.get(NARROW_KEY));
+    // La griglia può essere già disegnata: si ridispone con la scelta salvata
+    if (document.documentElement.dataset.narrowGrid === 'keep') app.layoutGrid();
+  }
+
+  // Griglia fissa su schermi stretti: «fit» (adatta allo schermo, iniziale) o «keep» (rispetta la griglia)
+  function applyNarrow(value) {
+    document.documentElement.dataset.narrowGrid = value === 'keep' ? 'keep' : 'fit';
   }
 
   // ---------- Finestre ----------
@@ -462,6 +471,11 @@
       rowsBox.append(stepper(layout.rows, minRows, 12, 'layoutFewerRows', 'layoutMoreRows', (value) => onChange({ ...layout, rows: value })));
     }
     wrap.append(ui.settingRow('optRows', help('optRowsHelp'), rowsBox));
+    // Su questo schermo le colonne non entrano con tessere comode: si dice cosa succede (misura presa ora)
+    if (app.tooSmallFor && app.tooSmallFor(cols)) {
+      const keep = document.documentElement.dataset.narrowGrid === 'keep';
+      wrap.append(el('p', 'settings-help grid-narrow-note', format(keep ? 'gridNarrowKeepNote' : 'gridNarrowFitNote', { cols })));
+    }
     if (layout.rows && count && layout.rows <= minRows) {
       wrap.append(el('p', 'settings-help grid-min-note', format('gridMinRows', { count, cols, rows: minRows })));
     }
@@ -498,6 +512,17 @@
     else wrap.append(el('p', 'settings-help grid-custom-list', t('gridNoCustomPages')));
     // Cartelle con più tessere della griglia scelta: le tengono tutte, in righe in più (nessuna tessera tolta)
     if (overflow.length) wrap.append(namesNote('gridOverflowPages', overflow, 'grid-overflow-list'));
+    // Schermi stretti (telefono in verticale): adattare allo schermo o rispettare la griglia con tessere più piccole
+    const narrow = document.documentElement.dataset.narrowGrid === 'keep' ? 'keep' : 'fit';
+    wrap.append(ui.settingRow('optNarrowGrid', 'optNarrowGridHelp', ui.segmented(
+      [['fit', 'valNarrowFit'], ['keep', 'valNarrowKeep']], narrow,
+      async (value) => {
+        applyNarrow(value);
+        await storage.set(NARROW_KEY, value);
+        app.layoutGrid();
+        ui.render();
+      },
+    )));
 
     const locked = document.documentElement.dataset.lockPositions === 'on';
     wrap.append(ui.settingRow('optLockPositions', 'optLockPositionsHelp', ui.segmented(

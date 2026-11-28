@@ -396,6 +396,8 @@
   const MIN_COMFORT_WIDTH = 76;
   // Zoom delle tessere (percentuale della misura automatica): limiti e passo
   const ZOOM = { step: 10, min: 30, max: 300, minTile: 64 }; // minTile = bersaglio di tocco minimo
+  // Griglia fissa rispettata anche su schermi stretti (scelta dell'adulto): lato minimo, sotto si torna all'automatica
+  const NARROW_MIN_TILE = 32;
 
   // Misure della griglia come le vede il bambino in comunicazione, anche quando le impostazioni
   // sono sbloccate: si contano solo le tessere visibili (non quelle nascoste né la tessera "+")
@@ -474,13 +476,17 @@
     if (!data.isFixed(page)) return null;
     const cols = page.grid.cols;
     const cellW = (metrics.width - metrics.gap * (cols - 1)) / cols;
-    if (cellW < ZOOM.minTile) return null;
+    // Schermo troppo stretto per tessere da 64 px: di solito si torna alla disposizione automatica; se l'adulto ha
+    // scelto «Rispetta la griglia» (Schede › Disposizione e posizioni) le tessere si rimpiccioliscono, fino a un minimo
+    const keep = document.documentElement.dataset.narrowGrid === 'keep';
+    const minSide = keep ? NARROW_MIN_TILE : ZOOM.minTile;
+    if (cellW < minSide) return null;
     const placed = [...el.grid.querySelectorAll('.symbol-cell[data-row]:not(.reorder-ghost)')];
     // Le righe previste dalla pagina restano anche se le ultime tessere sono nascoste: le misure non cambiano
     let rows = Math.max(1, page.grid.rows || 1, ...placed.map((n) => Number(n.dataset.row) + 1));
     // In modifica la tessera "+" occupa la prima casella libera: se la griglia è piena serve una riga in più
     if (el.grid.querySelector('.add-cell') && placed.length >= rows * cols && !data.hasFixedRows(page)) rows += 1;
-    const cellH = Math.max(ZOOM.minTile, (metrics.height - metrics.gap * (rows - 1)) / rows);
+    const cellH = Math.max(minSide, (metrics.height - metrics.gap * (rows - 1)) / rows);
     return { cols, rows, cellW, cellH };
   }
 
@@ -499,6 +505,22 @@
     const col = clamp(Math.floor((x - left + fixed.gap / 2) / (fixed.cellW + fixed.gap)), fixed.cols - 1);
     const row = clamp(Math.floor((y - top + fixed.gap / 2) / (fixed.cellH + fixed.gap)), fixed.rows - 1);
     return { row, col };
+  }
+
+  /*
+   * Larghezza che avrebbe una tessera con un certo numero di colonne nello spazio della griglia di questo schermo
+   * (misurato ora: cambia ruotando il dispositivo o la finestra). Serve agli avvisi delle impostazioni.
+   */
+  function tileWidthFor(cols) {
+    const metrics = gridMetrics();
+    if (!(metrics.width > 0)) return null;
+    return (metrics.width - metrics.gap * (cols - 1)) / cols;
+  }
+
+  // La tessera sarebbe più piccola della misura comoda (bersaglio di tocco minimo)
+  function tooSmallFor(cols) {
+    const width = tileWidthFor(cols);
+    return width !== null && width < ZOOM.minTile;
   }
 
   function layoutGrid() {
@@ -522,9 +544,13 @@
       el.grid.style.justifyContent = '';
       el.grid.style.gridAutoRows = `${fixed.cellH}px`;
       el.grid.style.setProperty('--cell-size', `${Math.min(fixed.cellW, fixed.cellH)}px`);
+      // «Rispetta la griglia» su schermo stretto: anche la misura minima delle tessere scende, così non si sovrappongono
+      if (fixed.cellW < ZOOM.minTile) el.grid.style.setProperty('--min-cell', `${Math.floor(fixed.cellW)}px`);
+      else el.grid.style.removeProperty('--min-cell');
       fitLabels();
       return;
     }
+    el.grid.style.removeProperty('--min-cell');
     const auto = autoLayout(metrics);
     const zoom = currentZoom();
     let { cols, cellW, cellH } = auto;
@@ -1048,6 +1074,7 @@
     layoutGrid,
     renderGrid,
     slotAt,
+    tooSmallFor,
     goToPage,
     openFolder,
     goUp,
