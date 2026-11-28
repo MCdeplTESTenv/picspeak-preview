@@ -128,6 +128,68 @@
     dialog.replaceChildren();
   }
 
+  /*
+   * Ordine della finestra: in alto le cose di ogni volta (tipo, parola, immagine), poi tipo di parola e colore;
+   * le scelte usate di rado in una sola parte «Altre opzioni», chiusa all'inizio e aperta da sola se una di esse
+   * ha un valore diverso dal solito (così una tessera nascosta o bloccata non passa inosservata). Elimina in fondo.
+   */
+  // Parte che si apre e si chiude con la freccia, come le sezioni delle impostazioni
+  function collapsible(titleKey, className) {
+    const wrap = el('section', `settings-section is-collapsible editor-more ${className}`);
+    const head = el('h3');
+    const toggle = el('button', 'section-toggle');
+    toggle.type = 'button';
+    const arrow = el('span', 'section-arrow');
+    arrow.setAttribute('aria-hidden', 'true');
+    toggle.append(arrow, el('span', null, t(titleKey)));
+    toggle.addEventListener('click', () => setMore(wrap, wrap.classList.contains('is-collapsed')));
+    head.append(toggle);
+    wrap.append(head);
+    return wrap;
+  }
+
+  function arrangeForm(form, parts, open, openLook) {
+    const q = (sel) => form.querySelector(`:scope ${sel}`);
+    // Tipo di parola e colore: chiusa, aperta da sola se il colore è stato scelto a mano
+    const look = collapsible('editorLook', 'editor-look');
+    look.append(parts.typeField, parts.colorField);
+    const more = collapsible('editorMore', 'editor-options');
+    const body = [parts.speakField, parts.optionsField, q('> .editor-grid'), q('> .editor-place-field'),
+      q('> .editor-manage'), q('> .editor-manage-hint')].filter(Boolean);
+    // «Salva tra i miei modelli» (cartella): dentro, vicino alla griglia della cartella
+    const saveTemplate = q('> .editor-open-row .editor-save-template');
+    if (saveTemplate) {
+      const row = el('div', 'editor-actions-row');
+      row.append(saveTemplate);
+      body.splice(3, 0, row);
+    }
+    more.append(...body);
+    // Elimina fuori, in fondo, staccata da «Salva»
+    const remove = more.querySelector('.editor-manage .dlg-btn-danger');
+    const removeRow = el('div', 'editor-actions-row editor-delete-row');
+    if (remove) removeRow.append(remove);
+    // Pulsanti piccoli in alto: «Più tessere insieme» e «Blocca questo spazio vuoto» su una riga sola
+    const quick = el('div', 'editor-actions-row editor-quick-row');
+    [q('> .editor-bulk-row button'), q('> .editor-empty-slot button')].filter(Boolean).forEach((b) => quick.append(b));
+    const top = [form.querySelector(':scope > h2'), q('> .editor-open-row'), q('> .editor-open-hint'),
+      q('> .segmented'), quick.childElementCount ? quick : null, q('> .editor-empty-hint')].filter(Boolean);
+    [q('> .editor-bulk-row'), q('> .editor-empty-slot')].filter(Boolean).forEach((n) => n.remove());
+    form.replaceChildren(...top, parts.labelField, parts.imageField, look, more,
+      ...(remove ? [removeRow] : []), parts.error, parts.actions);
+    setMore(look, openLook);
+    setMore(more, open);
+  }
+
+  function setMore(more, open) {
+    more.classList.toggle('is-collapsed', !open);
+    more.querySelector('.section-toggle').setAttribute('aria-expanded', String(open));
+  }
+
+  function openMore(form) {
+    const more = form.querySelector('.editor-options');
+    if (more) setMore(more, true);
+  }
+
   // Prima casella libera della griglia con righe fisse, in ordine di lettura: è quella della tessera «+»
   function firstFreeSlot(page) {
     const used = new Set(page.cells.map((c) => `${c.row}:${c.col}`));
@@ -176,7 +238,8 @@
           boardsUi.saveFolderAsTemplate(cell.targetPageId, name);
         }, 'editor-save-template'));
       }
-      form.append(openRow, el('small', 'editor-hint', t('editorFolderTapHint')));
+      openRow.classList.add('editor-open-row');
+      form.append(openRow, el('small', 'editor-hint editor-open-hint', t('editorFolderTapHint')));
     }
 
     // Tipo di tessera (solo per una nuova): simbolo o cartella
@@ -219,11 +282,12 @@
         close();
         app.renderGrid();
       }));
-      form.append(emptyRow, el('small', 'editor-hint', t('slotLockPlusHelp')));
+      form.append(emptyRow, el('small', 'editor-hint editor-empty-hint', t('slotLockPlusHelp')));
     }
 
     const labelInput = textInput(draft.label, MAX_LABEL);
-    form.append(field(t('editorLabel'), labelInput));
+    const labelField = field(t('editorLabel'), labelInput);
+    form.append(labelField);
 
     const speakInput = textInput(draft.speak, 80);
     speakInput.placeholder = t('editorSpeakPlaceholder');
@@ -441,6 +505,7 @@
       data.gridDefault().then((general) => {
         draft.general = general;
         draft.gridMode = data.sameLayout(own, general) ? 'general' : 'custom';
+        if (draft.gridMode === 'custom') openMore(form);
         draft.layout = draft.gridMode === 'custom' ? own : null;
         renderGrid();
       }).catch(() => { gridField.hidden = true; }); // senza griglia generale la voce non si mostra (nulla si cambia)
@@ -467,6 +532,7 @@
         select.value = pageId;
       }
       select.addEventListener('change', () => { draft.placePageId = select.value; });
+      placeField.classList.add('editor-place-field');
       placeField.append(field(t('editorPlace'), select), el('small', 'editor-hint', t('editorPlaceHint')));
       form.append(placeField);
     }
@@ -493,7 +559,8 @@
           if (await confirmDelete(pageId, cell.id)) close();
         }, 'dlg-btn-danger'),
       );
-      form.append(manage, el('small', 'editor-hint', canMove ? t('editorMoveHint') : t('editorMoveLocked')));
+      manage.classList.add('editor-manage');
+      form.append(manage, el('small', 'editor-hint editor-manage-hint', canMove ? t('editorMoveHint') : t('editorMoveLocked')));
     }
 
     const error = el('p', 'dialog-error');
@@ -577,6 +644,8 @@
       app.renderGrid();
     });
 
+    arrangeForm(form, { labelField, imageField, typeField, colorField, speakField, optionsField, error, actions },
+      isNew ? false : Boolean(draft.speak || draft.hidden || cell.locked || draft.silent), Boolean(draft.color));
     dialog.oncancel = (event) => { event.preventDefault(); close(); };
     dialog.replaceChildren(form);
     dialog.showModal();

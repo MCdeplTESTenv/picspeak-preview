@@ -2537,3 +2537,10 @@ body:not(.mode-adult) .grid-full-note { display: none; }
 [data-nav-size="l"] .crumbs button { min-height: 64px; min-width: 64px; justify-content: center; }
 /* Casetta del percorso leggermente più marcata */
 .crumb-home svg { stroke-width: 2.4; }
+
+/* Finestra della tessera: pulsanti piccoli in alto e «Altre opzioni» che si apre e si chiude */
+.editor-quick-row .dlg-btn { min-height: 44px; padding: 0 14px; font-size: 15px; }
+.editor-more { align-items: stretch; padding-bottom: 16px; }
+.editor-more.is-collapsed { padding-bottom: 0; }
+.editor-delete-row { margin-top: 4px; }
+.editor-look + .editor-options { margin-top: -6px; }
