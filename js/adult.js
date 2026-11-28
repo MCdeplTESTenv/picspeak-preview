@@ -761,9 +761,12 @@
     const start = (event) => {
       if (event.type === 'pointerdown' && event.button !== 0) return;
       cancel();
-      // Durata 0: niente pressione lunga, il menu si apre al tocco (al rilascio, vedi «click») o con Invio
+      // Durata 0: niente pressione lunga, il menu si apre subito al tocco (non al rilascio: su Android una pressione
+      // un po' lunga annullerebbe il tocco e il menu non si aprirebbe) o con Invio
       if (holdMs <= 0) {
-        if (event.type === 'keydown') openMainMenu();
+        // Il dito che si alza sopra il menu appena aperto non sceglie una voce: il «click» va all'elemento comune
+        // tra pressione e rilascio (Chrome, Firefox) o ai tre puntini (Safari), mai alla voce
+        openMainMenu();
         return;
       }
       el.lock.classList.add('is-holding');
@@ -790,6 +793,7 @@
     el.lock.addEventListener('keyup', (event) => {
       if (event.key === 'Enter' || event.key === ' ') cancel();
     });
+    // Click senza pressione del dito (lettori di schermo, comandi vocali): con durata 0 apre il menu
     el.lock.addEventListener('click', () => { if (holdMs <= 0) openMainMenu(); });
     el.lock.addEventListener('contextmenu', (event) => event.preventDefault());
   }
