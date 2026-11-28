@@ -453,7 +453,7 @@
     const help = (key) => (withHelp ? key : null);
     const cols = layout.cols || data.DEFAULT_COLS;
     const need = (c) => (count ? Math.ceil(count / c) : 1);
-    wrap.append(ui.settingRow('optLayout', help(layout.fixed ? 'optLayoutHelp_fixed' : 'optLayoutHelp_auto'), ui.segmented(
+    wrap.append(ui.settingRow('optLayout', help('optLayoutHelp'), ui.segmented(
       [['auto', 'valLayoutAuto'], ['fixed', 'valLayoutFixed']], layout.fixed ? 'fixed' : 'auto',
       (value) => onChange({ fixed: value === 'fixed', cols, rows: 0 }),
     )));
@@ -470,7 +470,7 @@
     if (layout.rows) {
       rowsBox.append(stepper(layout.rows, minRows, 12, 'layoutFewerRows', 'layoutMoreRows', (value) => onChange({ ...layout, rows: value })));
     }
-    wrap.append(ui.settingRow('optRows', help(layout.rows ? 'optRowsHelp_fixed' : 'optRowsHelp_free'), rowsBox));
+    wrap.append(ui.settingRow('optRows', help('optRowsHelp'), rowsBox));
     // Su questo schermo le colonne non entrano con tessere comode: si dice cosa succede (misura presa ora)
     if (app.tooSmallFor && app.tooSmallFor(cols)) {
       const keep = document.documentElement.dataset.narrowGrid === 'keep';
@@ -514,7 +514,7 @@
     if (overflow.length) wrap.append(namesNote('gridOverflowPages', overflow, 'grid-overflow-list'));
     // Schermi stretti (telefono in verticale): adattare allo schermo o rispettare la griglia con tessere più piccole
     const narrow = document.documentElement.dataset.narrowGrid === 'keep' ? 'keep' : 'fit';
-    wrap.append(ui.settingRow('optNarrowGrid', `optNarrowGridHelp_${narrow}`, ui.segmented(
+    wrap.append(ui.settingRow('optNarrowGrid', 'optNarrowGridHelp', ui.segmented(
       [['fit', 'valNarrowFit'], ['keep', 'valNarrowKeep']], narrow,
       async (value) => {
         applyNarrow(value);
@@ -711,7 +711,7 @@
       (value) => changeSuggest({ suggest: value === 'on' }),
     )));
     if (s.suggest) {
-      wrap.append(ui.settingRow('optSuggestStyle', `optSuggestStyleHelp_${s.style}`, ui.segmented(
+      wrap.append(ui.settingRow('optSuggestStyle', 'optSuggestStyleHelp', ui.segmented(
         predict.STYLES.map((style) => [style, STYLE_KEYS[style]]), s.style,
         // Il contorno semplice va da 1 a 3 tessere, gli altri stili da 3 a 10
         (style) => changeSuggest({

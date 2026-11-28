@@ -1199,7 +1199,7 @@
 
   function renderOnlineSection() {
     const wrap = section('secOnlineTitle', 'secOnlineHelp');
-    wrap.append(settingRow('optOnlineSearch', `optOnlineSearchHelp_${onlineSearch}`, segmented(ONLINE_SEARCH_VALUES, onlineSearch, async (value) => {
+    wrap.append(settingRow('optOnlineSearch', 'optOnlineSearchHelp', segmented(ONLINE_SEARCH_VALUES, onlineSearch, async (value) => {
       onlineSearch = value;
       await storage.set('onlineSearch', value);
       renderSettings();
@@ -1559,6 +1559,10 @@
         values: [['rounded', 'valRoundedCorners'], ['square', 'valSquare']] },
       { key: 'cellOpacity', labelKey: 'optCellOpacity', helpKey: 'optCellOpacityHelp',
         values: [['solid', 'valSolid'], ['translucent', 'valTranslucent']] },
+    ] },
+    // Evidenziazione al tocco: si salva con l'aspetto (nessun cambio di formato), ma è una riga della sezione
+    // Tocco › Scelta della tessera (inline: niente sezione propria, la aggiunge communication.js)
+    { titleKey: 'secTouchTitle', category: 'communication', inline: true, options: [
       { key: 'touchFeedback', labelKey: 'optTouchFeedback', helpKey: 'optTouchFeedbackHelp',
         values: [['on', 'valOn'], ['strong', 'valStrong'], ['off', 'valOff']] },
     ] },
@@ -1873,24 +1877,27 @@
   function renderAppearanceGroup(group) {
     const wrap = section(group.titleKey, group.helpKey);
     if (group.titleKey === 'grpCells') wrap.append(tileZoomRow());
-    group.options.forEach((opt) => {
-      const current = appearance[opt.key] || opt.values[0][0];
-      wrap.append(settingRow(opt.labelKey, opt.helpKey, segmented(opt.values, current, async (value) => {
-        // iPad/iPhone chiedono il permesso per i sensori di movimento: va chiesto subito, dentro il tocco
-        if (opt.key === 'shakeHome' && value === 'on' && window.DeviceMotionEvent
-          && typeof DeviceMotionEvent.requestPermission === 'function') {
-          try {
-            if ((await DeviceMotionEvent.requestPermission()) !== 'granted') return;
-          } catch (error) {
-            return;
-          }
+    group.options.forEach((opt) => wrap.append(appearanceRow(opt)));
+  }
+
+  // Riga di un'opzione dell'aspetto (anche fuori dalle sue sezioni, per esempio in Tocco)
+  function appearanceRow(opt) {
+    const current = appearance[opt.key] || opt.values[0][0];
+    return settingRow(opt.labelKey, opt.helpKey, segmented(opt.values, current, async (value) => {
+      // iPad/iPhone chiedono il permesso per i sensori di movimento: va chiesto subito, dentro il tocco
+      if (opt.key === 'shakeHome' && value === 'on' && window.DeviceMotionEvent
+        && typeof DeviceMotionEvent.requestPermission === 'function') {
+        try {
+          if ((await DeviceMotionEvent.requestPermission()) !== 'granted') return;
+        } catch (error) {
+          return;
         }
-        appearance = { ...appearance, [opt.key]: value };
-        applyAppearance();
-        await storage.set('appearance', appearance);
-        renderSettings();
-      })));
-    });
+      }
+      appearance = { ...appearance, [opt.key]: value };
+      applyAppearance();
+      await storage.set('appearance', appearance);
+      renderSettings();
+    }));
   }
 
   // Colore di sfondo della pagina: colori pronti + colore a piacere
@@ -2310,8 +2317,13 @@
     render: () => { if (!el.settings.hidden) renderSettings(); },
     // Sezione di opzioni dell'aspetto che appartiene a un'altra pagina (per ora: «Gesti» in Tocco)
     renderAppearanceGroup(titleKey) {
-      const group = APPEARANCE_GROUPS.find((g) => g.titleKey === titleKey);
+      const group = APPEARANCE_GROUPS.find((g) => g.titleKey === titleKey && !g.inline);
       if (group) renderAppearanceGroup(group);
+    },
+    // Riga di un'opzione dell'aspetto mostrata in un'altra sezione (per ora: evidenziazione al tocco in Tocco)
+    appearanceRow(key) {
+      const opt = APPEARANCE_OPTIONS.find((o) => o.key === key);
+      return opt ? appearanceRow(opt) : document.createTextNode('');
     },
     closeSettings,
     openSettings,
