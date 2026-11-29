@@ -532,6 +532,8 @@
     state.fixed = Boolean(fixed);
     state.fixedLayout = fixed ? { ...fixed, gap: metrics.gap } : null;
     el.grid.classList.toggle('is-fixed-grid', state.fixed);
+    // Pagina a griglia fissa mostrata in automatico (schermo stretto): i suoi spazi vuoti non servono
+    el.grid.classList.toggle('is-fixed-page', data.isFixed(data.page(state.pageId)));
     el.grid.querySelectorAll('.symbol-cell:not(.reorder-ghost), .grid-slot').forEach((node) => {
       if (fixed && node.dataset.row !== undefined) {
         node.style.gridRow = String(Number(node.dataset.row) + 1);
@@ -707,17 +709,18 @@
   }
 
   /*
-   * Griglia fissa, in modifica: tocco su uno spazio vuoto bloccato: «Sblocca lo spazio» o «Aggiungi una tessera qui»
+   * In modifica, tocco su uno spazio vuoto bloccato (griglia fissa o automatica): «Sblocca lo spazio» o «Aggiungi una tessera qui»
    * (lo spazio si sblocca e la tessera va lì). Le caselle libere invece aprono subito la creazione della tessera.
    */
   async function emptySlotChoice(row, col) {
     const pageId = state.pageId;
+    const fixedPage = data.isFixed(data.page(pageId));
     const choice = await chooseAction(t('slotLockedTitle'), t('slotLockedHelp'), [
-      { value: 'unlock', label: t('slotUnlock'), help: t('slotUnlockHelp') },
+      { value: 'unlock', label: t('slotUnlock'), help: t(fixedPage ? 'slotUnlockHelp' : 'slotUnlockAutoHelp') },
       { value: 'add', label: t('slotAddHere'), help: t('slotAddHereHelp') },
     ]);
     if (!choice || state.mode !== 'adult' || state.pageId !== pageId) return;
-    await data.setEmptySlot(pageId, row, col, false);
+    await data.setEmptySlot(pageId, row, col, false, { keepGap: choice === 'add' });
     renderGrid();
     if (choice === 'add' && window.PicSpeak.editor) window.PicSpeak.editor.add(pageId, { row, col });
   }

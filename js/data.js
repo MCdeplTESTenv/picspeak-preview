@@ -278,21 +278,26 @@
   }
 
   /*
-   * Spazio vuoto bloccato (griglia fissa): una cella «empty» bloccata nella casella. Il bambino vede solo un buco,
-   * nessun trascinamento la occupa. on = false la toglie (la casella torna libera).
+   * Spazio vuoto bloccato: una cella «empty» bloccata nella casella. Il bambino vede solo un buco, nessun
+   * trascinamento la occupa. Senza casella (row null) va dove andrebbe la tessera «+». Vale anche con la
+   * disposizione automatica: lì il salto segue l'ordine di lettura e cade dove lo porta lo schermo.
+   * on = false la toglie: griglia fissa, la casella torna libera; automatica, le tessere dopo si avvicinano,
+   * tranne con keepGap (il posto serve subito per una tessera, vedi «Aggiungi una tessera qui»).
    */
-  async function setEmptySlot(pageId, row, col, on) {
+  async function setEmptySlot(pageId, row, col, on, { keepGap = false } = {}) {
     const p = page(pageId);
-    if (!p || !isFixed(p)) return false;
-    const at = p.cells.find((c) => c.row === row && c.col === col);
+    if (!p) return false;
+    const at = row === null ? null : p.cells.find((c) => c.row === row && c.col === col);
     if (on) {
       if (at) return false;
-      await addCell(pageId, { row, col, kind: 'empty', label: '', wordType: null, locked: true });
+      const place = row === null ? {} : { row, col };
+      await addCell(pageId, { ...place, kind: 'empty', label: '', wordType: null, locked: true });
       return true;
     }
     if (!at || at.kind !== 'empty') return false;
     p.cells = p.cells.filter((c) => c !== at);
-    updateRows(p);
+    if (isFixed(p) || keepGap) updateRows(p);
+    else renumber(p);
     await savePage(p);
     return true;
   }
@@ -324,8 +329,10 @@
     // Griglia fissa: la nuova tessera va nella casella chiesta (se libera) oppure nella prima casella libera,
     // senza spostare le altre
     const { row: wantRow, col: wantCol, ...rest } = fields || {};
-    const wanted = isFixed(p) && Number.isInteger(wantRow) && Number.isInteger(wantCol) && wantRow >= 0
-      && wantRow < Math.max(p.grid.rows || 1, MAX_FIXED_ROWS) && wantCol >= 0 && wantCol < cols
+    // Disposizione automatica: una casella chiesta e libera è il posto lasciato da uno spazio vuoto appena tolto
+    // («Aggiungi una tessera qui»): la tessera prende quel posto nell'ordine di lettura
+    const wanted = Number.isInteger(wantRow) && Number.isInteger(wantCol) && wantRow >= 0
+      && (!isFixed(p) || wantRow < Math.max(p.grid.rows || 1, MAX_FIXED_ROWS)) && wantCol >= 0 && wantCol < cols
       && !p.cells.some((c) => c.row === wantRow && c.col === wantCol);
     let slot = isFixed(p) ? firstFreeSlot(p) : { row: Math.floor(index / cols), col: index % cols };
     if (wanted) slot = { row: wantRow, col: wantCol };

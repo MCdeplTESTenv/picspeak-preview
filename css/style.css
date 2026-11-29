@@ -1746,8 +1746,9 @@ body:not(.mode-adult) .grid-full-note { display: none; }
   box-shadow: none !important;
 }
 .mode-adult .symbol-cell.is-empty-cell::before { display: none; }
-/* Con la disposizione automatica (o su uno schermo troppo stretto per la griglia fissa) lo spazio non serve */
-.symbol-grid:not(.is-fixed-grid) .symbol-cell.is-empty-cell { display: none; }
+/* Pagina a griglia fissa su uno schermo troppo stretto (mostrata in automatico): lo spazio non serve.
+   Con la disposizione automatica scelta dall'adulto invece lo spazio resta, come salto nell'ordine di lettura */
+.symbol-grid.is-fixed-page:not(.is-fixed-grid) .symbol-cell.is-empty-cell { display: none; }
 .mode-adult.is-zoom-preview .symbol-cell.is-empty-cell { visibility: hidden; }
 .symbol-grid:not(.is-fixed-grid) .grid-slot { display: none; }
 
