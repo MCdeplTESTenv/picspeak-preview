@@ -24,6 +24,7 @@
   const PROFILE_KEYS = [
     'language', 'voice', 'colorMode', 'pageBackground', 'appearance', 'preset', 'labelCase',
     'communication', 'prediction', 'printOptions', 'lockPositions', 'gridDefault', 'narrowGrid', 'lastBackup', 'backupReminder', 'typeColors',
+    'backupHint',
   ];
   const PROFILE_KEY_SET = new Set(PROFILE_KEYS);
   const ACTIVE_KEY = 'activeProfileId';

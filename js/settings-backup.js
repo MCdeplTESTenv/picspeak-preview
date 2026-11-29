@@ -129,6 +129,59 @@
     return { text: format('manualFailedWhy', { why: text }), error: true };
   }
 
+  /*
+   * Copie automatiche da ricollegare dopo un ripristino (chiave del profilo backupHint, scritta da backup.restore):
+   * nelle sezioni della cartella e di Dropbox compare una riga evidenziata con «Non serve più». Mai nella schermata
+   * del bambino. Appena la cartella o Dropbox sono di nuovo attivi per il profilo la riga sparisce da sola (e
+   * l'aggiornamento automatico di Dropbox, se c'era, si riaccende).
+   */
+  let hint = null;
+
+  async function saveHint(next) {
+    hint = backup.cleanTargets(next);
+    if (hint) await storage.set(backup.HINT_KEY, hint); else await storage.remove(backup.HINT_KEY);
+  }
+
+  function folderHintDue() {
+    return Boolean(hint && hint.folder && folderBackup && folderBackup.isSupported() && !folderBackup.info());
+  }
+
+  function cloudHintDue() {
+    return Boolean(hint && hint.dropbox && cloud && cloud.isConfigured() && !(cloud.isConnected() && cloud.isEnabledHere()));
+  }
+
+  // Legge il promemoria e toglie ciò che è già di nuovo attivo. true se è cambiato
+  async function loadHint() {
+    let next = null;
+    try { next = backup.cleanTargets(await storage.get(backup.HINT_KEY)); } catch (error) { next = null; }
+    hint = next;
+    if (!next) return false;
+    let changed = false;
+    if (next.folder && folderBackup && folderBackup.info()) { delete next.folder; changed = true; }
+    if (next.dropbox && cloud && cloud.isConfigured() && cloud.isConnected() && cloud.isEnabledHere()) {
+      if (next.dropbox.auto && !cloud.isAuto()) await cloud.setAuto(true).catch(() => {});
+      delete next.dropbox;
+      changed = true;
+    }
+    if (changed) await saveHint(next).catch(() => {});
+    return changed;
+  }
+
+  async function dropHint(which) {
+    const next = { ...(hint || {}) };
+    delete next[which];
+    await saveHint(next).catch(() => {});
+    await refreshReminder();
+    ui.render();
+  }
+
+  function hintBox(text, which) {
+    const box = el('div', 'backup-hint');
+    box.setAttribute('role', 'status');
+    box.append(el('p', 'backup-hint-text', text), ui.button(t('hintDrop'), () => dropHint(which), false));
+    return box;
+  }
+
   // Riga con un pulsante disattivato e l'etichetta «Prossimamente»
   function comingRow(labelKey, helpKey, buttonKey) {
     const control = el('div', 'choice-group');
@@ -303,11 +356,18 @@
     }
     const info = folderBackup.info();
     if (!info) {
+      if (folderHintDue()) {
+        const name = hint.folder.name;
+        const text = name ? format('hintFolder', { folder: name }) : t('hintFolderNoName');
+        wrap.append(hintBox(hint.folder.locked ? `${text} ${t('hintFolderLocked')}` : text, 'folder'));
+      }
       wrap.append(ui.settingRow('folderChoose', 'folderChooseHelp', ui.button(t('folderChooseBtn'), chooseFolder, true)));
       wrap.append(ui.settingRow('folderCloud', 'folderCloudHelp', el('span')));
       wrap.append(ui.settingRow('folderKeep', 'folderAllowHelp', el('span')));
       return;
     }
+    // Cartella di nuovo attiva ma promemoria ancora lì (per esempio scelta senza cambio di stato): si toglie
+    if (hint && hint.folder) refreshReminder();
     const status = el('p', `settings-help backup-last${info.status === 'ok' ? '' : ' is-error'}`, folderStatusText(info));
     status.setAttribute('role', 'status');
     wrap.append(status);
@@ -755,6 +815,10 @@
       wrap.append(comingRow('cloudDropbox', 'cloudDropboxHelp', 'cloudConnectBtn'));
       return;
     }
+    if (cloudHintDue()) {
+      const text = t(cloud.isConnected() ? 'hintDropboxEnable' : 'hintDropboxConnect');
+      wrap.append(hintBox(hint.dropbox.auto ? `${text} ${t('hintDropboxAuto')}` : text, 'dropbox'));
+    }
     if (!cloud.isConnected()) {
       prepareLink();
       wrap.append(ui.settingRow('cloudDropbox', 'cloudDropboxHelp', ui.button(t('cloudConnectBtn'), connectDropbox, true)), privacyRow());
@@ -767,6 +831,7 @@
       wrap.append(ui.settingRow('cloudOpen', 'cloudOpenHelp', ui.button(t('cloudOpenBtn'), openProfile, false)));
       return;
     }
+    if (hint && hint.dropbox) refreshReminder();
     const status = el('p', `settings-help backup-last${['error', 'reconnect', 'full'].includes(cloud.status()) ? ' is-error' : ''}`,
       `${t('cloudConnectedPlain')} ${cloudStatusText()}`);
     status.setAttribute('role', 'status');
@@ -1319,6 +1384,12 @@
     if (report.missing) notes.push(format('backupRestoredMissing', { n: report.missing }));
     if (report.packs.length) notes.push(format('backupRestoredPacks', { names: report.packs.join(', ') }));
     if (report.online && report.online.length) notes.push(format('backupRestoredOnline', { names: report.online.join(', ') }));
+    const targets = [];
+    if (report.targets && report.targets.folder && folderBackup && folderBackup.isSupported()) {
+      targets.push(report.targets.folder.name ? format('hintWhereFolder', { folder: report.targets.folder.name }) : t('hintWhereFolderNoName'));
+    }
+    if (report.targets && report.targets.dropbox && cloud && cloud.isConfigured()) targets.push(t('hintWhereDropbox'));
+    if (targets.length) notes.push(format('backupRestoredTargets', { where: targets.join(t('hintAnd')) }));
     if (report.templatesFull) notes.push(format('backupRestoredFull', { n: backup.MAX_TEMPLATES }));
     if (report.lostParts.length) {
       notes.push(format('backupRestoredLostParts', { parts: report.lostParts.map((part) => t(`backupPartName_${part}`)).join(', ') }));
@@ -1455,6 +1526,9 @@
       if (st === 'reconnect' || st === 'full') return 'online';
       if (st === 'error' && stuckSince(cloud.lastCopy())) return 'online';
     }
+    // Copie automatiche da ricollegare dopo un ripristino
+    if (folderHintDue()) return 'folder';
+    if (cloudHintDue()) return 'online';
     return null;
   }
 
@@ -1463,7 +1537,9 @@
   // Percorso dei pallini: ingranaggio → «Backup e ripristino» → sezione da sistemare, che si apre da sola (senza
   // ricordarlo: chiusa dall'adulto resta chiusa quando il problema è risolto)
   function markProblem(wrap, where) {
-    if (problem !== where) return;
+    // Anche la sezione con le copie da ricollegare dopo un ripristino (possono essere due: cartella e Dropbox)
+    const due = where === 'folder' ? folderHintDue() : cloudHintDue();
+    if (problem !== where && !due) return;
     wrap.classList.add('has-alert');
     wrap.classList.remove('is-collapsed');
     const toggle = wrap.querySelector('.section-toggle');
@@ -1474,6 +1550,8 @@
   }
 
   async function refreshReminder() {
+    // Promemoria «Ricollega»: se la cartella o Dropbox sono tornati attivi, la riga sparisce subito
+    if (await loadHint().catch(() => false)) ui.render();
     try {
       reminder = await backup.reminderState(onlineActive());
     } catch (error) {

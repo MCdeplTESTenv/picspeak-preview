@@ -78,7 +78,8 @@
   const HABIT_STORES = new Set(['usage']);
   const FULL_STORES = new Set(['pages', 'images', 'profiles', 'audio', 'contexts']);
   // Scelte che restano di ogni dispositivo anche quando un profilo è sincronizzato
-  const DEVICE_ONLY_KEYS = ['keepScreenOn', 'autoFullscreen', 'openSections', 'sectionState'];
+  // backupHint: copie automatiche da ricollegare dopo un ripristino, cioè quelle di questo dispositivo
+  const DEVICE_ONLY_KEYS = ['keepScreenOn', 'autoFullscreen', 'openSections', 'sectionState', 'backupHint'];
   const FULL_KEYS = new Set(['colorMode', 'pageBackground', 'appearance', 'preset', 'labelCase', 'typeColors',
     'language', 'voice', 'communication', 'prediction', 'printOptions', 'lockPositions', 'gridDefault', 'narrowGrid', 'symbolSources',
     'keepScreenOn', 'autoFullscreen', 'openSections', 'sectionState', 'userTemplates']);

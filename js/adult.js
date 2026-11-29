@@ -1177,6 +1177,17 @@
       status.textContent = t(KEEP_DATA_STATUS[value]);
       status.hidden = false;
     });
+    // Cancellazione alla chiusura (Edge, Chrome, programmi di pulizia): nessun sito può impedirla, si evita con
+    // un'eccezione nelle impostazioni del browser (guida «Se PicSpeak riparte da capo a ogni apertura»)
+    const onClose = document.createElement('p');
+    onClose.className = 'settings-help';
+    onClose.textContent = t('keepDataOnClose');
+    const how = document.createElement('button');
+    how.type = 'button';
+    how.className = 'guide-link';
+    how.textContent = `${t('dataWipedHow')} ›`;
+    how.addEventListener('click', () => openGuideTopic('riparte-da-capo'));
+    wrap.append(onClose, how);
   }
 
   // Ricerca online di nuovi simboli: attiva, solo con Wi-Fi, disattivata (nessun traffico dati)

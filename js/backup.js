@@ -9,7 +9,8 @@
  *   habits.json     abitudini d'uso, pesi di partenza e contesti (stesso formato di «Esporta storico e contesti»)
  *   templates.json  i modelli salvati dall'adulto («I miei modelli»), immagini come in boards.json
  *   appearance.json aspetto: stile, colori (anche quelli scelti per i tipi di parola), sfondo, zoom
- *   settings.json   altre impostazioni: voce, lingua, tocco e frase, previsione, stampa, simboli, schermo
+ *   settings.json   altre impostazioni: voce, lingua, tocco e frase, previsione, stampa, simboli, schermo; dal 29/11/2026
+ *                   anche backupTargets (facoltativo): quali copie automatiche usava il profilo, senza permessi
  * Con la password facoltativa gli ultimi cinque file stanno in un secondo zip, cifrato con AES-GCM
  * (chiave ricavata dalla password con PBKDF2-SHA-256, tutto con la crittografia già presente nel browser):
  * nel file resta in chiaro solo manifest.json (formato, nome e id del profilo, data e ora, tipo di dispositivo,
@@ -17,6 +18,8 @@
  *
  * Fuori dal backup, di proposito: PIN e codice di recupero, la scelta sull'uso di Internet, i pacchetti di simboli
  * scaricati (si riscaricano), la copia delle schede di prima e la data dell'ultimo backup di questo dispositivo.
+ * Delle copie automatiche (cartella, Dropbox) il backup ricorda solo che c'erano (backupTargets), mai il permesso
+ * della cartella, il permesso di Dropbox o la password: dopo il ripristino l'adulto li ridà dalle impostazioni.
  *
  * Sicurezza: un file da ripristinare è un dato non affidabile. Ogni parte passa dai controlli già usati per i
  * modelli (templates.validate) e per lo storico (predict.readHistoryFile); le impostazioni si accettano solo per
@@ -177,9 +180,59 @@
     return undefined;
   }
 
+  /*
+   * Copie automatiche che il profilo usava (settings.json, chiave facoltativa backupTargets, dal 29/11/2026):
+   *   { folder: { name: 'Chiavetta', locked: true }, dropbox: { auto: false } }
+   * Solo questi campi, controllati uno per uno; i backup di prima non hanno la chiave (nessuna migrazione).
+   * Dopo il ripristino diventano il promemoria «Ricollega» delle impostazioni (chiave del profilo backupHint).
+   */
+  const TARGETS_KEY = 'backupTargets';
+  const HINT_KEY = 'backupHint';
+
+  function cleanTargets(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const out = {};
+    const folder = raw.folder;
+    if (folder && typeof folder === 'object' && !Array.isArray(folder)) {
+      out.folder = { name: typeof folder.name === 'string' ? folder.name.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 80) : '', locked: folder.locked === true };
+    }
+    const dropbox = raw.dropbox;
+    if (dropbox && typeof dropbox === 'object' && !Array.isArray(dropbox)) out.dropbox = { auto: dropbox.auto === true };
+    return out.folder || out.dropbox ? out : null;
+  }
+
+  // Copie automatiche del profilo in uso: quelle attive su questo dispositivo, altrimenti quelle ancora da ricollegare
+  // dopo un ripristino (così un backup fatto prima di ricollegarle non le dimentica)
+  async function currentTargets() {
+    const { folderBackup, cloud } = window.PicSpeak;
+    const hint = cleanTargets(await storage.get(HINT_KEY)) || {};
+    const out = {};
+    const folder = folderBackup && folderBackup.info ? folderBackup.info() : null;
+    if (folder) out.folder = { name: folder.folder || '', locked: Boolean(folder.locked) };
+    else if (hint.folder) out.folder = hint.folder;
+    if (cloud && cloud.isConnected && cloud.isConnected() && cloud.isEnabledHere()) out.dropbox = { auto: Boolean(cloud.isAuto()) };
+    else if (hint.dropbox) out.dropbox = hint.dropbox;
+    return cleanTargets(out);
+  }
+
+  // Dopo il ripristino: resta da ricollegare solo ciò che qui non è già attivo per questo profilo
+  async function applyTargets(raw) {
+    const { folderBackup, cloud } = window.PicSpeak;
+    const targets = cleanTargets(raw) || {};
+    if (targets.folder && folderBackup && folderBackup.info && folderBackup.info()) delete targets.folder;
+    if (targets.dropbox && cloud && cloud.isConnected && cloud.isConnected() && cloud.isEnabledHere()) delete targets.dropbox;
+    const hint = cleanTargets(targets);
+    if (hint) await storage.set(HINT_KEY, hint); else await storage.remove(HINT_KEY);
+    return hint;
+  }
+
   function cleanGroup(raw, group) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
     const out = {};
+    if (group === 'settings') {
+      const targets = cleanTargets(raw[TARGETS_KEY]);
+      if (targets) out[TARGETS_KEY] = targets;
+    }
     GROUP_KEYS[group].forEach((key) => {
       if (!Object.prototype.hasOwnProperty.call(raw, key)) return;
       const value = plainValue(raw[key]);
@@ -330,7 +383,12 @@
     }
     if (want('templates')) addPart('templates', templateList);
     if (want('appearance')) addPart('appearance', await readGroup('appearance'));
-    if (want('settings')) addPart('settings', await readGroup('settings'));
+    if (want('settings')) {
+      const settings = await readGroup('settings');
+      const targets = await currentTargets().catch(() => null);
+      if (targets) settings[TARGETS_KEY] = targets;
+      addPart('settings', settings);
+    }
 
     const manifest = {
       format: FORMAT,
@@ -766,6 +824,10 @@
       parts.settings.symbolSources = incoming;
     }
 
+    // Copie automatiche del backup: diventano il promemoria «Ricollega» (si sostituisce anche se il backup non ne ha)
+    report.targets = null;
+    if (choice.settings === 'replace' && parts.settings) report.targets = await applyTargets(parts.settings[TARGETS_KEY]);
+
     for (const group of ['appearance', 'settings']) {
       if (choice[group] !== 'replace' || !parts[group]) continue;
       // «Sostituisci»: le impostazioni diventano identiche a quelle del backup (le chiavi assenti tornano iniziali)
@@ -810,6 +872,8 @@
   window.PicSpeak.backup = {
     combineLatest,
     makeSeal,
+    cleanTargets,
+    HINT_KEY,
     fileName,
     deviceLabel,
     BackupError,

@@ -2555,3 +2555,12 @@ body:not(.mode-adult) .grid-full-note { display: none; }
   .manual-action { align-items: flex-start; max-width: none; }
   .manual-result { text-align: left; }
 }
+
+/* Copie automatiche da ricollegare dopo un ripristino: riga evidenziata con «Non serve più» */
+.backup-hint {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  width: calc(100% - 32px); box-sizing: border-box; margin: 12px 0 4px; padding: 12px 16px;
+  background: #fff4e5; color: #4a2c00; border: 1px solid #f3c98b; border-radius: 12px;
+}
+.backup-hint-text { margin: 0; flex: 1 1 280px; font-size: 14px; line-height: 1.4; }
+.settings-section > .backup-hint + .setting-row { border-top: 0; }
