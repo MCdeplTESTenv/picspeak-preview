@@ -78,6 +78,57 @@
     notice = null;
   }
 
+  /*
+   * Pulsante di un salvataggio fatto a mano (backup su file, «Salva adesso» della cartella, copie su Dropbox), con
+   * l'esito scritto subito sotto: verde se è andato, rosso con il motivo se no. Così l'adulto vede che è fatto e non
+   * lo ripete. Mentre lavora il pulsante è grigio («Salvataggio…»), anche se nel frattempo la pagina si ridisegna.
+   * work() restituisce { text, error } oppure null (annullato dall'adulto: nessuna scritta).
+   * L'esito resta finché la pagina non si riapre (solo in memoria, per il profilo in uso).
+   */
+  const results = {};
+  const working = new Set();
+
+  function manualButton(key, label, primary, work) {
+    const box = el('div', 'manual-action');
+    const busy = working.has(key);
+    const btn = ui.button(busy ? t('manualWorking') : label, async () => {
+      if (working.has(key)) return;
+      working.add(key);
+      delete results[key];
+      btn.disabled = true;
+      btn.textContent = t('manualWorking');
+      if (line) line.remove();
+      let outcome = null;
+      try {
+        outcome = await work();
+      } catch (error) {
+        outcome = { text: t('manualFailed'), error: true };
+      } finally {
+        working.delete(key);
+      }
+      if (outcome) results[key] = { text: outcome.text, error: Boolean(outcome.error), profile: currentProfile() };
+      ui.render();
+    }, primary);
+    btn.disabled = busy;
+    box.append(btn);
+    const done = results[key];
+    let line = null;
+    if (!busy && done && done.profile === currentProfile()) {
+      line = el('p', `manual-result${done.error ? ' is-error' : ' is-ok'}`, done.error ? done.text : `✓ ${done.text}`);
+      line.setAttribute('role', 'status');
+      box.append(line);
+    }
+    return box;
+  }
+
+  function currentProfile() {
+    return (data.profile && data.profile.id) || '';
+  }
+
+  function failed(text) {
+    return { text: format('manualFailedWhy', { why: text }), error: true };
+  }
+
   // Riga con un pulsante disattivato e l'etichetta «Prossimamente»
   function comingRow(labelKey, helpKey, buttonKey) {
     const control = el('div', 'choice-group');
@@ -117,11 +168,12 @@
    * Chiede nome e password facoltativa, poi crea e salva il file. Restituisce true se il backup è stato salvato.
    * Usata anche prima di «Ripristina tutto» e di «Cancella tutto».
    */
-  async function saveBackup(where = 'local') {
+  // inline: dal pulsante della sezione, l'esito si scrive sotto il pulsante (manualButton) e non in cima alla sezione
+  async function saveBackup(where = 'local', inline = false) {
     // Archivio guasto: in memoria potrebbero esserci solo le schede di prova, mai un backup fatto con quelle
-    if (storage.saveProblem()) { await ui.showStorageProblem(); return false; }
+    if (storage.saveProblem()) { await ui.showStorageProblem(); return inline ? null : false; }
     // Il backup contiene le abitudini del bambino: con il PIN privacy serve anche qui (es. dal promemoria)
-    if (ui.requestPrivateAccess && !(await ui.requestPrivateAccess())) return false;
+    if (ui.requestPrivateAccess && !(await ui.requestPrivateAccess())) return inline ? null : false;
     const values = await ui.runDialog({
       title: t('backupSaveTitle'),
       help: t('backupSaveHelp'),
@@ -141,17 +193,20 @@
         return v;
       },
     });
-    if (!values) return false;
-    showBusy(t('backupSaving'), where);
+    if (!values) return inline ? null : false;
+    if (!inline) showBusy(t('backupSaving'), where);
     try {
       const file = await backup.create({ name: values.name, password: values.pass, fallbackName: t('backupFileWord') });
       backup.save(file.blob, file.name);
       await refreshReminder();
+      // Il tool non sa dove il browser mette il file: si dice «preparato», non «salvato nella cartella»
+      if (inline) return { text: format('manualFileDone', { time: timeText(new Date()), file: file.name }) };
       showNotice(format('backupSaved', { file: file.name }), false, where);
       return true;
     } catch (error) {
       const code = error instanceof backup.BackupError ? error.message : '';
       const key = { unsupported: 'backupOpenError_unsupported', verify: 'backupVerifyFailed' }[code] || 'backupSaveFailed';
+      if (inline) return { text: t(key), error: true };
       showNotice(t(key), true, where);
       return false;
     }
@@ -168,7 +223,7 @@
       ui.button(t('backupProfileBtn'), changeProfileName, false),
     );
     wrap.append(ui.settingRow('backupProfile', 'backupProfileHelp', nameControl));
-    wrap.append(ui.settingRow('backupNow', 'backupNowHelp', ui.button(t('backupNowBtn'), saveBackup, true)));
+    wrap.append(ui.settingRow('backupNow', 'backupNowHelp', manualButton('local', t('backupNowBtn'), true, () => saveBackup('local', true))));
 
     // Data dell'ultimo backup salvato da questo dispositivo (si legge dall'archivio, poi si scrive)
     const last = el('p', 'settings-help backup-last');
@@ -213,11 +268,14 @@
     }
   }
 
-  async function folderAction(fn) {
-    const ok = await fn().catch(() => false);
-    if (!ok) showNotice(t(folderBackup.info() && folderBackup.info().status === 'permission' ? 'folderNeedPermission' : 'folderErr'), true, 'folder');
-    else ui.render();
+  // «Salva adesso» della cartella: l'esito va sotto il pulsante
+  // Anche «Consenti» (ridà il permesso e salva): stesso esito, nello stesso posto
+  async function saveFolderNow(run = () => folderBackup.writeNow(true)) {
+    const ok = await run().catch(() => false);
     refreshReminder();
+    if (ok) return { text: format('manualSavedAt', { time: timeText(new Date()) }) };
+    const info = folderBackup.info();
+    return failed(t(info && info.status === 'permission' ? 'manualWhyPermission' : 'manualWhyFolder'));
   }
 
   async function stopFolder() {
@@ -254,9 +312,9 @@
     status.setAttribute('role', 'status');
     wrap.append(status);
     if (info.status === 'permission') {
-      wrap.append(ui.settingRow('folderAllow', 'folderAllowHelp', ui.button(t('folderAllowBtn'), () => folderAction(folderBackup.allow), true)));
+      wrap.append(ui.settingRow('folderAllow', 'folderAllowHelp', manualButton('folder', t('folderAllowBtn'), true, () => saveFolderNow(folderBackup.allow))));
     } else {
-      wrap.append(ui.settingRow('folderNow', 'folderNowHelp', ui.button(t('folderNowBtn'), () => folderAction(() => folderBackup.writeNow(true)), false)));
+      wrap.append(ui.settingRow('folderNow', 'folderNowHelp', manualButton('folder', t('folderNowBtn'), false, saveFolderNow)));
       // Cosa fare nel browser perché il permesso non si debba ridare a ogni apertura
       wrap.append(ui.settingRow('folderKeep', 'folderAllowHelp', el('span')));
     }
@@ -534,18 +592,17 @@
       // Senza onSubmit la finestra restituirebbe solo «true» e il nome scritto andrebbe perso
       onSubmit: (v) => v,
     });
-    if (!values) return;
-    showBusy(t('cloudPhotoSaving'), 'online');
+    if (!values) return null;
     try {
       await cloud.saveSnapshot('photo', values.name);
-      showNotice(t('cloudPhotoSaved'), false, 'online');
+      const name = String(values.name || '').trim();
+      return { text: name ? format('manualPhotoNamed', { name, time: timeText(new Date()) }) : format('manualPhotoAt', { time: timeText(new Date()) }) };
     } catch (error) {
-      showNotice(cloudErrorText(error), true, 'online');
+      return failed(cloudErrorText(error));
     }
   }
 
   async function syncDropbox() {
-    showBusy(t('cloudSyncing'), 'online');
     await cloud.syncNow();
     if (cloud.isAuto()) {
       // Si guarda anche se altri dispositivi hanno inviato qualcosa (le schede arrivano all'uscita dalla modalità adulto)
@@ -557,12 +614,12 @@
       if (changed) {
         // Ricarica la pagina e riapre questa sezione delle impostazioni
         ui.reopenAfterReload('backup');
-        return;
+        return null;
       }
     }
-    if (cloud.hasConflict()) { await askConflict(); return; }
+    if (cloud.hasConflict()) { await askConflict(); return null; }
     const st = cloud.status();
-    showNotice(st === 'idle' ? t('cloudSynced') : t(`cloudStatus_${st}`), st !== 'idle', 'online');
+    return st === 'idle' ? { text: format('manualSyncedAt', { time: timeText(new Date()) }) } : failed(t(`cloudStatus_${st}`));
   }
 
   function cloudStatusText() {
@@ -735,8 +792,8 @@
         ui.render();
       },
     )));
-    wrap.append(ui.settingRow('cloudSync', auto ? 'cloudSyncHelp' : 'cloudSyncHelpManual', ui.button(t('cloudSyncBtn'), syncDropbox, !auto && cloud.pending())));
-    wrap.append(ui.settingRow('cloudPhoto', 'cloudPhotoRowHelp', ui.button(t('cloudPhotoRowBtn'), saveNamedCopy, true)));
+    wrap.append(ui.settingRow('cloudSync', auto ? 'cloudSyncHelp' : 'cloudSyncHelpManual', manualButton('cloudSync', t('cloudSyncBtn'), !auto && cloud.pending(), syncDropbox)));
+    wrap.append(ui.settingRow('cloudPhoto', 'cloudPhotoRowHelp', manualButton('cloudPhoto', t('cloudPhotoRowBtn'), true, saveNamedCopy)));
     wrap.append(ui.settingRow('cloudOpen', 'cloudOpenHelp', ui.button(t('cloudOpenBtn'), openProfile, false)));
     if (cloud.isSynced()) wrap.append(ui.settingRow('cloudDevices', 'cloudDevicesRowHelp', ui.button(t('cloudDevicesBtn'), showDevices, false)));
     const off = ui.button(t('cloudDisconnectBtn'), disconnectDropbox, false);
@@ -1475,6 +1532,39 @@
     return box;
   }
 
+  /*
+   * Dati cancellati alla chiusura. L'app installata con Chrome o Edge (Windows, Mac, Android) usa gli stessi dati del
+   * sito aperto nel browser, che li ha già salvati prima dell'installazione: se si apre con l'archivio del tutto vuoto,
+   * il browser (o un programma di pulizia) li ha cancellati, di solito per l'opzione «cancella i dati dei siti alla
+   * chiusura». Lo si dice all'adulto in cima alle impostazioni, mai al bambino. Su iPad, iPhone e Safari l'app aggiunta
+   * alla schermata Home ha dati suoi e alla prima apertura è vuota davvero: lì l'avviso non compare.
+   * Solo per questa apertura: chiuso l'avviso non torna, a meno che i dati vengano cancellati di nuovo.
+   */
+  let wipedDismissed = false;
+
+  function dataWiped() {
+    if (wipedDismissed || !storage.startedEmpty()) return false;
+    const install = window.PicSpeak.install;
+    return !!(install && install.isStandalone() && navigator.userAgentData);
+  }
+
+  function wipedBanner() {
+    if (!dataWiped()) return null;
+    const box = el('div', 'settings-banner is-alert');
+    box.setAttribute('role', 'status');
+    const words = el('p', 'settings-banner-text');
+    words.append(el('strong', '', t('dataWipedTitle')), document.createTextNode(` ${t('dataWipedText')}`));
+    const actions = el('div', 'settings-banner-actions');
+    actions.append(
+      ui.button(t('dataWipedHow'), () => { ui.openGuideTopic('riparte-da-capo'); }, true),
+      ui.button(t('dataWipedRestore'), () => { restoreBackup(); }, false),
+      ui.button(t('close'), () => { wipedDismissed = true; ui.render(); }, false),
+    );
+    box.append(words, actions);
+    return box;
+  }
+
+  ui.addBanner(wipedBanner);
   ui.addBanner(reminderBanner);
   // Dropbox collegato o scollegato: il promemoria compare o sparisce
   if (cloud && cloud.onStatus) cloud.onStatus(() => { refreshReminder(); });

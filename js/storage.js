@@ -167,6 +167,18 @@
     emit(problemListeners);
   }
 
+  /*
+   * Archivio del tutto vuoto all'apertura (nessuna impostazione, nemmeno il timbro dei salvataggi): è un dispositivo
+   * mai usato, oppure il browser (o un programma di pulizia) ha cancellato i dati del sito. «Cancella tutto» lascia
+   * il timbro, quindi non conta. Serve all'avviso dei dati cancellati alla chiusura (settings-backup.js).
+   */
+  let emptyChecked = false;
+  let emptyAtStart = false;
+
+  function startedEmpty() {
+    return emptyAtStart;
+  }
+
   function openDb() {
     if (broken) return Promise.reject(new Error('archivio non disponibile'));
     if (dbPromise) return dbPromise;
@@ -194,7 +206,21 @@
         // Collegamento chiuso dal browser (o da un'altra scheda con una versione nuova): la prossima volta si riapre
         db.onclose = () => { if (dbPromise === opening) dbPromise = null; };
         db.onversionchange = () => { db.close(); if (dbPromise === opening) dbPromise = null; };
-        resolve(db);
+        if (emptyChecked) { resolve(db); return; }
+        // Prima apertura della sessione: si guarda se l'archivio è del tutto vuoto, prima di qualsiasi scrittura
+        // (vedi startedEmpty). Una sola lettura minima; se non riesce si va avanti come sempre.
+        const ready = () => {
+          emptyChecked = true;
+          if (timedOut) db.close();
+          else resolve(db);
+        };
+        try {
+          const count = db.transaction(SETTINGS, 'readonly').objectStore(SETTINGS).count();
+          count.onsuccess = () => { emptyAtStart = count.result === 0; ready(); };
+          count.onerror = ready;
+        } catch (error) {
+          ready();
+        }
       };
       request.onerror = () => reject(request.error);
       // Il browser non risponde: si smette di aspettare (il tentativo successivo riapre)
@@ -652,7 +678,7 @@
 
   window.PicSpeak = window.PicSpeak || {};
   window.PicSpeak.storage = {
-    name: DB_NAME, get, set, remove, clearAll, requestPersistence, persistenceStatus, keepData, getRecord, getAllRecords, putRecord, putRecords, deleteRecord,
+    name: DB_NAME, startedEmpty, get, set, remove, clearAll, requestPersistence, persistenceStatus, keepData, getRecord, getAllRecords, putRecord, putRecords, deleteRecord,
     getRecordsByPrefix, deleteRecords, onChange, saveProblem, onSaveProblem, isKnown, markLoaded, currentStamp, onReloadSuggested, tryRecover,
     PROFILE_KEYS, activeProfileId, setActiveProfileId, newProfileId,
     getProfileSettings, setProfileSettings, removeProfileSettings,

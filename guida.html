@@ -1612,6 +1612,30 @@
         <li>non usate «Cancella tutto»: ripristinate l’ultimo backup (vedi
           <a href="#backup">Fare un backup e ripristinarlo</a>).</li>
       </ul>
+      <h4 id="riparte-da-capo">Se PicSpeak riparte da capo a ogni apertura</h4>
+      <p>Se ogni volta che aprite PicSpeak ritrovate le schede di prova, senza il vostro profilo, quasi sempre è il
+        browser che cancella i dati dei siti quando lo chiudete. Lo fa per un’opzione del browser o per un programma di
+        pulizia (per esempio la «pulizia del browser» di alcuni antivirus). PicSpeak non può impedirlo, ma se ne accorge:
+        con l’app installata su computer o Android, in cima alle impostazioni compare l’avviso «PicSpeak si è aperto
+        senza i dati salvati», con i pulsanti <strong>Come evitarlo</strong> (porta qui) e
+        <strong>Ricarica un backup</strong>.</p>
+      <p>Per evitarlo, spegnete l’opzione oppure aggiungete PicSpeak ai siti che possono sempre salvare:</p>
+      <ul>
+        <li><strong>Edge:</strong> <span class="where"><span>Impostazioni</span><span>Privacy, ricerca e servizi</span><span>Scegli
+          cosa cancellare ogni volta che chiudi il browser</span></span>: spegnete «Cookie e altri dati del sito», oppure
+          aggiungete <strong>mcdepltestenv.github.io</strong> con «Aggiungi» accanto a «Non cancellare». Si arriva
+          subito alla pagina giusta scrivendo <strong>edge://settings/clearBrowsingDataOnClose</strong> nella barra degli
+          indirizzi.</li>
+        <li><strong>Chrome:</strong> <span class="where"><span>Impostazioni</span><span>Privacy e sicurezza</span><span>Impostazioni
+          sito</span><span>Dati sul dispositivo</span></span>: scegliete «Consenti ai siti di salvare dati sul
+          dispositivo», oppure aggiungete <strong>mcdepltestenv.github.io</strong> tra i siti che possono sempre salvare
+          dati. Si arriva subito alla pagina giusta scrivendo <strong>chrome://settings/content/siteData</strong> nella
+          barra degli indirizzi.</li>
+        <li><strong>Programmi di pulizia:</strong> togliete il browser dalla pulizia automatica, o almeno i dati dei
+          siti.</li>
+      </ul>
+      <p>Poi ricaricate l’ultimo backup (vedi <a href="#backup">Fare un backup e ripristinarlo</a>): da quel momento
+        PicSpeak ricorda tutto anche dopo la chiusura.</p>
       <p class="to-index"><a href="#indice">↑ Torna all’indice</a></p>
     </section>
 
@@ -1636,6 +1660,10 @@
         <li>Toccate <strong>Salva backup</strong>. Il file va nella cartella Download; su iPad e iPhone si sceglie dove
           tenerlo nell’app File.</li>
       </ol>
+      <p>Quando il file è pronto, sotto il pulsante compare in verde «Backup preparato alle…» con l’ora. Se qualcosa
+        non va, la scritta è rossa e dice il motivo. Mentre lavora il pulsante diventa grigio con scritto
+        «Salvataggio…», così non lo si tocca due volte per sbaglio. Lo stesso succede con <strong>Salva adesso</strong>
+        della cartella e con <strong>Aggiorna adesso</strong> e <strong>Salva una copia</strong> di Dropbox.</p>
       <p>Prima di consegnare il file PicSpeak lo riapre da solo, come farebbe un ripristino, e controlla che ci siano
         tutte le schede, tutti i modelli e tutte le immagini. Se qualcosa non torna rifà il backup da capo; solo se
         non riesce nemmeno così compare un avviso e il file non viene salvato.</p>
@@ -1758,7 +1786,9 @@
         <li>Se avete tolto il permesso nelle impostazioni del browser, o avete spostato o cancellato la cartella, la
           sezione lo dice: toccate <strong>Consenti</strong> o <strong>Cambia…</strong> per sceglierne un’altra.</li>
       </ul>
-      <p><strong>Salva adesso</strong> salva subito, per esempio prima di togliere la chiavetta. <strong>Smetti</strong>
+      <p><strong>Salva adesso</strong> salva subito, per esempio prima di togliere la chiavetta: sotto il pulsante
+        compare in verde «Salvato alle…» con l’ora, oppure in rosso il motivo se la copia non è riuscita (per esempio
+        cartella non raggiungibile). <strong>Smetti</strong>
         ferma le copie di questo profilo; i file già salvati restano nella cartella. Per tornare a una copia si usa
         <strong>Ripristina…</strong> e si sceglie il file dalla cartella, come per <a href="#backup">un backup su file</a>,
         scrivendo la password se c’è.</p>
@@ -1807,7 +1837,8 @@
       <p>In <strong>Aggiornamento</strong> scegliete come si salva la copia. Si parte da <strong>Manuale</strong>.</p>
       <ul>
         <li><strong>Manuale</strong>: PicSpeak non invia e non riceve nulla da solo. Toccate <strong>Aggiorna adesso</strong>
-          quando volete salvare le modifiche su Dropbox e prendere subito quelle degli altri dispositivi; anche <strong>Salva una copia</strong> salva una copia con nome. Se vi dimenticate, la
+          quando volete salvare le modifiche su Dropbox e prendere subito quelle degli altri dispositivi; anche <strong>Salva una copia</strong> salva una copia con nome. Sotto il pulsante una scritta verde con l’ora
+          conferma che la copia è su Dropbox; se è rossa dice perché non è riuscita (per esempio niente internet). Se vi dimenticate, la
           copia su Dropbox resta indietro: la riga in alto dice «Modifiche in attesa di invio».</li>
         <li><strong>Automatico</strong>: la copia si salva da sola e, con più dispositivi, le modifiche arrivano da sole
           anche sugli altri.</li>
@@ -2117,6 +2148,7 @@
         <li><a href="#conservazione">Conservazione dei dati</a></li>
         <li><a href="#crediti">Crediti</a></li>
         <li><a href="#non-salva">Dati che non si salvano</a></li>
+        <li><a href="#riparte-da-capo">Dati cancellati alla chiusura</a></li>
         <li><a href="#dati">Dati e privacy</a></li>
         <li><a href="#eliminare">Eliminare tessere e cartelle</a></li>
         <li><a href="#modelli">Esporta</a></li>

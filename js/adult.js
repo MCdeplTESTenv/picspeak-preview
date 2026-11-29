@@ -2329,6 +2329,7 @@
     openSettings,
     reopenAfterReload,
     addBanner: (make) => { banners.push(make); },
+    openGuideTopic,
     showStorageProblem,
     // Nuova categoria nel menu delle impostazioni, dopo quella indicata
     // Sezione in più in una categoria esistente (es. «Frase» in Voce e frase, da communication.js)

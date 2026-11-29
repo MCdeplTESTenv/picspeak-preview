@@ -2545,3 +2545,13 @@ body:not(.mode-adult) .grid-full-note { display: none; }
 .editor-more.is-collapsed { padding-bottom: 0; }
 .editor-delete-row { margin-top: 4px; }
 .editor-look + .editor-options { margin-top: -6px; }
+
+/* Esito di un salvataggio fatto a mano, sotto il suo pulsante (verde riuscito, rosso non riuscito) */
+.manual-action { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 360px; }
+.manual-result { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.35; text-align: right; }
+.manual-result.is-ok { color: #146c2e; }
+.manual-result.is-error { color: #8a1c1c; }
+@media (max-width: 720px) {
+  .manual-action { align-items: flex-start; max-width: none; }
+  .manual-result { text-align: left; }
+}
