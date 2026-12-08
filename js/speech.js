@@ -68,9 +68,14 @@
     return best(pool.filter((v) => v.localService)) || (online ? best(pool) : null);
   }
 
+  // Voci che in questa sessione hanno dato errore (es. su Android una voce elencata ma non scaricata, o rotta dopo un
+  // aggiornamento del sistema): non si scelgono più fino alla prossima apertura del tool
+  const failedVoices = new Set();
+
   function bestVoice(locale) {
     const lang = locale.split('-')[0];
-    return pickVoice(voicesFor(locale), locale, prefs.voiceByLang[lang], navigator.onLine);
+    const pool = voicesFor(locale).filter((v) => !failedVoices.has(v.name));
+    return pickVoice(pool, locale, prefs.voiceByLang[lang], navigator.onLine);
   }
 
   /*
@@ -84,14 +89,17 @@
   let current = null; // lettura in corso: { queued, utterance, done, finish }
   let watchdog = 0;
 
-  function buildUtterance(text, locale) {
+  function buildUtterance(text, locale, defaultVoice) {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = locale;
     // Se l'elenco delle voci non è ancora arrivato (Chrome/Edge lo caricano dopo), lo si chiede di nuovo prima di
-    // scegliere: senza una voce indicata il browser userebbe la sua predefinita, che potrebbe essere online
-    if (!voices.length) voices = synth.getVoices();
-    const voice = bestVoice(locale);
-    if (voice) utterance.voice = voice;
+    // scegliere: senza una voce indicata il browser userebbe la sua predefinita, che potrebbe essere online.
+    // defaultVoice: nuovo tentativo dopo un errore, con la voce predefinita del dispositivo per la lingua.
+    if (!defaultVoice) {
+      if (!voices.length) voices = synth.getVoices();
+      const voice = bestVoice(locale);
+      if (voice) utterance.voice = voice;
+    }
     utterance.rate = prefs.rate;
     utterance.pitch = prefs.pitch;
     utterance.volume = 1;
@@ -104,7 +112,17 @@
 
   // Avvia una lettura; quando finisce (o va in errore) passa alla parola successiva della coda
   function start(job, queued) {
-    const utterance = buildUtterance(job.text, job.locale);
+    let utterance;
+    try {
+      utterance = buildUtterance(job.text, job.locale, job.defaultVoice);
+    } catch (e) {
+      // Mai bloccare il tool: chi aspetta la fine (es. «cancella la frase dopo la lettura») viene avvisato
+      console.warn('PicSpeak: lettura non preparata', e);
+      notifyEnd(job);
+      // Le parole ancora in coda si leggono lo stesso
+      if (queued) next();
+      return;
+    }
     // Il riferimento all'utterance resta in «current»: su Safari, se si perde, l'evento di fine può non arrivare
     const entry = { queued, utterance, done: false, late: false };
     entry.finish = () => {
@@ -119,7 +137,23 @@
       }
     };
     utterance.addEventListener('end', entry.finish);
-    utterance.addEventListener('error', entry.finish);
+    utterance.addEventListener('error', (event) => {
+      const reason = event && event.error;
+      // Lettura fermata dal tool (nuova frase, cancella): non è un guasto
+      if (reason === 'interrupted' || reason === 'canceled') { entry.finish(); return; }
+      console.warn('PicSpeak: errore della voce', reason, utterance.voice && utterance.voice.name);
+      // Errore con una voce scelta: la si scarta e si riprova una volta con la voce predefinita del dispositivo,
+      // così il tool non resta muto per colpa di una sola voce
+      if (utterance.voice && !job.defaultVoice && current === entry && !entry.done) {
+        failedVoices.add(utterance.voice.name);
+        entry.done = true;
+        current = null;
+        clearTimeout(watchdog);
+        start({ ...job, defaultVoice: true }, queued);
+        return;
+      }
+      entry.finish();
+    });
     current = entry;
     // Rete di sicurezza: se il browser non avvisa della fine (capita su Safari), si va avanti lo stesso
     clearTimeout(watchdog);
@@ -131,7 +165,15 @@
       entry.finish();
     };
     watchdog = setTimeout(check, expected);
-    synth.speak(utterance);
+    try {
+      // Chrome (soprattutto su Android) può restare «in pausa» dopo che la pagina è passata in secondo piano:
+      // in pausa ogni nuova lettura resta muta finché non si riprende
+      if (synth.paused) synth.resume();
+      synth.speak(utterance);
+    } catch (e) {
+      console.warn('PicSpeak: lettura non avviata', e);
+      entry.finish();
+    }
   }
 
   function next() {

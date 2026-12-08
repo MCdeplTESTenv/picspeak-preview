@@ -8,7 +8,7 @@
  *  - gli indirizzi delle immagini non si prendono dalla risposta: si ricostruiscono dall'id (Openverse) o si
  *    accettano solo se sono su upload.wikimedia.org (Commons), come previsto dalla CSP;
  *  - si scaricano solo miniature bitmap; js/symbols.js controlla la firma del file (PNG, JPEG o WebP), le
- *    dimensioni dichiarate e la ridisegna a 256 px: si salva solo la bitmap ridisegnata, mai il file originale;
+ *    dimensioni dichiarate e la ridisegna (al massimo 512 px): si salva solo la bitmap ridisegnata, mai il file originale;
  *  - Openverse ha il filtro dei contenuti per adulti (mature=false); Commons non ne ha uno, quindi su entrambe
  *    si scartano anche i risultati con parole sensibili in titolo, descrizione, etichette o categorie, e non si
  *    cerca proprio se la parola cercata è una di queste. È una protezione in più, non una garanzia: l'adulto
@@ -24,6 +24,7 @@
   const MAX_JSON_BYTES = 1024 * 1024;
   const TIMEOUT_MS = 10000;
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  const LICENSE_HOSTS = /^((www\.)?creativecommons\.org|([a-z0-9-]+\.)*wikimedia\.org|([a-z0-9-]+\.)*wikipedia\.org|(www\.)?gnu\.org)$/;
   const SAFE_URL = /^https:\/\/[A-Za-z0-9.-]+\/[\w\-./#?=&%~]*$/;
 
   // Licenze accettate da Openverse (niente «non opere derivate»: l'immagine viene ridimensionata)
@@ -73,7 +74,10 @@
   function safeLicenseUrl(url) {
     if (typeof url !== 'string') return '';
     const https = url.replace(/^(https?:)?\/\//, 'https://');
-    return https.length <= 200 && SAFE_URL.test(https) ? https : '';
+    if (https.length > 200 || !SAFE_URL.test(https)) return '';
+    // Il link finisce nei Crediti, aperti anche senza PIN: solo i siti delle licenze, mai un sito qualsiasi
+    const host = https.slice(8).split('/')[0].toLowerCase();
+    return LICENSE_HOSTS.test(host) ? https : '';
   }
 
   async function fetchJson(url) {

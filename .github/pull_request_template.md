@@ -9,6 +9,7 @@
 ## Lista di controllo
 - [ ] La pull request va verso `sviluppo`.
 - [ ] Solo HTML, CSS e JavaScript puro: nessuna libreria, nessun passaggio di build.
+- [ ] **Voce provata a orecchio su un telefono o tablet vero**: parola della tessera, frase con l'altoparlante e «▶ Prova la voce» nelle impostazioni.
 - [ ] Provata su computer e su tablet o telefono, in modalità bambino e adulto (indica sopra i browser).
 - [ ] Nessun `innerHTML` con dati variabili, nessun `eval`, Content-Security-Policy non allargata.
 - [ ] Nessun dato del bambino verso l'esterno; nessuna chiave o token nei file.

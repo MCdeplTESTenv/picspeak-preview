@@ -61,6 +61,9 @@ Le regole complete sono in [SECURITY.md](SECURITY.md). In breve:
 ## 4. Prima di aprire la pull request
 1. Prova il tool almeno in un browser su computer e in uno su tablet o telefono (anche con gli strumenti per
    sviluppatori del browser), in modalità bambino e adulto.
+   **Prima di tutto la voce**: PicSpeak serve a parlare. Su un telefono o tablet vero ascolta la parola di una
+   tessera, la frase con l'altoparlante e «▶ Prova la voce» nelle impostazioni. Se una delle tre resta muta, la pull
+   request non si può unire.
 2. Nella descrizione della pull request scrivi cosa cambia, chi la usa (bambino o adulto), come provarla e su quali
    dispositivi e browser l'hai provata.
 3. Messaggi dei commit in italiano, nella forma `tipo: descrizione` (`feat`, `fix`, `docs`, `refactor`, `style`).
