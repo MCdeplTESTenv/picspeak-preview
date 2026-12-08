@@ -9,7 +9,7 @@
  *    attiva; le immagini si scaricano dalla CDN della fonte una alla volta, solo quella scelta, e poi restano
  *    salvate sul dispositivo come gli altri simboli. Verso la CDN (jsDelivr) vanno solo i codici delle emoji
  *    mostrate: non la parola, ma ne rivelano il significato, quindi solo con «Cerca» e la ricerca online consentita.
- *  - "openverse" (attiva all'inizio) e "wikimedia" (Wikimedia Commons, spenta all'inizio): immagini con licenza
+ *  - "openverse" e "wikimedia" (Wikimedia Commons), spente all'inizio: immagini con licenza
  *    libera cercate su internet. Il codice sta in js/web-images.js e si carica solo alla prima ricerca che le usa;
  *    ogni immagine ha il suo autore e la sua licenza, salvati nel record e mostrati nei Crediti.
  * Traduzione italiano → inglese (per i pacchetti con parole inglesi), in quest'ordine:
@@ -195,9 +195,9 @@
   // ---------- Fonti attive ----------
 
   const SOURCE_DEFAULTS = {
-    arasaac: true, mulberry: false, openmoji: false, twemoji: false, openverse: true, wikimedia: false, photo: true, camera: true,
+    arasaac: true, mulberry: false, openmoji: false, twemoji: false, openverse: false, wikimedia: false, photo: true, camera: true,
   };
-  // openverse/wikimedia (aggiunte l'08/12/2026): chi non le aveva salvate trova Openverse attiva e Commons spenta
+  // openverse/wikimedia (aggiunte l'08/12/2026): spente finché l'adulto non le attiva
   // camera: pulsante «Scatta una foto» nella modifica della tessera (aggiunto il 26/11/2026: chi non l'aveva
   // salvato lo trova attivo, come prima, quando la fotocamera si apriva solo dal pulsante delle immagini)
 

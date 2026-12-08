@@ -1,5 +1,5 @@
 /*
- * Immagini libere da internet: Openverse (attiva all'inizio) e Wikimedia Commons (spenta all'inizio).
+ * Immagini libere da internet: Openverse e Wikimedia Commons (spente all'inizio, le attiva l'adulto).
  * Questo file NON si carica all'avvio: lo richiama js/symbols.js solo la prima volta che l'adulto preme «Cerca»
  * con una di queste fonti attiva e la ricerca online consentita.
  *

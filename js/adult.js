@@ -366,7 +366,7 @@
     habitsFileTitle: 'previsione', ctxTitle: 'contesti', ctxBuiltinTitle: 'contesti-pronti', secColorsTitle: 'aspetto',
     secQuickTitle: 'pulsanti-rapidi', secTouchTitle: 'tocco', secSentenceOptTitle: 'frase', secBackupLocalTitle: 'backup',
     secFolderTitle: 'backup-cartella', secBackupOnlineTitle: 'backup-online', secBackupRestoreTitle: 'ripristino',
-    secSourcesOnlineTitle: 'simboli',
+    secSourcesOnlineTitle: 'simboli', secSourcesWebTitle: 'simboli',
   };
 
   // La guida si apre in una finestra sopra le impostazioni: chiudendola si torna dove si era
@@ -1218,7 +1218,8 @@
   }
 
   // Fonti dei simboli: ognuna con stile e "quando sceglierla"; attivazione salvata in 'symbolSources'.
-  // Divise in tre sezioni: online (ARASAAC e Twemoji, si cerca su internet ogni volta), pacchetti scaricabili
+  // Divise in quattro sezioni: online (ARASAAC e Twemoji, si cerca su internet ogni volta), immagini da internet
+  // (Openverse e Wikimedia Commons: foto e disegni, non simboli), pacchetti scaricabili
   // (Mulberry e OpenMoji, scaricati una sola volta quando vengono attivati) e foto/fotocamera.
   // site/license: link al sito di chi pubblica la raccolta e alla licenza (solo nelle impostazioni, dietro PIN).
   const CC_BY_NC_SA = { label: 'CC BY-NC-SA 4.0', path: 'by-nc-sa/4.0' };
@@ -1230,7 +1231,10 @@
       // Fonte online leggera: nessun pacchetto, si scarica solo il simbolo scelto
       { id: 'twemoji', nameKey: 'srcTwemoji', descKey: 'srcTwemojiDesc', online: true,
         site: 'https://github.com/jdecked/twemoji', license: CC_BY },
-      // Immagini libere da internet: licenza diversa per ogni immagine (salvata con l'immagine, nei Crediti)
+    ] },
+    // Immagini (foto e disegni), non simboli: gruppo a parte, spente all'inizio. Licenza diversa per ogni immagine
+    // (salvata con l'immagine, nei Crediti)
+    { key: 'secSourcesWeb', titleKey: 'secSourcesWebTitle', helpKey: 'secSourcesWebHelp', sources: [
       { id: 'openverse', nameKey: 'srcOpenverse', descKey: 'srcOpenverseDesc', web: true, site: 'https://openverse.org', siteName: 'Openverse' },
       { id: 'wikimedia', nameKey: 'srcWikimedia', descKey: 'srcWikimediaDesc', web: true, site: 'https://commons.wikimedia.org', siteName: 'Wikimedia Commons' },
     ] },
