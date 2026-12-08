@@ -32,7 +32,7 @@
   const SVG_TIMEOUT_MS = 10000;
   const MAX_GRID = 60; // righe o colonne dichiarate
   const MAX_COLS = 12; // colonne di PicSpeak
-  const SOURCES = ['arasaac', 'mulberry', 'openmoji', 'twemoji', 'photo', 'other'];
+  const SOURCES = ['arasaac', 'mulberry', 'openmoji', 'twemoji', 'openverse', 'wikimedia', 'photo', 'other'];
   const ARASAAC_URL = /^https:\/\/(?:static|api)\.arasaac\.org\/(?:api\/)?pictograms\/(\d{1,7})(?:[/?_.]|$)/;
   // Comandi della striscia frase che PicSpeak ha già nei suoi pulsanti: le tessere che fanno solo questo
   // non si importano (resterebbe una tessera che pronuncia «cancella» invece di cancellare)
@@ -523,6 +523,8 @@
       license.source_url = 'https://openmoji.org';
     } else if (image.source === 'twemoji') {
       license.source_url = 'https://github.com/jdecked/twemoji';
+    } else if (symbols.WEB_IDS.includes(image.source)) {
+      license.source_url = symbols.webPageUrl(image.source, image.sourceId) || symbols.SOURCE_INFO[image.source].url;
     }
     return license;
   }

@@ -9,6 +9,9 @@
  *    attiva; le immagini si scaricano dalla CDN della fonte una alla volta, solo quella scelta, e poi restano
  *    salvate sul dispositivo come gli altri simboli. Verso la CDN (jsDelivr) vanno solo i codici delle emoji
  *    mostrate: non la parola, ma ne rivelano il significato, quindi solo con «Cerca» e la ricerca online consentita.
+ *  - "openverse" (attiva all'inizio) e "wikimedia" (Wikimedia Commons, spenta all'inizio): immagini con licenza
+ *    libera cercate su internet. Il codice sta in js/web-images.js e si carica solo alla prima ricerca che le usa;
+ *    ogni immagine ha il suo autore e la sua licenza, salvati nel record e mostrati nei Crediti.
  * Traduzione italiano → inglese (per i pacchetti con parole inglesi), in quest'ordine:
  *   dizionario locale (symbols/it-en.json) → ponte ARASAAC (stesso pittogramma in inglese) → MyMemory.
  * Rete: solo HTTPS verso i domini ammessi dalla CSP; verso l'esterno va solo la parola cercata.
@@ -28,6 +31,8 @@
   const PACK_CACHE_PREFIX = 'picspeak-anteprima-pack-';
   const PACK_IDS = ['mulberry', 'openmoji'];
   const ONLINE_IDS = ['twemoji'];
+  // Immagini libere da internet (codice caricato solo quando serve: js/web-images.js)
+  const WEB_IDS = ['openverse', 'wikimedia'];
   // Versioni fissate: le immagini non cambiano sotto i piedi se la fonte pubblica novità
   const TWEMOJI_BASE = 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets';
   const MAX_SVG_BYTES = 256 * 1024; // un'emoji Twemoji pesa pochi KB
@@ -52,8 +57,13 @@
       name: 'Twemoji', author: 'Twitter, Inc. e collaboratori (jdecked/twemoji)', owner: '',
       license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://github.com/jdecked/twemoji',
     },
+    // Autore e licenza cambiano da immagine a immagine: si salvano nel record di ognuna
+    openverse: { name: 'Openverse', url: 'https://openverse.org' },
+    wikimedia: { name: 'Wikimedia Commons', url: 'https://commons.wikimedia.org' },
   };
-  const ID_PREFIX = { arasaac: 'img_ar_', mulberry: 'img_mb_', openmoji: 'img_om_', twemoji: 'img_tw_' };
+  const ID_PREFIX = {
+    arasaac: 'img_ar_', mulberry: 'img_mb_', openmoji: 'img_om_', twemoji: 'img_tw_', openverse: 'img_ov_', wikimedia: 'img_wm_',
+  };
 
   // ---------- Utilità ----------
 
@@ -184,7 +194,10 @@
 
   // ---------- Fonti attive ----------
 
-  const SOURCE_DEFAULTS = { arasaac: true, mulberry: false, openmoji: false, twemoji: false, photo: true, camera: true };
+  const SOURCE_DEFAULTS = {
+    arasaac: true, mulberry: false, openmoji: false, twemoji: false, openverse: true, wikimedia: false, photo: true, camera: true,
+  };
+  // openverse/wikimedia (aggiunte l'08/12/2026): chi non le aveva salvate trova Openverse attiva e Commons spenta
   // camera: pulsante «Scatta una foto» nella modifica della tessera (aggiunto il 26/11/2026: chi non l'aveva
   // salvato lo trova attivo, come prima, quando la fotocamera si apriva solo dal pulsante delle immagini)
 
@@ -442,6 +455,34 @@
     }
   }
 
+  // ---------- Immagini libere da internet (Openverse, Wikimedia Commons) ----------
+
+  // Carica js/web-images.js una sola volta, alla prima ricerca che lo usa (nessun peso all'avvio)
+  let webModulePromise = null;
+  function webModule() {
+    if (window.PicSpeak.webImages) return Promise.resolve(window.PicSpeak.webImages);
+    if (!webModulePromise) {
+      webModulePromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'js/web-images.js';
+        script.onload = () => (window.PicSpeak.webImages ? resolve(window.PicSpeak.webImages) : reject(new Error('web-module')));
+        script.onerror = () => { webModulePromise = null; script.remove(); reject(new Error('web-module')); };
+        document.head.append(script);
+      });
+    }
+    return webModulePromise;
+  }
+
+  // Pagina dell'immagine originale (per i crediti), ricostruita dall'id salvato
+  function webPageUrl(source, sourceId) {
+    const id = String(sourceId || '');
+    if (source === 'openverse' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) {
+      return `https://openverse.org/image/${id}`;
+    }
+    if (source === 'wikimedia' && /^\d{1,12}$/.test(id)) return `https://commons.wikimedia.org/?curid=${id}`;
+    return '';
+  }
+
   // ---------- Ricerca ----------
 
   function matches(keywords, terms) {
@@ -523,10 +564,11 @@
   /*
    * Ricerca completa. "online" dice se si può usare internet (interruttore già controllato dall'interfaccia).
    * onUpdate(groups) viene chiamata più volte: prima i risultati sul dispositivo, poi quelli online.
-   * groups = { device, arasaac, mulberry, openmoji, twemoji } con { state, items };
+   * groups = { device, arasaac, mulberry, openmoji, twemoji, openverse, wikimedia } con { state, items };
+   * web = false: senza le immagini da internet (per «Più tessere insieme», che sceglie da sola la prima immagine).
    * stati: 'loading' | 'done' | 'error'.
    */
-  async function search(rawTerm, { online, onUpdate }) {
+  async function search(rawTerm, { online, onUpdate, web = true }) {
     const term = normalize(rawTerm);
     const groups = {};
     const emit = () => onUpdate({ ...groups });
@@ -568,12 +610,32 @@
       emit();
     }
 
+    // Immagini libere da internet: in parallelo alle altre ricerche online, in inglese se il dizionario conosce
+    // la parola (le descrizioni sono quasi tutte in inglese), altrimenti con la parola scritta
+    const webIds = online && web ? WEB_IDS.filter((id) => sources[id]) : [];
+    let webDone = null;
+    if (webIds.length) {
+      const query = lang === 'it' && enTerms.length ? enTerms[0] : term;
+      webIds.forEach((id) => { groups[id] = { state: 'loading', items: [] }; });
+      emit();
+      webDone = Promise.all(webIds.map(async (id) => {
+        try {
+          const items = await (await webModule()).search(id, query, term, lang);
+          groups[id] = { state: 'done', items: items.filter((r) => !device.some((d) => d.imageId === r.imageId)) };
+        } catch (error) {
+          groups[id] = { state: 'error', items: [] };
+        }
+        emit();
+      }));
+    }
+
     if (!online || !sources.arasaac) {
       if (online && lang === 'it' && !enTerms.length && englishUsers) {
         // ARASAAC spento: la traduzione online serve solo ai pacchetti e alle altre fonti
         enTerms = await myMemory(term).catch(() => []);
         if (enTerms.length) await refreshEnglish();
       }
+      if (webDone) await webDone;
       return groups;
     }
 
@@ -595,6 +657,7 @@
       groups.arasaac = { state: 'error', items: [] };
       emit();
     }
+    if (webDone) await webDone;
     return groups;
   }
 
@@ -609,7 +672,8 @@
     const info = SOURCE_INFO[result.source];
     if (!info) throw new Error('unknown-source');
     let blob;
-    if (result.source === 'arasaac') {
+    // Immagini da internet: solo la miniatura, controllata e ridisegnata a 256 px come gli altri simboli
+    if (result.source === 'arasaac' || WEB_IDS.includes(result.source)) {
       blob = await downloadImage(result.file);
     } else if (result.source === 'twemoji') {
       blob = await downloadSvgAsImage(result.file);
@@ -626,10 +690,10 @@
       id: result.imageId,
       source: result.source,
       sourceId: result.sourceId,
-      author: info.author,
-      owner: info.owner,
-      license: info.license,
-      licenseUrl: info.licenseUrl,
+      author: WEB_IDS.includes(result.source) ? (result.author || '') : info.author,
+      owner: info.owner || '',
+      license: WEB_IDS.includes(result.source) ? result.license : info.license,
+      licenseUrl: WEB_IDS.includes(result.source) ? (result.licenseUrl || '') : info.licenseUrl,
       mime: blob.type,
       blob,
       keywords: result.keywords || {},
@@ -641,6 +705,8 @@
     SOURCE_INFO,
     PACK_IDS,
     ONLINE_IDS,
+    WEB_IDS,
+    webPageUrl,
     activeSources,
     loadSourceIndex,
     removeSource,

@@ -262,6 +262,7 @@
       async function searchRow(row, online, mySeq) {
         const groups = await symbols.search(row.word, {
           online,
+          web: false, // le immagini da internet si scelgono una per una, da «Cerca simbolo»
           onUpdate: (g) => {
             if (mySeq !== seq) return;
             row.items = flattenGroups(g);

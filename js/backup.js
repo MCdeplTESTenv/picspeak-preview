@@ -62,7 +62,7 @@
       'keepScreenOn', 'autoFullscreen', 'openSections', 'sectionState'],
   };
   const PACK_NAMES = { mulberry: 'Mulberry', openmoji: 'OpenMoji' };
-  const ONLINE_SOURCES = { twemoji: 'Twemoji' };
+  const ONLINE_SOURCES = { twemoji: 'Twemoji', openverse: 'Openverse', wikimedia: 'Wikimedia Commons' };
   const RESERVED_KEYS = ['__proto__', 'constructor', 'prototype'];
 
   class BackupError extends Error {}
@@ -812,7 +812,7 @@
       await storage.set('userTemplates', list);
     }
 
-    // Fonti online (Twemoji, scaricata da un sito esterno): un backup non le accende da solo su questo dispositivo;
+    // Fonti online (Twemoji, Openverse e Wikimedia Commons, da siti esterni): un backup non le accende da solo su questo dispositivo;
     // restano come sono qui e l'adulto è avvisato, così decide lui se attivarle
     report.online = [];
     if (choice.settings === 'replace' && parts.settings && parts.settings.symbolSources

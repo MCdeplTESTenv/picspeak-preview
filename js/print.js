@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  const { i18n, data, app, storage, settingsUi: ui } = window.PicSpeak;
+  const { i18n, data, app, storage, symbols, settingsUi: ui } = window.PicSpeak;
   const t = i18n.t;
 
   const KEY = 'printOptions';
@@ -45,7 +45,7 @@
       else if (image.source === 'mulberry') lines.add(t('printCreditMulberry'));
       else if (image.source === 'openmoji') lines.add(t('printCreditOpenmoji'));
       else if (image.source === 'twemoji') lines.add(t('printCreditTwemoji'));
-      else if (image.source === 'other' && (image.author || image.license)) {
+      else if ((image.source === 'other' || symbols.WEB_IDS.includes(image.source)) && (image.author || image.license)) {
         lines.add([image.author, image.license, image.licenseUrl && image.licenseUrl.replace(/^https:\/\//, '')]
           .filter(Boolean).join(' – '));
       }

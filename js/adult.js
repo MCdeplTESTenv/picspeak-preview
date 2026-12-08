@@ -1230,6 +1230,9 @@
       // Fonte online leggera: nessun pacchetto, si scarica solo il simbolo scelto
       { id: 'twemoji', nameKey: 'srcTwemoji', descKey: 'srcTwemojiDesc', online: true,
         site: 'https://github.com/jdecked/twemoji', license: CC_BY },
+      // Immagini libere da internet: licenza diversa per ogni immagine (salvata con l'immagine, nei Crediti)
+      { id: 'openverse', nameKey: 'srcOpenverse', descKey: 'srcOpenverseDesc', web: true, site: 'https://openverse.org', siteName: 'Openverse' },
+      { id: 'wikimedia', nameKey: 'srcWikimedia', descKey: 'srcWikimediaDesc', web: true, site: 'https://commons.wikimedia.org', siteName: 'Wikimedia Commons' },
     ] },
     { key: 'secSourcesPacks', titleKey: 'secSourcesPacksTitle', helpKey: 'secSourcesPacksHelp', sources: [
       { id: 'mulberry', nameKey: 'srcMulberry', descKey: 'srcMulberryDesc', pack: true, approxMb: '3,8',
@@ -1249,6 +1252,10 @@
   function sourceLinks(src) {
     const line = document.createElement('small');
     line.className = 'source-links';
+    if (!src.license) {
+      line.append(creditAnchor(src.site, t('srcSiteLink').replace('{name}', src.siteName)), ` · ${t('srcLicenseVarious')}`);
+      return line;
+    }
     const deed = i18n.language === 'it' ? 'deed.it' : 'deed.en';
     line.append(
       creditAnchor(src.site, t('srcSiteLink').replace('{name}', t(src.nameKey))),
@@ -1397,6 +1404,16 @@
       text.append(help);
     }
     if (src.site) text.append(sourceLinks(src));
+    // Immagini da internet attive ma internet non disponibile o spento: si dice subito perché non compaiono
+    if (src.web && active) {
+      const problem = !navigator.onLine ? 'srcWebOffline' : onlineSearch === 'off' ? 'srcWebOnlineOff' : null;
+      if (problem) {
+        const note = document.createElement('small');
+        note.className = 'source-web-note';
+        note.textContent = t(problem);
+        text.append(note);
+      }
+    }
     wrap.append(row);
     if (src.pack && active) wrap.append(packStatusLine(src, status));
   }
@@ -1465,6 +1482,22 @@
         inner.append(li);
       });
       add(t('creditsOther'), inner);
+    }
+    // Immagini libere da internet (Openverse, Wikimedia Commons): autore, licenza e pagina di ognuna
+    const web = data.searchableImages().filter((image) => symbols.WEB_IDS.includes(image.source));
+    if (web.length) {
+      const inner = document.createElement('ul');
+      web.slice(0, 500).forEach((image) => {
+        const li = document.createElement('li');
+        const kw = image.keywords || {};
+        const label = (kw[i18n.language] || kw.it || kw.en || [''])[0];
+        li.append([label ? `«${label}»` : '', image.author || t('searchUnknownAuthor'), image.license].filter(Boolean).join(' – '));
+        if (image.licenseUrl) li.append(' ', creditLink(image.licenseUrl, image.licenseUrl.replace(/^https:\/\//, '')));
+        const page = symbols.webPageUrl(image.source, image.sourceId);
+        if (page) li.append(` · ${symbols.SOURCE_INFO[image.source].name}: `, creditLink(page, page.replace(/^https:\/\//, '')));
+        inner.append(li);
+      });
+      add(`${t('creditsWeb')} ${t('creditsChanged')}`, inner);
     }
     if (used.has('photo')) add(t('creditsPhotos'));
     add(t('creditsPrivacy'));

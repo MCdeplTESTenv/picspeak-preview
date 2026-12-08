@@ -5,7 +5,8 @@
  * quel tocco vale come «Cerca» e si va subito anche online (Attiva: sì; Solo Wi-Fi: sì sul Wi-Fi, altrimenti
  * chiede conferma dove il browser non sa il tipo di rete; Disattivata: mai).
  * Sicurezza: testi solo con textContent; le miniature online arrivano solo da static.arasaac.org e, se l'adulto
- * l'ha attivata, da Twemoji (cdn.jsdelivr.net), come previsto dalla CSP.
+ * le ha attivate, da Twemoji (cdn.jsdelivr.net), Openverse (api.openverse.org) e Wikimedia Commons
+ * (upload.wikimedia.org), come previsto dalla CSP. Le immagini da internet mostrano l'autore sotto la miniatura.
  */
 (function () {
   'use strict';
@@ -13,7 +14,7 @@
   const { i18n, symbols, network } = window.PicSpeak;
   const t = i18n.t;
 
-  const GROUP_ORDER = ['device', 'arasaac', 'mulberry', 'openmoji', 'twemoji'];
+  const GROUP_ORDER = ['device', 'arasaac', 'mulberry', 'openmoji', 'twemoji', 'openverse', 'wikimedia'];
   const DEBOUNCE_MS = 600;
 
   const dialog = document.createElement('dialog');
@@ -37,6 +38,7 @@
 
   function groupLicense(id) {
     if (id === 'device') return t('searchGroupDeviceHelp');
+    if (symbols.WEB_IDS.includes(id)) return t('searchGroupWebHelp');
     return symbols.SOURCE_INFO[id].license;
   }
 
@@ -172,6 +174,10 @@
                 frame.append(img);
               }
               tile.append(frame, el('span', 'search-tile-label', result.label));
+              // Immagini da internet: l'autore sotto la miniatura, per sapere subito da dove arriva
+              if (symbols.WEB_IDS.includes(result.source)) {
+                tile.append(el('span', 'search-tile-credit', result.author || t('searchUnknownAuthor')));
+              }
               tile.addEventListener('click', () => pick(result, tile));
               grid.append(tile);
             });
@@ -219,7 +225,7 @@
       dialog.replaceChildren(form);
       dialog.showModal();
       symbols.activeSources().then((sources) => {
-        onlineOn = ['arasaac', ...symbols.ONLINE_IDS].filter((id) => sources[id]);
+        onlineOn = ['arasaac', ...symbols.ONLINE_IDS, ...symbols.WEB_IDS].filter((id) => sources[id]);
         // Aperta da «Cerca simbolo» con la parola già scritta: quel tocco vale come «Cerca»,
         // quindi si cerca subito anche su internet (se le impostazioni lo consentono)
         runSearch(Boolean(input.value.trim()));
