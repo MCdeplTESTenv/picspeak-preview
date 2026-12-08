@@ -1257,6 +1257,7 @@
         'Previsione più ricca: frasi usate spesso e sequenze di tre parole',
         'Backup online anche su Google Drive e OneDrive',
         'Giochi per imparare a usare le proprie schede',
+        'Integrazione con Home Assistant: se in casa è già presente, alcune tessere potranno anche accendere la luce o alzare le tapparelle (idea in valutazione)',
         'Piccole aggiunte: copiare la frase, frase grande e capovolta da mostrare a chi sta di fronte, suono al tocco, volume della voce',
       ],
       // Open Board Format (scambio con altre app)
@@ -2601,6 +2602,7 @@
         'Richer prediction: frequent phrases and three-word sequences',
         'Online backup also on Google Drive and OneDrive',
         'Games to learn how to use your own boards',
+        'Integration with Home Assistant: if it is already set up at home, some tiles could also turn on the light or raise the blinds (idea under evaluation)',
         'Small additions: copy the sentence, large upside-down sentence to show the person opposite, sound on tap, voice volume',
       ],
       // Open Board Format
