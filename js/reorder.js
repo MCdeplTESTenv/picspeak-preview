@@ -261,10 +261,24 @@
     clearEdgeTimer();
     // Griglia fissa: conta la casella sotto il dito (anche vuota), purché il dito sia sulla griglia
     if (drag.slotMode) {
-      if (under && grid.contains(under)) placeAtSlot(app.slotAt(drag.x, drag.y));
+      if (!under || !grid.contains(under)) return;
+      const slot = app.slotAt(drag.x, drag.y);
+      // Nello spazio tra le tessere conta solo una casella vuota: se la casella è di un'altra tessera si aspetta
+      // che il dito ci arrivi sopra. Altrimenti una cartella si spostava via prima di raggiungerla e non si
+      // riusciva più a lasciarci dentro nulla.
+      if (!target && occupantOf(slot)) return;
+      placeAtSlot(slot);
       return;
     }
     if (target) placeBeside(target);
+  }
+
+  // Griglia fissa: la tessera (diversa da quella trascinata) che occupa ora una casella, o null se è vuota
+  function occupantOf(slot) {
+    if (!slot) return null;
+    const row = String(slot.row + 1);
+    const col = String(slot.col + 1);
+    return movableCells().find((node) => node !== drag.cell && node.style.gridRow === row && node.style.gridColumn === col) || null;
   }
 
   // Griglia fissa: la tessera va nella casella indicata, le altre si dispongono come al salvataggio (data.planMove).
