@@ -1628,9 +1628,6 @@
         values: [['normal', 'valNormal'], ['tight', 'valTight'], ['wide', 'valWide']] },
       { key: 'navSize', labelKey: 'optNavSize', helpKey: 'optNavSizeHelp',
         values: [['normal', 'valNormal'], ['l', 'valLarge']] },
-      // Verso della tabella: vale solo in comunicazione, le impostazioni girano normalmente (vedi js/orientation.js)
-      { key: 'orientation', labelKey: 'optOrientation', helpKey: 'optOrientationHelp',
-        values: [['auto', 'bgAuto'], ['portrait', 'valPortrait'], ['landscape', 'valLandscape']] },
     ] },
     // Gesti: si salvano con l'aspetto (stessa chiave «appearance», nessun cambio di formato),
     // ma si mostrano in Impostazioni → Tocco → Gesti (category: 'communication').
@@ -1686,7 +1683,7 @@
   }
 
   // Scelte che gli stili pronti non cambiano (dipendono dalla persona, non dallo stile)
-  const KEPT_BY_PRESETS = ['sentenceSize', 'navSpace', 'navSize', 'orientation'];
+  const KEPT_BY_PRESETS = ['sentenceSize', 'navSpace', 'navSize'];
 
   // Uno stile è "attivo" se tutte le scelte coincidono con le sue
   function presetMatches(preset) {

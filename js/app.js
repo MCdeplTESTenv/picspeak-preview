@@ -892,10 +892,8 @@
       // Il gesto è attivo solo se abilitato in Impostazioni → Tocco → Gesti
       if (document.documentElement.dataset.swipeClear !== 'on') { start = null; return; }
       if (!start || !state.sentence.length) { start = null; return; }
-      // Con la tabella tenuta ferma (Verso della tabella) lo schermo è girato: il gesto si legge nel verso della tabella
-      const turn = window.PicSpeak.orientation;
-      const { dx, dy } = turn ? turn.toBoard(event.clientX - start.x, event.clientY - start.y)
-        : { dx: event.clientX - start.x, dy: event.clientY - start.y };
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
       const fast = Date.now() - start.t < 700;
       const scrolls = el.strip.scrollWidth > el.strip.clientWidth + 1;
       const vertical = Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.2;

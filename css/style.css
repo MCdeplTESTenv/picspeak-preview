@@ -65,30 +65,6 @@ body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
-/* Verso della tabella tenuto fermo (js/orientation.js): il dispositivo è girato di un quarto di giro e il browser non
- * permette di bloccarlo, quindi la pagina gira nel senso opposto. Solo in comunicazione: le impostazioni girano
- * normalmente. Larghezza e altezza si scambiano; gli spazi per tacca e bordi arrotondati seguono la rotazione. */
-html[data-orient-fix] { overflow: hidden; }
-html[data-orient-fix] body {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vh;
-  width: 100dvh;
-  height: 100vw;
-  overflow: hidden;
-  transform-origin: top left;
-}
-html[data-orient-fix="cw"] body {
-  transform: translateX(100vw) rotate(90deg);
-  padding: env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top);
-}
-html[data-orient-fix="ccw"] body {
-  transform: translateY(100vh) rotate(-90deg);
-  transform: translateY(100dvh) rotate(-90deg);
-  padding: env(safe-area-inset-left) env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom);
-}
-
 button {
   font: inherit;
   color: inherit;
@@ -2600,18 +2576,3 @@ body:not(.mode-adult) .grid-full-note { display: none; }
 }
 .backup-hint-text { margin: 0; flex: 1 1 280px; font-size: 14px; line-height: 1.4; }
 .settings-section > .backup-hint + .setting-row { border-top: 0; }
-
-/* Telefono tenuto in verticale con la tabella «Sempre orizzontale» (js/orientation.js): lo schermo è stretto ma la
- * tabella è girata e larga, quindi valgono le regole del telefono in orizzontale (max-height: 500px) e non quelle
- * del telefono in verticale (frase su due righe, percorso e pulsanti rapidi a capo). */
-@media (max-width: 520px) {
-  html[data-orient-fix] { --bar-height: 70px; }
-  html[data-orient-fix][data-sentence-size="l"] { --bar-height: 120px; }
-  html[data-orient-fix][data-sentence-size="xl"] { --bar-height: 148px; }
-  html[data-orient-fix] .sentence-bar { flex-wrap: nowrap; }
-  html[data-orient-fix] .sentence-strip { flex-basis: auto; min-height: 0; }
-  html[data-orient-fix] .sentence-actions { flex: 0 0 auto; }
-  html[data-orient-fix] .page-nav { flex-wrap: nowrap; padding-top: 4px; padding-bottom: 0; }
-  html[data-orient-fix] .page-nav .quick-bar { order: 0; flex-basis: auto; }
-  html[data-orient-fix] .crumbs { min-height: 36px; }
-}
