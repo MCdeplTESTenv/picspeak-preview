@@ -2,7 +2,7 @@
  * Impostazioni: «Backup e ripristino», in quattro sezioni.
  * - Backup locale: nome del profilo, «Salva un backup adesso» (file .picspeak, password facoltativa), data dell'ultimo
  *   backup salvato da questo dispositivo. La logica del file è in backup.js.
- * - Backup automatico in una cartella (logica in folder-backup.js): scelta della cartella, stato, «Salva adesso»,
+ * - Backup in una cartella (logica in folder-backup.js): scelta della cartella, stato, «Salva adesso»,
  *   «Consenti di nuovo» se il browser ha dimenticato il permesso, «Smetti». Dove il browser non lo permette, una nota.
  * - Backup online su Dropbox (logica in cloud.js): «Collega Dropbox» (si incolla il codice mostrato da Dropbox), stato
  *   dell'ultima copia, aggiornamento manuale o automatico, «Aggiorna adesso», «Salva una copia» (con nome),
@@ -157,7 +157,12 @@
     hint = next;
     if (!next) return false;
     let changed = false;
-    if (next.folder && folderBackup && folderBackup.info()) { delete next.folder; changed = true; }
+    if (next.folder && folderBackup && folderBackup.info()) {
+      // Cartella scelta di nuovo: torna la scelta del backup (le copie di prima del 29/11/2026 erano sempre automatiche)
+      if (next.folder.auto === false && folderBackup.isAuto()) await folderBackup.setAuto(false).catch(() => {});
+      delete next.folder;
+      changed = true;
+    }
     if (next.dropbox && cloud && cloud.isConfigured() && cloud.isConnected() && cloud.isEnabledHere()) {
       if (next.dropbox.auto && !cloud.isAuto()) await cloud.setAuto(true).catch(() => {});
       delete next.dropbox;
@@ -288,7 +293,7 @@
     }).catch(() => { last.textContent = t('backupLastNone'); });
   }
 
-  // ---------- Backup automatico in una cartella ----------
+  // ---------- Backup in una cartella (automatico o manuale) ----------
 
   async function chooseFolder() {
     // Il file contiene le abitudini del bambino: con il PIN privacy serve anche qui
@@ -343,7 +348,9 @@
     if (info.status === 'permission') return t('folderNeedPermission');
     if (info.status === 'error') return t('folderErr');
     if (!info.lastAt) return format('folderChosen', { folder: info.folder || '—' });
-    return `${format('folderLast', { folder: info.folder || '—', date: dateText(info.lastAt), time: timeText(info.lastAt), file: info.file })} ${t(info.locked ? 'folderLocked' : 'folderOpen')}`;
+    const last = `${format('folderLast', { folder: info.folder || '—', date: dateText(info.lastAt), time: timeText(info.lastAt), file: info.file })} ${t(info.locked ? 'folderLocked' : 'folderOpen')}`;
+    // In Manuale le modifiche aspettano «Salva adesso»: lo si dice, come per Dropbox
+    return !info.auto && info.pending ? `${last} ${t('folderPending')}` : last;
   }
 
   function renderFolderSection() {
@@ -359,7 +366,8 @@
       if (folderHintDue()) {
         const name = hint.folder.name;
         const text = name ? format('hintFolder', { folder: name }) : t('hintFolderNoName');
-        wrap.append(hintBox(hint.folder.locked ? `${text} ${t('hintFolderLocked')}` : text, 'folder'));
+        const extra = [hint.folder.locked ? t('hintFolderLocked') : '', hint.folder.auto === false ? t('hintFolderManual') : ''].filter(Boolean);
+        wrap.append(hintBox([text, ...extra].join(' '), 'folder'));
       }
       wrap.append(ui.settingRow('folderChoose', 'folderChooseHelp', ui.button(t('folderChooseBtn'), chooseFolder, true)));
       wrap.append(ui.settingRow('folderCloud', 'folderCloudHelp', el('span')));
@@ -371,10 +379,23 @@
     const status = el('p', `settings-help backup-last${info.status === 'ok' ? '' : ' is-error'}`, folderStatusText(info));
     status.setAttribute('role', 'status');
     wrap.append(status);
+    // Aggiornamento automatico (la partenza) o manuale, come per Dropbox: vale per questo profilo su questo dispositivo
+    const auto = info.auto;
+    const mode = ui.settingRow('cloudAuto', 'folderAutoHelp', ui.segmented(
+      [['manual', 'valCloudManual'], ['auto', 'valCloudAuto']], auto ? 'auto' : 'manual',
+      async (value) => {
+        if ((value === 'auto') === auto) return;
+        await folderBackup.setAuto(value === 'auto').catch(() => false);
+        await refreshReminder();
+        ui.render();
+      },
+    ));
     if (info.status === 'permission') {
       wrap.append(ui.settingRow('folderAllow', 'folderAllowHelp', manualButton('folder', t('folderAllowBtn'), true, () => saveFolderNow(folderBackup.allow))));
+      wrap.append(mode);
     } else {
-      wrap.append(ui.settingRow('folderNow', 'folderNowHelp', manualButton('folder', t('folderNowBtn'), false, saveFolderNow)));
+      wrap.append(mode);
+      wrap.append(ui.settingRow('folderNow', auto ? 'folderNowHelp' : 'folderNowHelpManual', manualButton('folder', t('folderNowBtn'), !auto && info.pending, saveFolderNow)));
       // Cosa fare nel browser perché il permesso non si debba ridare a ogni apertura
       wrap.append(ui.settingRow('folderKeep', 'folderAllowHelp', el('span')));
     }
@@ -1503,9 +1524,20 @@
   let reminder = { due: false, days: null };
 
   // Copie automatiche attive (Dropbox o cartella): il promemoria non serve
+  /*
+   * Copie che rendono inutile il promemoria del backup su file. In Manuale (cartella o Dropbox) contano solo se
+   * l'ultima copia ha meno di un mese: chi non tocca più «Salva adesso» o «Aggiorna adesso» torna a essere avvisato.
+   */
+  const MANUAL_FRESH_MS = 30 * 24 * 60 * 60 * 1000;
+  function fresh(date) {
+    return Boolean(date) && Date.now() - date.getTime() < MANUAL_FRESH_MS;
+  }
+
   function onlineActive() {
-    return Boolean(cloud && cloud.isConfigured() && cloud.isConnected() && cloud.isEnabledHere())
-      || Boolean(folderBackup && folderBackup.isActive());
+    const online = Boolean(cloud && cloud.isConfigured() && cloud.isConnected() && cloud.isEnabledHere())
+      && (cloud.isAuto() || fresh(cloud.lastCopy()));
+    const info = folderBackup && folderBackup.isActive() ? folderBackup.info() : null;
+    return online || Boolean(info && (info.auto || fresh(info.lastAt)));
   }
 
   /*
@@ -1521,7 +1553,7 @@
   function backupProblem() {
     const folder = folderBackup && folderBackup.info();
     if (folder && folder.status !== 'ok' && stuckSince(folder.lastAt)) return 'folder';
-    if (onlineActive() && cloud.isEnabledHere()) {
+    if (cloud && cloud.isConfigured() && cloud.isConnected() && cloud.isEnabledHere()) {
       const st = cloud.status();
       if (st === 'reconnect' || st === 'full') return 'online';
       if (st === 'error' && stuckSince(cloud.lastCopy())) return 'online';

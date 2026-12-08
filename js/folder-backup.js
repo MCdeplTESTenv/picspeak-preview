@@ -13,6 +13,8 @@
  * Quando si scrive: dopo 1 minuto senza modifiche (o dopo 5 minuti di modifiche continue), al massimo ogni 2 minuti
  * (ogni 60 se sono cambiate solo le abitudini, cioè i tocchi del bambino: il file si rifà intero e non deve pesare), e subito all'uscita dalla modalità adulto o quando l'app va in secondo piano. Le modifiche si riconoscono come per
  * il backup online (cloud.changeKind). Funziona insieme a Dropbox: i due backup non dipendono l'uno dall'altro.
+ * Aggiornamento «Automatico» (la partenza) o «Manuale», come per Dropbox: in Manuale la cartella si scrive solo con
+ * «Salva adesso» (o scegliendola); le modifiche si contano lo stesso, per dire che ce ne sono in attesa.
  * Riaprendo il browser può servire di nuovo il permesso: si chiede all'ingresso nella modalità adulto (mai davanti al
  * bambino) o con il pulsante nelle impostazioni. Scegliendo «Consenti a ogni visita» Chrome ed Edge non lo chiedono più.
  */
@@ -21,7 +23,7 @@
 
   const { storage, data, backup } = window.PicSpeak;
 
-  // { [id profilo]: { handle, folder, base, lastAt, lastDaily } } (del dispositivo)
+  // { [id profilo]: { handle, folder, base, lastAt, lastDaily, manual } } (del dispositivo; manual: true = solo a mano)
   const KEY = 'folderBackup';
   const CALM_MS = 60 * 1000;
   const MAX_WAIT_MS = 5 * 60 * 1000;
@@ -147,6 +149,8 @@
           await rotate(e.handle, e.base);
         }
         e.lastAt = now.toISOString();
+        // Modifiche arrivate durante la scrittura: restano in attesa
+        if (dirty) e.pendingSince = new Date().toISOString(); else delete e.pendingSince;
         lastWriteAt = Date.now();
         firstDirtyAt = dirty ? firstDirtyAt : 0;
         await save();
@@ -167,8 +171,24 @@
     return running;
   }
 
+  function isAuto() {
+    const e = entry();
+    return Boolean(e) && !e.manual;
+  }
+
+  // Automatico o manuale, per il profilo in uso su questo dispositivo. Tornando ad Automatico si salva subito
+  async function setAuto(on) {
+    const e = entry();
+    if (!e) return false;
+    if (on) delete e.manual; else e.manual = true;
+    await save();
+    if (on && dirty) return tick(true);
+    return true;
+  }
+
   function due(force) {
-    if (!dirty || running || !entry() || status === 'permission') return false;
+    // In Manuale si scrive solo quando lo chiede l'adulto (writeNow)
+    if (!dirty || running || !entry() || status === 'permission' || !isAuto()) return false;
     if (force) return true;
     const now = Date.now();
     if (now - lastWriteAt < (dirtyFull ? MIN_GAP_MS : HABITS_GAP_MS)) return false;
@@ -192,6 +212,9 @@
     lastChangeAt = now;
     if (!dirty) firstDirtyAt = now;
     dirty = true;
+    // Ricordato anche dopo la chiusura: in Manuale «modifiche in attesa» deve restare vero finché non si salva
+    const e = entry();
+    if (e && !e.pendingSince) { e.pendingSince = new Date(now).toISOString(); save().catch(() => {}); }
   }
 
   // Sceglie la cartella (dentro il tocco dell'adulto) e scrive subito la prima copia. false se l'adulto annulla
@@ -210,6 +233,8 @@
     const sameFolder = old && old.handle && typeof old.handle.isSameEntry === 'function' && await old.handle.isSameEntry(handle).catch(() => false);
     const seal = password ? await backup.makeSeal(password) : null;
     config[id] = { handle, seal, folder: String(handle.name || '').slice(0, 80), base: baseName(data.profile && data.profile.name, id), lastAt: null, lastDaily: sameFolder ? old.lastDaily : null };
+    // Cambiando cartella resta la scelta automatico/manuale di prima
+    if (old && old.manual) config[id].manual = true;
     await save();
     dirty = true;
     setStatus('ok');
@@ -240,7 +265,7 @@
   function info() {
     const e = entry();
     if (!e) return null;
-    return { folder: e.folder, file: `${e.base}.picspeak`, locked: Boolean(e.seal), lastAt: e.lastAt ? new Date(e.lastAt) : null, status, pending: dirty };
+    return { folder: e.folder, file: `${e.base}.picspeak`, locked: Boolean(e.seal), lastAt: e.lastAt ? new Date(e.lastAt) : null, status, pending: dirty, auto: !e.manual };
   }
 
   async function start() {
@@ -256,7 +281,8 @@
     storage.onChange(onStorageChange);
     const e = entry();
     // Modifiche dell'ultima apertura forse non ancora salvate (pagina chiusa o ricaricata subito): una copia all'avvio
-    if (e) { dirty = true; dirtyFull = true; firstDirtyAt = Date.now(); lastChangeAt = Date.now(); }
+    // In Manuale solo se prima della chiusura erano rimaste modifiche da salvare (pendingSince)
+    if (e && (!e.manual || e.pendingSince)) { dirty = true; dirtyFull = true; firstDirtyAt = Date.now(); lastChangeAt = Date.now(); }
     if (e) setStatus((await permission(e.handle, false).catch(() => 'prompt')) === 'granted' ? 'ok' : 'permission');
     setInterval(() => { tick(false); }, TICK_MS);
     document.addEventListener('visibilitychange', () => {
@@ -265,7 +291,8 @@
     document.addEventListener('picspeak:adult-exit', () => { tick(true); });
     // Entrando nella modalità adulto (dopo un tocco) si chiede il permesso, una volta per apertura
     document.addEventListener('picspeak:adult-enter', () => {
-      if (status !== 'permission' || asked || !entry()) return;
+      // In Manuale il permesso si chiede solo con «Salva adesso»
+      if (status !== 'permission' || asked || !entry() || !isAuto()) return;
       asked = true;
       allow().catch(() => {});
     });
@@ -279,6 +306,8 @@
     started,
     isSupported,
     isActive: () => Boolean(entry()) && status === 'ok',
+    isAuto,
+    setAuto,
     info,
     choose,
     allow,

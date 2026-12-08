@@ -209,9 +209,24 @@
       };
     });
 
+    // Aspetto della cartella da cui è nato il modello (facoltativo: i modelli salvati prima non lo hanno)
+    let folder = null;
+    if (raw.folder && typeof raw.folder === 'object' && !Array.isArray(raw.folder)) {
+      const f = raw.folder;
+      folder = {
+        label: cleanLocalized(f.label, 40),
+        speak: f.speak ? cleanLocalized(f.speak, 80) || null : null,
+        color: typeof f.color === 'string' && /^#[0-9a-f]{6}$/i.test(f.color) ? f.color.toLowerCase() : null,
+        silent: f.silent === true,
+        image: null,
+      };
+      if (f.image !== null && f.image !== undefined && String(f.image) in images) folder.image = String(f.image);
+    }
+
     // Si tengono solo le immagini usate da qualche tessera (niente immagini orfane nel dispositivo)
     const used = new Set();
     pages.forEach((p) => p.cells.forEach((c) => { if (c.image) used.add(c.image); }));
+    if (folder && folder.image) used.add(folder.image);
     Object.keys(images).forEach((key) => { if (!used.has(key)) delete images[key]; });
 
     const homePage = pageKeys.has(raw.homePage) ? raw.homePage : pages[0].key;
@@ -225,6 +240,7 @@
       basis: cleanLocalized(raw.basis, 400),
       createdAt: typeof raw.createdAt === 'string' ? cleanText(raw.createdAt, 40) : null,
       homePage,
+      ...(folder ? { folder } : {}),
       pages,
       images,
     };
@@ -503,19 +519,49 @@
       await data.replacePages(pages, homeId);
     } else {
       await data.addPages(pages);
-      const homeTemplate = template.pages.find((p) => p.key === template.homePage);
-      const firstImage = homeTemplate && homeTemplate.cells.find((c) => c.image && map.get(c.image));
-      await data.addCell(data.homePageId, {
-        kind: 'folder', label: name.slice(0, 40), wordType: null, targetPageId: homeId,
-        imageId: firstImage ? map.get(firstImage.image) : null,
-        // Il nome della scheda pronta (es. «Parole di base · 60 tessere…») non si legge: si cambia nella cartella
-        silent: true,
-      });
+      const folder = template.folder;
+      if (folder) {
+        // Modello nato da una cartella: la cartella torna con lo stesso aspetto (immagine, colore, voce).
+        // La parola è il nome scelto per il modello; la pronuncia scritta a parte vale solo se il nome non è cambiato.
+        await data.addCell(data.homePageId, {
+          kind: 'folder', label: name.slice(0, 40), wordType: null, targetPageId: homeId,
+          imageId: folder.image ? map.get(folder.image) || null : null,
+          color: folder.color,
+          speak: folder.speak && localized(folder.label) === name ? localized(folder.speak) || null : null,
+          ...(folder.silent === true ? { silent: true } : {}),
+        });
+      } else {
+        const homeTemplate = template.pages.find((p) => p.key === template.homePage);
+        const firstImage = homeTemplate && homeTemplate.cells.find((c) => c.image && map.get(c.image));
+        await data.addCell(data.homePageId, {
+          kind: 'folder', label: name.slice(0, 40), wordType: null, targetPageId: homeId,
+          imageId: firstImage ? map.get(firstImage.image) : null,
+          // Il nome della scheda pronta (es. «Parole di base · 60 tessere…») non si legge: si cambia nella cartella
+          silent: true,
+        });
+      }
     }
     return { missing, homeId };
   }
 
   // ---------- Esportare ----------
+
+  /*
+   * La tessera che apre una cartella: quella nella scheda che la contiene (sul percorso dalla Home), altrimenti la
+   * prima tessera che porta lì. null se nessuna tessera la apre.
+   */
+  function folderTileOf(pageId) {
+    const opens = (c) => c.kind === 'folder' && c.targetPageId === pageId;
+    const path = data.pathTo(pageId) || [];
+    const parent = path.length > 1 ? data.page(path[path.length - 2]) : null;
+    const inParent = parent && parent.cells.find(opens);
+    if (inParent) return inParent;
+    for (const p of data.profilePages()) {
+      const found = p.id !== pageId && p.cells.find(opens);
+      if (found) return found;
+    }
+    return null;
+  }
 
   /*
    * Modello dalle schede attuali. embed = true: le immagini sono dentro il file (per esportare);
@@ -543,38 +589,43 @@
     }
     const images = {};
     const imageKeys = new Map();
-    for (const p of pages) {
-      for (const c of p.cells) {
-        if (c.imageId && !imageKeys.has(c.imageId)) {
-          const image = data.image(c.imageId);
-          const key = `i${imageKeys.size + 1}`;
-          if (image) {
-            const entry = {
-              source: SOURCES.includes(image.source) ? image.source : 'other',
-              author: image.author || '',
-              owner: image.owner || '',
-              license: image.license || '',
-              licenseUrl: image.licenseUrl || '',
-              keywords: image.keywords || {},
-            };
-            if (image.sourceId) entry.sourceId = String(image.sourceId);
-            if (embed && image.blob) {
-              entry.mime = MIMES.includes(image.blob.type) ? image.blob.type : 'image/png';
-              entry.data = await blobToBase64(image.blob);
-            } else if (!embed) {
-              entry.localId = image.id;
-            }
-            images[key] = entry;
-            imageKeys.set(c.imageId, key);
-          } else if (c.imageId.startsWith(ID_PREFIX.arasaac)) {
-            // Pittogramma non ancora scaricato: resta il riferimento
-            const { id, ...reference } = arasaacRecord(c.imageId.slice(ID_PREFIX.arasaac.length));
-            images[key] = reference;
-            imageKeys.set(c.imageId, key);
-          }
+    // Aggiunge al modello l'immagine di una tessera (una volta sola anche se più tessere la usano)
+    const collectImage = async (imageId) => {
+      if (!imageId || imageKeys.has(imageId)) return;
+      const image = data.image(imageId);
+      const key = `i${imageKeys.size + 1}`;
+      if (image) {
+        const entry = {
+          source: SOURCES.includes(image.source) ? image.source : 'other',
+          author: image.author || '',
+          owner: image.owner || '',
+          license: image.license || '',
+          licenseUrl: image.licenseUrl || '',
+          keywords: image.keywords || {},
+        };
+        if (image.sourceId) entry.sourceId = String(image.sourceId);
+        if (embed && image.blob) {
+          entry.mime = MIMES.includes(image.blob.type) ? image.blob.type : 'image/png';
+          entry.data = await blobToBase64(image.blob);
+        } else if (!embed) {
+          entry.localId = image.id;
         }
+        images[key] = entry;
+        imageKeys.set(imageId, key);
+      } else if (imageId.startsWith(ID_PREFIX.arasaac)) {
+        // Pittogramma non ancora scaricato: resta il riferimento
+        const { id, ...reference } = arasaacRecord(imageId.slice(ID_PREFIX.arasaac.length));
+        images[key] = reference;
+        imageKeys.set(imageId, key);
       }
+    };
+    for (const p of pages) {
+      for (const c of p.cells) await collectImage(c.imageId);
     }
+    // Cartella salvata come modello: si tiene anche il suo aspetto (immagine, colore, parola, voce), così usando
+    // il modello altrove la cartella torna uguale
+    const folderCell = rootPageId ? folderTileOf(homeId) : null;
+    if (folderCell) await collectImage(folderCell.imageId);
     const pageKey = (id) => id.replace(/[^A-Za-z0-9_-]/g, '_');
     return validate({
       format: FORMAT,
@@ -584,6 +635,15 @@
       createdAt: new Date().toISOString(),
       name,
       homePage: pageKey(homeId),
+      ...(folderCell ? {
+        folder: {
+          label: folderCell.label,
+          speak: folderCell.speak,
+          color: folderCell.color,
+          silent: folderCell.silent === true,
+          image: folderCell.imageId ? imageKeys.get(folderCell.imageId) || null : null,
+        },
+      } : {}),
       pages: pages.map((p) => ({
         key: pageKey(p.id),
         // La cartella salvata prende il nome del modello (la sua scheda può avere ancora un titolo vecchio)

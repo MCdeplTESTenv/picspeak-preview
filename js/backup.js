@@ -182,7 +182,8 @@
 
   /*
    * Copie automatiche che il profilo usava (settings.json, chiave facoltativa backupTargets, dal 29/11/2026):
-   *   { folder: { name: 'Chiavetta', locked: true }, dropbox: { auto: false } }
+   *   { folder: { name: 'Chiavetta', locked: true, auto: false }, dropbox: { auto: false } }
+   * (folder.auto solo se false: copie della cartella a mano; senza, automatiche come prima)
    * Solo questi campi, controllati uno per uno; i backup di prima non hanno la chiave (nessuna migrazione).
    * Dopo il ripristino diventano il promemoria «Ricollega» delle impostazioni (chiave del profilo backupHint).
    */
@@ -195,6 +196,8 @@
     const folder = raw.folder;
     if (folder && typeof folder === 'object' && !Array.isArray(folder)) {
       out.folder = { name: typeof folder.name === 'string' ? folder.name.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 80) : '', locked: folder.locked === true };
+      // Manuale (dal 29/11/2026): se manca la scelta, le copie erano automatiche come sempre
+      if (folder.auto === false) out.folder.auto = false;
     }
     const dropbox = raw.dropbox;
     if (dropbox && typeof dropbox === 'object' && !Array.isArray(dropbox)) out.dropbox = { auto: dropbox.auto === true };
@@ -208,7 +211,7 @@
     const hint = cleanTargets(await storage.get(HINT_KEY)) || {};
     const out = {};
     const folder = folderBackup && folderBackup.info ? folderBackup.info() : null;
-    if (folder) out.folder = { name: folder.folder || '', locked: Boolean(folder.locked) };
+    if (folder) out.folder = { name: folder.folder || '', locked: Boolean(folder.locked), auto: folder.auto !== false };
     else if (hint.folder) out.folder = hint.folder;
     if (cloud && cloud.isConnected && cloud.isConnected() && cloud.isEnabledHere()) out.dropbox = { auto: Boolean(cloud.isAuto()) };
     else if (hint.dropbox) out.dropbox = hint.dropbox;

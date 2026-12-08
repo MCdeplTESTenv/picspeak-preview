@@ -124,7 +124,7 @@
               <li><a href="#accesso-guidato">Tenere PicSpeak sempre aperto e a schermo intero</a></li>
               <li><a href="#dati">Sapere dove restano i dati</a></li>
               <li><a href="#backup">Fare un backup e ripristinarlo</a></li>
-              <li><a href="#backup-cartella">Backup automatico in una cartella (solo computer)</a></li>
+              <li><a href="#backup-cartella">Backup in una cartella (solo computer)</a></li>
               <li><a href="#backup-online">Backup online su Dropbox</a></li>
               <li><a href="#ripristino">Azzerare l’app</a></li>
               <li><a href="#crediti">Trovare crediti e licenze</a></li>
@@ -648,6 +648,10 @@
         <li>Il modello compare in <strong>Impostazioni › Schede › I miei modelli</strong>, come quelli salvati da lì:
           si può usare, esportare in un file o eliminare.</li>
       </ol>
+      <p>Il modello ricorda anche <strong>l’aspetto della cartella</strong>: immagine, colore e se il nome si legge
+        all’apertura. Quando lo usate con <strong>Aggiungi come cartella nella Home</strong>, la cartella torna uguale a
+        quella da cui è nato, con il nome che avete dato al modello. I modelli salvati prima di questa versione non lo
+        ricordano: per averlo salvate di nuovo la cartella con lo stesso nome.</p>
       <p>Il modello è una <strong>copia</strong>: se dopo cambiate la cartella, il modello resta com’era. Il modello non
         si modifica dalle impostazioni: per aggiornarlo cambiate la cartella e salvatela di nuovo con lo stesso nome.
         PicSpeak vi chiede se <strong>sostituire</strong> il modello di prima o <strong>tenerli tutti e due</strong>.</p>
@@ -1674,7 +1678,7 @@
         cambiare anche con <strong>Cambia…</strong>, accanto a «Nome del profilo».</p>
       <h4 id="promemoria-backup">Promemoria del backup</h4>
       <p>Se il profilo non ha il <a href="#backup-online">backup online</a> collegato su questo dispositivo, PicSpeak
-        ricorda di salvare un backup (anche il <a href="#backup-cartella">backup automatico in una cartella</a>, quando
+        ricorda di salvare un backup (anche il <a href="#backup-cartella">backup in una cartella</a>, quando
         funziona, lo rende inutile): la prima volta dopo una settimana d’uso, poi quando l’ultimo backup ha più di un
         mese. Il promemoria lo vede solo l’adulto, mai il bambino: un pallino arancione sul pulsante
         <strong>Impostazioni</strong> e un riquadro in cima alle impostazioni con <strong>Salva un backup</strong> e
@@ -1741,8 +1745,8 @@
           Lì, nella sezione della cartella o di Dropbox, una riga arancione dice dove salvava il profilo.</li>
         <li>Per la cartella toccate <strong>Scegli la cartella…</strong> e sceglietela di nuovo (se le copie avevano una
           password, riscrivetela). Per Dropbox toccate <strong>Collega Dropbox</strong>, oppure
-          <strong>Attiva per questo profilo</strong> se Dropbox è già collegato per un altro profilo. Se l’aggiornamento era
-          automatico, torna automatico da solo.</li>
+          <strong>Attiva per questo profilo</strong> se Dropbox è già collegato per un altro profilo. La scelta
+          <strong>Manuale</strong> o <strong>Automatico</strong> torna da sola com’era nel backup.</li>
         <li>Appena la copia riparte la riga sparisce. Se quella copia non vi serve più toccate <strong>Non serve
           più</strong>.</li>
       </ul>
@@ -1752,12 +1756,12 @@
     </section>
 
     <section id="backup-cartella" data-search>
-      <h3>Backup automatico in una cartella (solo computer)</h3>
-      <p>Sul computer PicSpeak può salvare da solo il backup in una cartella scelta da voi: una cartella del computer, una
+      <h3>Backup in una cartella (solo computer)</h3>
+      <p>Sul computer PicSpeak può salvare il backup in una cartella scelta da voi: una cartella del computer, una
         chiavetta, un disco esterno o una cartella già sincronizzata con un servizio che usate (per esempio OneDrive o
-        Google Drive). È lo stesso file <strong>.picspeak</strong> del backup su file, con la password facoltativa, e si aggiorna
+        Google Drive). È lo stesso file <strong>.picspeak</strong> del backup su file, con la password facoltativa. Di partenza si aggiorna da solo
         pochi minuti dopo ogni modifica, subito quando si esce dalle impostazioni e quando si chiude o si nasconde
-        l’app. Funziona anche insieme al <a href="#backup-online">backup online su Dropbox</a>.</p>
+        l’app; se preferite, si salva solo quando lo chiedete voi (vedi <a href="#cartella-manuale">Manuale o automatico</a>). Funziona anche insieme al <a href="#backup-online">backup online su Dropbox</a>.</p>
       <p class="warn">Si può fare <strong>solo su PC e Mac, con Chrome o Edge</strong>. Non si può su telefoni e tablet,
         né Android né iPad o iPhone, e nemmeno con Safari o Firefox: lì la sezione lo dice e rimanda al backup online su
         Dropbox.</p>
@@ -1771,7 +1775,7 @@
       <h4>Attivarlo</h4>
       <ol class="steps">
         <li><a href="#pin">Sbloccate le impostazioni</a> e aprite
-          <span class="where"><span>Impostazioni</span><span>Backup e ripristino</span><span>Backup automatico in una cartella</span></span>.</li>
+          <span class="where"><span>Impostazioni</span><span>Backup e ripristino</span><span>Backup in una cartella</span></span>.</li>
         <li>Toccate <strong>Scegli la cartella…</strong>. Una finestra ricorda cosa c’è nel file e chiede una
           <strong>password</strong> facoltativa (almeno 4 caratteri, ripetuta due volte), come per il backup su file.</li>
         <li>Scegliete la cartella e confermate che PicSpeak può modificarne i file.</li>
@@ -1792,6 +1796,18 @@
         (<code>PicSpeak-Luca-automatico-3fa2-2026-11-28.picspeak</code>), di cui tiene le ultime 7. Le quattro lettere
         o cifre finali distinguono due profili con lo stesso nome. Gli altri file della
         cartella, compresi i backup salvati a mano, non vengono mai toccati. Ogni profilo sceglie la sua cartella.</p>
+      <h4 id="cartella-manuale">Manuale o automatico</h4>
+      <p>In <strong>Aggiornamento</strong> scegliete come si salva la copia nella cartella, con le stesse due scelte del
+        <a href="#backup-online">backup online su Dropbox</a>. Per la cartella si parte da <strong>Automatico</strong>.</p>
+      <ul>
+        <li><strong>Automatico</strong>: la copia si salva da sola, come descritto sopra.</li>
+        <li><strong>Manuale</strong>: PicSpeak non scrive nella cartella finché non toccate <strong>Salva adesso</strong>.
+          Se ci sono modifiche non ancora salvate, la riga in alto dice «Modifiche in attesa di salvataggio» e il pulsante
+          diventa blu. Il permesso del browser si chiede solo quando toccate <strong>Salva adesso</strong>.
+          Se per più di un mese non salvate, torna il <a href="#promemoria-backup">promemoria del backup</a>.</li>
+      </ul>
+      <p>La scelta vale per il profilo in uso su questo computer, resta anche cambiando cartella ed entra nel backup.
+        Tornando ad <strong>Automatico</strong> le modifiche in attesa si salvano subito.</p>
       <h4>Non dover ridare il permesso ogni volta</h4>
       <p>Per proteggere i vostri file, dopo che il browser è stato chiuso e riaperto Chrome ed Edge possono chiedere di
         nuovo il permesso di scrivere nella cartella. PicSpeak non lo chiede mai davanti al bambino: lo chiede quando
@@ -1859,7 +1875,8 @@
         <li><strong>Manuale</strong>: PicSpeak non invia e non riceve nulla da solo. Toccate <strong>Aggiorna adesso</strong>
           quando volete salvare le modifiche su Dropbox e prendere subito quelle degli altri dispositivi; anche <strong>Salva una copia</strong> salva una copia con nome. Sotto il pulsante una scritta verde con l’ora
           conferma che la copia è su Dropbox; se è rossa dice perché non è riuscita (per esempio niente internet). Se vi dimenticate, la
-          copia su Dropbox resta indietro: la riga in alto dice «Modifiche in attesa di invio».</li>
+          copia su Dropbox resta indietro: la riga in alto dice «Modifiche in attesa di invio». Se per più di un mese non
+          aggiornate la copia, torna il <a href="#promemoria-backup">promemoria del backup</a>.</li>
         <li><strong>Automatico</strong>: la copia si salva da sola e, con più dispositivi, le modifiche arrivano da sole
           anche sugli altri.</li>
       </ul>
