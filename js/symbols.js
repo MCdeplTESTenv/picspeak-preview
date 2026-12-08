@@ -23,6 +23,11 @@
   const { storage, data, i18n } = window.PicSpeak;
 
   const IMAGE_SIZE = 256;
+  // Foto e immagini da internet: più grandi dei pittogrammi, perché una foto rimpicciolita sembra sfocata sulle tessere
+  // dei tablet e dei telefoni con schermo ad alta densità (08/12/2026, scelta dello Sviluppatore: circa 35-50 KB l'una)
+  const PHOTO_SIZE = 512;
+  const PHOTO_SOURCES = ['photo', 'other', 'openverse', 'wikimedia'];
+  const sizeFor = (source) => (PHOTO_SOURCES.includes(source) ? PHOTO_SIZE : IMAGE_SIZE);
   const MAX_DOWNLOAD_BYTES = 3 * 1024 * 1024; // un pittogramma non supera mai qualche centinaio di KB
   const MAX_TERM = 40;
   const ARASAAC_API = 'https://api.arasaac.org/api/pictograms';
@@ -101,7 +106,7 @@
 
   // Scarica un'immagine controllando tipo e dimensione, poi la ridisegna a 256 px
   // (toglie metadati e qualsiasi contenuto attivo: si salva solo una bitmap PNG/WebP)
-  async function downloadImage(url) {
+  async function downloadImage(url, maxSize = IMAGE_SIZE) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
@@ -113,7 +118,7 @@
       if (declared > MAX_DOWNLOAD_BYTES) throw new Error('too-big');
       const blob = await response.blob();
       await checkImage(blob);
-      return resizeToBlob(blob);
+      return resizeToBlob(blob, maxSize);
     } finally {
       clearTimeout(timer);
     }
@@ -177,9 +182,9 @@
     return null;
   }
 
-  async function resizeToBlob(blob) {
+  async function resizeToBlob(blob, maxSize = IMAGE_SIZE) {
     const bitmap = await createImageBitmap(blob);
-    const scale = Math.min(1, IMAGE_SIZE / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
@@ -672,9 +677,9 @@
     const info = SOURCE_INFO[result.source];
     if (!info) throw new Error('unknown-source');
     let blob;
-    // Immagini da internet: solo la miniatura, controllata e ridisegnata a 256 px come gli altri simboli
+    // Immagini da internet: solo la miniatura, controllata e ridisegnata a 512 px come le foto
     if (result.source === 'arasaac' || WEB_IDS.includes(result.source)) {
-      blob = await downloadImage(result.file);
+      blob = await downloadImage(result.file, sizeFor(result.source));
     } else if (result.source === 'twemoji') {
       blob = await downloadSvgAsImage(result.file);
     } else {
@@ -717,6 +722,8 @@
     downloadPack,
     removePack,
     resizeToBlob,
+    sizeFor,
+    PHOTO_SIZE,
     checkImage,
     headerSize,
     downloadImage,

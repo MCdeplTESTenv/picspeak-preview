@@ -31,7 +31,7 @@
     by: 'CC BY', 'by-sa': 'CC BY-SA', 'by-nc': 'CC BY-NC', 'by-nc-sa': 'CC BY-NC-SA', cc0: 'CC0', pdm: 'Public Domain Mark',
   };
   const OPENVERSE_FILETYPES = ['jpg', 'jpeg', 'png', 'webp'];
-  // Commons: solo file con miniatura bitmap (gli SVG arrivano come PNG già disegnato dal server di Wikimedia)
+  // Commons: solo file con miniatura bitmap da 640 px, poi ridotta a 512 (gli SVG arrivano come PNG già disegnato dal server di Wikimedia)
   const COMMONS_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
   const COMMONS_LICENSE = /^(cc0|cc[- ]by(-sa)?([- ]\d(\.\d)?)?|public domain|pd\b)/i;
 
@@ -133,7 +133,7 @@
     const params = new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2', origin: '*',
       generator: 'search', gsrsearch: query, gsrnamespace: '6', gsrlimit: String(MAX_RESULTS * 2),
-      prop: 'imageinfo', iiprop: 'url|mime|extmetadata', iiurlwidth: '320',
+      prop: 'imageinfo', iiprop: 'url|mime|extmetadata', iiurlwidth: '640',
       iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|Categories|ObjectName|ImageDescription|NonFree',
     });
     return `${COMMONS_API}?${params}`;

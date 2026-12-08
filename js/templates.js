@@ -389,7 +389,8 @@
         try {
           const raw = base64ToBlob(entry.data, entry.mime);
           await symbols.checkImage(raw);
-          const blob = await symbols.resizeToBlob(raw);
+          // Foto e immagini da internet restano fino a 512 px, i pittogrammi 256 px
+          const blob = await symbols.resizeToBlob(raw, symbols.sizeFor(entry.source));
           const fields = {
             source: entry.source,
             sourceId: entry.sourceId || null,

@@ -15,7 +15,7 @@
 
   const MAX_LABEL = 40;
   const MAX_FILE_BYTES = 15 * 1024 * 1024;
-  const IMAGE_SIZE = 256;
+  const IMAGE_SIZE = symbols.PHOTO_SIZE; // foto dal dispositivo o dalla fotocamera: 512 px (nitide sui tablet)
   const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
   const SWATCHES = ['#e0ac00', '#2e9a47', '#e57a12', '#2a6fd6', '#d0468f', '#cf3439', '#7a4fc9', '#6b717b'];
   const SWATCH_TYPES = ['pronoun', 'verb', 'noun', 'adjective', 'social', 'negation', 'question'];
@@ -85,7 +85,7 @@
 
   // ---------- Immagini dal dispositivo ----------
 
-  // Ridisegna la foto a 256 px: riduce il peso e toglie i metadati (es. posizione GPS)
+  // Ridisegna la foto a 512 px al massimo: riduce il peso e toglie i metadati (es. posizione GPS)
   async function processPhoto(file) {
     if (!file || file.size > MAX_FILE_BYTES) throw new Error(t('editorImageTooBig'));
     if (file.type && !ALLOWED_TYPES.includes(file.type)) throw new Error(t('editorImageType'));
