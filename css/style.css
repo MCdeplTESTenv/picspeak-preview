@@ -1583,6 +1583,14 @@ body:not(.mode-adult) .grid-full-note { display: none; }
 .search-group-license { font-size: 12px; font-weight: 500; color: #6b717b; text-align: right; }
 .search-status, .search-hint { margin: 8px 0; color: var(--text-muted); font-size: 14px; }
 
+/* Pagine delle immagini da internet: pulsanti sempre al loro posto (si disattivano, non spariscono) */
+.search-pager-box { margin-top: 12px; }
+.search-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.search-pager-btn { flex: 1 1 0; min-height: 64px; padding: 0 12px; }
+.search-pager-btn:disabled { opacity: 0.4; border-style: dashed; cursor: default; }
+.search-pager-page { flex: none; font-weight: 700; font-size: 15px; text-align: center; }
+.search-pager-end { margin: 8px 0 0; text-align: center; color: var(--text-muted); font-size: 14px; }
+
 .search-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));

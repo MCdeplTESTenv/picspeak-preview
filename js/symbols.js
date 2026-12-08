@@ -625,8 +625,10 @@
       emit();
       webDone = Promise.all(webIds.map(async (id) => {
         try {
-          const items = await (await webModule()).search(id, query, term, lang);
-          groups[id] = { state: 'done', items: items.filter((r) => !device.some((d) => d.imageId === r.imageId)) };
+          const found = await (await webModule()).search(id, query, term, lang, 1);
+          const items = found.items.filter((r) => !device.some((d) => d.imageId === r.imageId));
+          // query e label servono per chiedere le pagine successive (searchWebPage) senza ritradurre la parola
+          groups[id] = { state: 'done', items, hasMore: found.hasMore, page: 1, query, label: term };
         } catch (error) {
           groups[id] = { state: 'error', items: [] };
         }
@@ -664,6 +666,21 @@
     }
     if (webDone) await webDone;
     return groups;
+  }
+
+  /*
+   * Pagina successiva (o precedente non ancora vista) delle immagini da internet, solo quando l'adulto la chiede.
+   * group = gruppo della pagina 1 restituito da search (contiene query e label); page da 2 a 10.
+   * Restituisce { state, items, hasMore, page }: mai un errore, ma state 'error' se il servizio non risponde.
+   */
+  async function searchWebPage(id, group, page) {
+    if (!WEB_IDS.includes(id) || !group || typeof group.query !== 'string') return { state: 'error', items: [], hasMore: false, page };
+    try {
+      const found = await (await webModule()).search(id, group.query, group.label, i18n.language, page);
+      return { state: 'done', items: found.items, hasMore: found.hasMore, page };
+    } catch (error) {
+      return { state: 'error', items: [], hasMore: false, page };
+    }
   }
 
   /*
@@ -717,6 +734,7 @@
     removeSource,
     clearDownloads,
     search,
+    searchWebPage,
     acquire,
     packStatus,
     downloadPack,

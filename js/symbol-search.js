@@ -16,6 +16,7 @@
 
   const GROUP_ORDER = ['device', 'arasaac', 'mulberry', 'openmoji', 'twemoji', 'openverse', 'wikimedia'];
   const DEBOUNCE_MS = 600;
+  const MAX_WEB_PAGES = 10; // come in js/web-images.js
 
   const dialog = document.createElement('dialog');
   dialog.className = 'pin-dialog search-dialog';
@@ -134,7 +135,112 @@
       // explicit = ricerca chiesta con «Cerca» (o aprendo la finestra con la parola già scritta nella tessera, che
       // vale come «Cerca»): solo allora la parola va su internet. Mentre si scrive si cerca solo sul dispositivo
       // (protegge le parole a metà)
+      // Pagine delle immagini da internet: la pagina 1 arriva con la ricerca, le altre solo con «Successive ›».
+      // Le pagine già viste restano qui finché la finestra è aperta, per tornare indietro senza riscaricarle.
+      // Una nuova ricerca riparte dalla pagina 1.
+      let last = { groups: {}, term: '', explicit: false };
+      let paging = { page: 1, pages: new Map(), busy: false, token: 0 };
+
       function renderGroups(groups, term, explicit) {
+        last = { groups, term, explicit };
+        draw();
+      }
+
+      // Gruppi della pagina mostrata: quelli della ricerca, con le immagini da internet della pagina scelta
+      function shownGroups() {
+        if (paging.page === 1) return last.groups;
+        return { ...last.groups, ...(paging.pages.get(paging.page) || {}) };
+      }
+
+      function webIdsIn(groups) {
+        return symbols.WEB_IDS.filter((id) => groups[id]);
+      }
+
+      async function goToPage(page) {
+        if (paging.busy || page < 1 || page === paging.page) return;
+        const cached = paging.pages.get(page);
+        // Una pagina in cui un servizio non aveva risposto non si conserva: tornandoci si riprova
+        const failed = cached && Object.values(cached).some((group) => group.state === 'error');
+        if (page === 1 || (cached && !failed)) {
+          paging.page = page;
+          draw();
+          scrollToWeb();
+          return;
+        }
+        // Pagina nuova: va su internet, quindi si ricontrollano «Ricerca online» e «Solo Wi-Fi» (la rete può essere
+        // cambiata a finestra aperta); se ora non si può, resta la pagina attuale e compare l'avviso
+        const state = networkState();
+        if (state !== 'allowed') { renderNotice(state); return; }
+        // Pagina nuova: si chiede solo alle fonti che hanno ancora immagini (le altre dicono che sono finite)
+        // Si guarda la pagina prima di quella chiesta (non quella mostrata: tornando su una pagina da riprovare
+        // potrebbero essere diverse)
+        const before = page === 2 ? last.groups : { ...last.groups, ...(paging.pages.get(page - 1) || {}) };
+        const ids = webIdsIn(before);
+        const token = ++paging.token;
+        const loading = {};
+        ids.forEach((id) => {
+          loading[id] = before[id].hasMore ? { state: 'loading', items: [] } : { state: 'ended', items: [], hasMore: false };
+        });
+        paging.busy = true;
+        paging.pages.set(page, loading);
+        paging.page = page;
+        draw();
+        scrollToWeb();
+        const deviceIds = new Set(((last.groups.device || {}).items || []).map((r) => r.imageId));
+        const next = { ...loading };
+        await Promise.all(ids.filter((id) => loading[id].state === 'loading').map(async (id) => {
+          const found = await symbols.searchWebPage(id, last.groups[id], page);
+          next[id] = { ...found, items: found.items.filter((r) => !deviceIds.has(r.imageId)) };
+          // Pagina senza immagini adatte (tutte scartate dai filtri) o fonte finita: lo si dice, il gruppo non sparisce
+          if (found.state === 'done' && !next[id].items.length) next[id].state = found.hasMore ? 'filtered' : 'ended';
+        }));
+        if (token !== paging.token) return; // nel frattempo è partita una nuova ricerca
+        paging.busy = false;
+        paging.pages.set(page, next);
+        draw();
+        scrollToWeb();
+      }
+
+      // Riporta la vista all'inizio delle immagini da internet (altrimenti si resta in fondo, davanti ai pulsanti)
+      function scrollToWeb() {
+        const first = results.querySelector('.search-group-web');
+        if (!first) return;
+        results.scrollTop += first.getBoundingClientRect().top - results.getBoundingClientRect().top;
+      }
+
+      // Pulsanti delle pagine, sotto l'ultima fonte da internet: si disattivano e non si nascondono mai
+      function renderPager(groups) {
+        if (!last.explicit) return null;
+        const ids = webIdsIn(groups);
+        if (!ids.length) return null;
+        const loading = ids.some((id) => groups[id].state === 'loading');
+        if (paging.page === 1 && loading) return null;
+        const error = ids.some((id) => groups[id].state === 'error');
+        const hasMore = paging.page < MAX_WEB_PAGES && ids.some((id) => groups[id].hasMore);
+        const pager = el('nav', 'search-pager');
+        pager.setAttribute('aria-label', t('searchPagerLabel'));
+        const prev = el('button', 'dlg-btn search-pager-btn', t('searchPagePrev'));
+        prev.type = 'button';
+        prev.disabled = paging.busy || paging.page === 1;
+        prev.addEventListener('click', () => goToPage(paging.page - 1));
+        const label = el('span', 'search-pager-page', t('searchPageN').replace('{n}', () => String(paging.page)));
+        label.setAttribute('aria-live', 'polite');
+        const next = el('button', 'dlg-btn search-pager-btn', t('searchPageNext'));
+        next.type = 'button';
+        next.disabled = paging.busy || !hasMore;
+        next.addEventListener('click', () => goToPage(paging.page + 1));
+        pager.append(prev, label, next);
+        const box = el('div', 'search-pager-box');
+        box.append(pager);
+        // Fine chiara: non ci sono altre pagine (se un servizio non ha risposto lo dice già il suo gruppo)
+        if (!paging.busy && !hasMore && !error) box.append(el('p', 'search-pager-end', t('searchWebNoMore')));
+        else if (paging.page === 1 && hasMore) box.append(el('p', 'search-pager-end', t('searchWebFirstPage')));
+        return box;
+      }
+
+      function draw() {
+        let groups = shownGroups();
+        const { term, explicit } = last;
         results.replaceChildren();
         if (!explicit && networkState() === 'allowed') {
           onlineOn.forEach((id) => { if (!groups[id]) groups = { ...groups, [id]: { state: 'idle', items: [] } }; });
@@ -145,8 +251,8 @@
           const group = groups[id];
           if (!group) return;
           if (group.state === 'loading' || group.state === 'idle') loading = true;
-          if (!group.items.length && !['loading', 'error', 'idle'].includes(group.state)) return;
-          const section = el('section', 'search-group');
+          if (!group.items.length && !['loading', 'error', 'idle', 'ended', 'filtered'].includes(group.state)) return;
+          const section = el('section', symbols.WEB_IDS.includes(id) ? 'search-group search-group-web' : 'search-group');
           const title = el('h3', 'search-group-title');
           title.append(el('span', 'search-group-name', groupTitle(id)), el('span', 'search-group-license', groupLicense(id)));
           section.append(title);
@@ -155,7 +261,11 @@
           } else if (group.state === 'loading') {
             section.append(el('p', 'search-status', t('searchLoading')));
           } else if (group.state === 'error') {
-            section.append(el('p', 'search-status', t('searchOnlineError')));
+            // Ogni fonte dice il proprio nome: non sempre è ARASAAC a non rispondere
+            section.append(el('p', 'search-status', id === 'arasaac' ? t('searchOnlineError')
+              : t('searchSourceError').replace('{name}', () => groupTitle(id))));
+          } else if (group.state === 'ended' || group.state === 'filtered') {
+            section.append(el('p', 'search-status', t(group.state === 'ended' ? 'searchWebEndedSource' : 'searchWebPageEmpty')));
           } else {
             const grid = el('div', 'search-grid');
             group.items.forEach((result) => {
@@ -185,6 +295,11 @@
           }
           results.append(section);
         });
+        const pager = renderPager(groups);
+        if (pager) {
+          const web = results.querySelectorAll('.search-group-web');
+          if (web.length) web[web.length - 1].after(pager);
+        }
         if (!total && !loading && term) {
           const empty = el('div', 'search-empty');
           empty.append(el('p', 'search-empty-title', t('searchNothing')), el('p', null, t('searchNothingHelp')));
@@ -196,6 +311,7 @@
         clearTimeout(timer);
         const term = input.value.trim();
         const mySeq = ++seq;
+        paging = { page: 1, pages: new Map(), busy: false, token: paging.token + 1 };
         pickError.textContent = '';
         const state = networkState();
         renderNotice(state);

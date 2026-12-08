@@ -21,6 +21,8 @@
   const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
   const COMMONS_UPLOAD = 'https://upload.wikimedia.org/wikipedia/commons/';
   const MAX_RESULTS = 20;
+  // Pagine di risultati: si scarica la successiva solo quando l'adulto la chiede, al massimo 10 (200 immagini per fonte)
+  const MAX_PAGES = 10;
   const MAX_JSON_BYTES = 1024 * 1024;
   const TIMEOUT_MS = 10000;
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -80,6 +82,33 @@
     return LICENSE_HOSTS.test(host) ? https : '';
   }
 
+  // Legge la risposta a blocchi e si ferma appena supera il limite: una risposta enorme non riempie la memoria
+  async function readLimited(response) {
+    const declared = Number(response.headers.get('content-length'));
+    if (declared > MAX_JSON_BYTES) throw new Error('too-big');
+    // Ripiego per i browser senza lettura a blocchi: qui il limite conta i caratteri, non i byte (quasi uguale)
+    if (!response.body || typeof response.body.getReader !== 'function' || typeof TextDecoder !== 'function') {
+      const text = await response.text();
+      if (text.length > MAX_JSON_BYTES) throw new Error('too-big');
+      return text;
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let size = 0;
+    let text = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_JSON_BYTES) {
+        reader.cancel().catch(() => {});
+        throw new Error('too-big');
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    return text + decoder.decode();
+  }
+
   async function fetchJson(url) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -88,9 +117,7 @@
         signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer', mode: 'cors',
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const text = await response.text();
-      if (text.length > MAX_JSON_BYTES) throw new Error('too-big');
-      return JSON.parse(text);
+      return JSON.parse(await readLimited(response));
     } finally {
       clearTimeout(timer);
     }
@@ -98,9 +125,10 @@
 
   // ---------- Openverse ----------
 
-  function openverseUrl(query) {
+  function openverseUrl(query, page = 1) {
     const params = new URLSearchParams({
-      q: query, page_size: String(MAX_RESULTS), mature: 'false', license: Object.keys(OPENVERSE_LICENSES).join(','),
+      q: query, page_size: String(MAX_RESULTS), page: String(page), mature: 'false',
+      license: Object.keys(OPENVERSE_LICENSES).join(','),
     });
     return `${OPENVERSE_API}?${params}`;
   }
@@ -131,12 +159,20 @@
     return out.slice(0, MAX_RESULTS);
   }
 
+  // Ci sono altre pagine? Openverse dice quante sono in tutto (page_count)
+  function openverseHasMore(json, page) {
+    const count = json && Number.isInteger(json.page_count) ? json.page_count : 0;
+    return page < Math.min(count, MAX_PAGES);
+  }
+
   // ---------- Wikimedia Commons ----------
 
-  function commonsUrl(query) {
+  // Pagine di 20 file: la pagina N parte dal file (N-1)×20 della ricerca
+  function commonsUrl(query, page = 1) {
     const params = new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2', origin: '*',
-      generator: 'search', gsrsearch: query, gsrnamespace: '6', gsrlimit: String(MAX_RESULTS * 2),
+      generator: 'search', gsrsearch: query, gsrnamespace: '6', gsrlimit: String(MAX_RESULTS),
+      gsroffset: String((page - 1) * MAX_RESULTS),
       prop: 'imageinfo', iiprop: 'url|mime|extmetadata', iiurlwidth: '640',
       iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|Categories|ObjectName|ImageDescription|NonFree',
     });
@@ -174,16 +210,31 @@
       .slice(0, MAX_RESULTS);
   }
 
-  /*
-   * Cerca su una delle due fonti. query = parola da mandare (in inglese se il dizionario la conosce),
-   * label = parola scritta dall'adulto, usata come nome della tessera.
-   */
-  async function search(id, query, label, lang) {
-    if (isSensitive(query, label)) return [];
-    if (id === 'openverse') return parseOpenverse(await fetchJson(openverseUrl(query)), label, lang);
-    if (id === 'wikimedia') return parseCommons(await fetchJson(commonsUrl(query)), label, lang);
-    return [];
+  // Ci sono altre pagine? Commons lo dice con «continue» (da dove ripartire)
+  function commonsHasMore(json, page) {
+    const next = json && json.continue && json.continue.gsroffset;
+    return page < MAX_PAGES && Number.isInteger(next) && next >= page * MAX_RESULTS;
   }
 
-  window.PicSpeak.webImages = { search, isSensitive, parseOpenverse, parseCommons };
+  /*
+   * Cerca su una delle due fonti. query = parola da mandare (in inglese se il dizionario la conosce),
+   * label = parola scritta dall'adulto, usata come nome della tessera, page = pagina da 1 a 10.
+   * Restituisce { items, hasMore }: hasMore dice se esiste una pagina successiva.
+   */
+  async function search(id, query, label, lang, page = 1) {
+    const none = { items: [], hasMore: false };
+    if (!Number.isInteger(page) || page < 1 || page > MAX_PAGES) return none;
+    if (isSensitive(query, label)) return none;
+    if (id === 'openverse') {
+      const json = await fetchJson(openverseUrl(query, page));
+      return { items: parseOpenverse(json, label, lang), hasMore: openverseHasMore(json, page) };
+    }
+    if (id === 'wikimedia') {
+      const json = await fetchJson(commonsUrl(query, page));
+      return { items: parseCommons(json, label, lang), hasMore: commonsHasMore(json, page) };
+    }
+    return none;
+  }
+
+  window.PicSpeak.webImages = { search, isSensitive, parseOpenverse, parseCommons, MAX_PAGES };
 })();

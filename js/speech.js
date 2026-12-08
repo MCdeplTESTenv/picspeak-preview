@@ -89,17 +89,16 @@
   let current = null; // lettura in corso: { queued, utterance, done, finish }
   let watchdog = 0;
 
-  function buildUtterance(text, locale, defaultVoice) {
+  function buildUtterance(text, locale) {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = locale;
     // Se l'elenco delle voci non è ancora arrivato (Chrome/Edge lo caricano dopo), lo si chiede di nuovo prima di
     // scegliere: senza una voce indicata il browser userebbe la sua predefinita, che potrebbe essere online.
-    // defaultVoice: nuovo tentativo dopo un errore, con la voce predefinita del dispositivo per la lingua.
-    if (!defaultVoice) {
-      if (!voices.length) voices = synth.getVoices();
-      const voice = bestVoice(locale);
-      if (voice) utterance.voice = voice;
-    }
+    // Nel nuovo tentativo dopo un errore bestVoice salta la voce fallita e prende un'altra voce del dispositivo; la
+    // predefinita del browser (che su Chrome ed Edge può essere online) resta solo se non ce n'è nessun'altra.
+    if (!voices.length) voices = synth.getVoices();
+    const voice = bestVoice(locale);
+    if (voice) utterance.voice = voice;
     utterance.rate = prefs.rate;
     utterance.pitch = prefs.pitch;
     utterance.volume = 1;
@@ -114,7 +113,7 @@
   function start(job, queued) {
     let utterance;
     try {
-      utterance = buildUtterance(job.text, job.locale, job.defaultVoice);
+      utterance = buildUtterance(job.text, job.locale);
     } catch (e) {
       // Mai bloccare il tool: chi aspetta la fine (es. «cancella la frase dopo la lettura») viene avvisato
       console.warn('PicSpeak: lettura non preparata', e);
@@ -142,14 +141,14 @@
       // Lettura fermata dal tool (nuova frase, cancella): non è un guasto
       if (reason === 'interrupted' || reason === 'canceled') { entry.finish(); return; }
       console.warn('PicSpeak: errore della voce', reason, utterance.voice && utterance.voice.name);
-      // Errore con una voce scelta: la si scarta e si riprova una volta con la voce predefinita del dispositivo,
-      // così il tool non resta muto per colpa di una sola voce
-      if (utterance.voice && !job.defaultVoice && current === entry && !entry.done) {
+      // Errore con una voce scelta: la si scarta e si riprova una volta con un'altra voce del dispositivo (o, se non
+      // ce ne sono, con la predefinita), così il tool non resta muto per colpa di una sola voce
+      if (utterance.voice && !job.retry && current === entry && !entry.done) {
         failedVoices.add(utterance.voice.name);
         entry.done = true;
         current = null;
         clearTimeout(watchdog);
-        start({ ...job, defaultVoice: true }, queued);
+        start({ ...job, retry: true }, queued);
         return;
       }
       entry.finish();

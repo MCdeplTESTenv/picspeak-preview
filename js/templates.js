@@ -224,7 +224,9 @@
         silent: f.silent === true,
         image: null,
       };
-      if (f.image !== null && f.image !== undefined && String(f.image) in images) folder.image = String(f.image);
+      if (f.image !== null && f.image !== undefined && Object.prototype.hasOwnProperty.call(images, String(f.image))) {
+        folder.image = String(f.image);
+      }
     }
 
     // Si tengono solo le immagini usate da qualche tessera (niente immagini orfane nel dispositivo)
