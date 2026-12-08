@@ -3,7 +3,7 @@
  * Strategia "prima la rete": online si riceve sempre l'ultima versione,
  * offline si usa la copia salvata. Cambiare CACHE_VERSION quando si aggiungono file.
  */
-const CACHE_VERSION = 'picspeak-anteprima-v143';
+const CACHE_VERSION = 'picspeak-anteprima-v144';
 // I pacchetti di simboli scaricati dall'adulto (Mulberry, OpenMoji) e gli indici delle fonti online (Twemoji)
 // stanno in cache separate ("picspeak-pack-…"), mai cancellate dagli aggiornamenti
 
@@ -71,6 +71,7 @@ const APP_FILES = [
   'js/speech.js',
   'js/app.js',
   'js/adult.js',
+  'js/orientation.js',
   'js/symbol-search.js',
   'js/bulk-add.js',
   'js/editor.js',
