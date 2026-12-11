@@ -1488,7 +1488,9 @@
       add(t('creditsOther'), inner);
     }
     // Immagini libere da internet (Openverse, Wikimedia Commons): autore, licenza e pagina di ognuna
+    // Come per i simboli: la riga c'è se le immagini sono già usate o se una delle due fonti è accesa
     const web = data.searchableImages().filter((image) => symbols.WEB_IDS.includes(image.source));
+    const webOn = web.length > 0 || symbols.WEB_IDS.some((id) => sources[id]);
     if (web.length) {
       const inner = document.createElement('ul');
       web.slice(0, 500).forEach((image) => {
@@ -1502,9 +1504,14 @@
         inner.append(li);
       });
       add(`${t('creditsWeb')} ${t('creditsChanged')}`, inner);
+    } else if (webOn) {
+      add(t('creditsWeb'));
     }
     if (used.has('photo')) add(t('creditsPhotos'));
-    add(t('creditsPrivacy'));
+    // Privacy: ogni servizio è nominato solo se la sua fonte è attiva o già usata
+    const twemojiOn = used.has('twemoji') || sources.twemoji;
+    add([t('creditsPrivacy'), twemojiOn ? t('creditsPrivacyTwemoji') : '', webOn ? t('creditsPrivacyWeb') : '',
+      t('creditsPrivacyEnd')].filter(Boolean).join(' '));
     add(`${t('creditsCode')} `, creditLink('https://github.com/MCdeplTESTenv/picspeak', 'github.com/MCdeplTESTenv/picspeak'));
     return ul;
   }
