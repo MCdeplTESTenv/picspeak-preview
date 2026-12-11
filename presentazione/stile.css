@@ -239,6 +239,34 @@ h1, h2, h3 { color: var(--navy); }
 footer { background: var(--navy); color: #e8ecf5; border-top: 0; }
 footer a { color: #fff; }
 
+/* Fascia dei tre numeri, come nella diapositiva del corso */
+.stats-band { padding: 0; margin-top: -1px; background: var(--navy); }
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 10px 0;
+  list-style: none;
+}
+.stats li { display: flex; align-items: center; gap: 14px; padding: 10px 0; color: #fff; }
+.stats strong { font-size: 40px; line-height: 1; min-width: 72px; color: var(--yellow); }
+.stats li:nth-child(2) strong { color: #7fd38b; }
+.stats li:nth-child(3) strong { color: #ffb366; }
+
+/* Funzioni: titolo più grande, le schede si leggono come una vetrina */
+#funzioni h2 { font-size: 32px; }
+.features h3 { font-size: 21px; }
+
+/* Corsi: riquadro piccolo in fondo */
+.courses { margin-top: 28px; }
+.courses h3 { margin-bottom: 4px; }
+.courses p { margin: 0; }
+
+@media (min-width: 720px) {
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
+
 /* ---------- Stampa ---------- */
 @media print {
   .langs, .actions { display: none; }

@@ -7,21 +7,22 @@
   <!-- Niente indicizzazione finché il tool non avrà un dominio proprio (ROADMAP, Tappa 10) -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2f6fdb">
   <meta name="color-scheme" content="light">
   <meta name="description" content="PicSpeak: free and open source picture-based AAC. It opens in the browser, works offline and keeps data on the device.">
   <title>PicSpeak – communicate with pictures, free and in the browser</title>
   <link rel="icon" type="image/png" href="../icons/icon-192.png">
-  <link rel="alternate" hreflang="it" href="./">
+  <link rel="alternate" hreflang="it" href="index.html">
   <link rel="stylesheet" href="stile.css">
 </head>
 <body>
-  <!-- Pagina di presentazione in inglese: traduzione di index.html, le due pagine vanno tenute uguali nel contenuto. -->
+  <!-- Pagina di presentazione per famiglie, terapisti e scuole, separata dall'app (non è nell'elenco offline del
+       service worker). Le pagine delle varie lingue si generano dagli stessi testi: vanno tenute uguali nel contenuto. -->
   <header class="top">
     <div class="wrap">
       <a class="brand" href="en.html"><img src="../icons/icon-192.png" alt="" width="40" height="40">PicSpeak</a>
       <nav class="langs" aria-label="Language">
-        <a href="./" hreflang="it" lang="it" aria-label="Italiano">IT</a>
+        <a href="index.html" hreflang="it" lang="it" aria-label="Italiano">IT</a>
         <span aria-current="page">EN</span>
       </nav>
     </div>
@@ -33,75 +34,58 @@
         <div>
           <div class="deco" aria-hidden="true"><span></span><span></span><span></span></div>
           <h1>Communicate with pictures, free and in the browser</h1>
-          <p class="lead">PicSpeak is a free and open source AAC (Augmentative and Alternative Communication) tool.
-            Tap a picture, build a sentence and the device speaks it aloud. Designed for children, it grows with the
-            person and stays useful into adulthood.</p>
+          <p class="lead">PicSpeak is an AAC (Augmentative and Alternative Communication) tool. Tap a picture, build a sentence and the device speaks it aloud.</p>
           <ul class="actions">
             <li><a class="btn primary" href="../?lang=en">Try it now</a></li>
-            <li><a class="btn" href="../guida.html" hreflang="it">Guide</a></li>
-            <li><a class="btn" href="#courses">Courses for therapists</a></li>
+            <li><a class="btn" href="../guida.html" hreflang="it">Guide (Italian)</a></li>
           </ul>
-          <p class="note">Nothing to install, no account. It opens on tablets, phones and computers.</p>
         </div>
         <div class="hero-shot">
-          <img src="img/tablet-en.webp" width="1400" height="973"
-            alt="PicSpeak on a tablet: the sentence “I want drink” at the top, core word tiles with pictograms below.">
+          <img src="img/tablet-en.webp" width="1400" height="973" alt="PicSpeak on a tablet: the sentence “I want drink” at the top, core word tiles with pictograms below.">
         </div>
       </div>
     </section>
 
-    <section id="what">
+    <section class="stats-band" aria-label="PicSpeak">
       <div class="wrap">
-        <h2>What it is</h2>
-        <div class="text">
-          <p>PicSpeak shows a grid of tiles with pictograms and photos. The child taps the tiles, the words line up in
-            the sentence bar at the top, and one tap reads the sentence aloud.</p>
-          <p>The adult (parent, speech therapist, teacher) enters a protected mode to add words, photos and folders,
-            pick a ready-made board to start from, and adjust the look, the voice and the way touch works. In the
-            child’s mode nothing can change the data.</p>
-        </div>
-        <ul class="cards">
-          <li><h3>Free, always</h3><p>No ads, no paid features, no subscriptions.</p></li>
-          <li><h3>In the browser</h3><p>It opens from its web address and can be added to the home screen like an app.</p></li>
-          <li><h3>Works offline</h3><p>After the first visit it works without internet, at home, at school and when
-            travelling.</p></li>
-          <li><h3>Grows with the person</h3><p>Start with a few large tiles and add words, folders and pages when they
-            are needed.</p></li>
-          <li><h3>Tiles stay put</h3><p>Each word stays where the child learned it, even when the adult adds more.</p></li>
-          <li><h3>Open source</h3><p>The code is public under the GNU AGPL-3.0 licence: anyone can check and improve
-            it.</p></li>
+        <ul class="stats">
+          <li><strong>€0</strong><span>free, no ads, no purchases</span></li>
+          <li><strong>0</strong><span>installs: it opens in the browser</span></li>
+          <li><strong>0</strong><span>accounts: data stays on the device</span></li>
         </ul>
       </div>
     </section>
 
-    <section id="who">
+    <section id="funzioni">
       <div class="wrap">
-        <h2>Who it is for</h2>
-        <div class="text">
-          <p>For children from 3 years old, young people and adults who communicate better with pictures than with
-            speech, and for the people around them:</p>
-        </div>
-        <ul class="cards">
-          <li><h3>Families</h3><p>To communicate at home and out and about, with photos of everyday people and things.</p></li>
-          <li><h3>Speech and language therapists</h3><p>To prepare boards during sessions and carry the work on at home,
-            with the same words in the same places.</p></li>
-          <li><h3>Teachers and schools</h3><p>To use it in class on any device and print the boards on paper.</p></li>
+        <h2>What you can do</h2>
+        <ul class="cards features">
+          <li><h3>Ready-made boards</h3><p>Four boards to start right away, from 9 to 60 tiles, with the most used words always in the same place. Then change anything.</p></li>
+          <li><h3>Symbols, photos and pictures</h3><p>ARASAAC pictograms, plus Mulberry, OpenMoji and Twemoji if you want them. Photos from the device or taken on the spot, and freely licensed pictures from the internet.</p></li>
+          <li><h3>Folders</h3><p>Words are organised in folders, with the path always visible. Tiles move in and out of folders by dragging them.</p></li>
+          <li><h3>Voice and sentence</h3><p>Uses the device’s voice, even without internet. It reads each word or the whole sentence; the sentence bar can be made larger.</p></li>
+          <li><h3>Quick buttons</h3><p>“Oops” removes the last word, “Help” asks for attention at once, and up to six ready phrases can be added.</p></li>
+          <li><h3>Suggestions</h3><p>Highlights the word likely needed next, without ever moving the tiles. It learns only on the device and can be turned off.</p></li>
+          <li><h3>Contexts</h3><p>School, therapy, holidays: suggestions follow the time of day and switch on by themselves at the right time. Eight contexts are ready to use.</p></li>
+          <li><h3>Colours by word type</h3><p>People, actions, things and social words each have their own colour, set automatically and customisable.</p></li>
+          <li><h3>Touch that fits</h3><p>For people with tremors or accidental touches: select on release, hold time, repeated taps ignored.</p></li>
+          <li><h3>Profiles</h3><p>Several people on the same tablet, each with their own boards and settings.</p></li>
+          <li><h3>Protected adult mode</h3><p>The child cannot change anything. The adult gets in with a long press, a simple calculation or a PIN.</p></li>
+          <li><h3>Backup and sharing</h3><p>Copy to a file, to a folder automatically or to your own Dropbox. Boards print to PDF and are shared with other apps in Open Board Format.</p></li>
         </ul>
       </div>
     </section>
 
-    <section id="screenshots">
+    <section id="schermate">
       <div class="wrap">
         <h2>What it looks like</h2>
         <div class="shots">
           <figure>
-            <img src="img/impostazioni-en.webp" width="1400" height="973" loading="lazy"
-              alt="The adult settings, Boards section: ready-made boards to start from, with 9, 16, 36 or 60 tiles.">
+            <img src="img/impostazioni-en.webp" width="1400" height="973" loading="lazy" alt="The adult settings, Boards section: ready-made boards to start from, with 9, 16, 36 or 60 tiles.">
             <figcaption>The adult settings: start from a ready-made board, then change any tile.</figcaption>
           </figure>
           <figure class="phone">
-            <img src="img/telefono-en.webp" width="780" height="1328" loading="lazy"
-              alt="PicSpeak on a phone, inside the Food folder: apple, banana, bread, pasta, pizza, water, milk.">
+            <img src="img/telefono-en.webp" width="780" height="1328" loading="lazy" alt="PicSpeak on a phone, inside the Food folder: apple, banana, bread, pasta, pizza, water, milk.">
             <figcaption>On a phone, inside a folder.</figcaption>
           </figure>
         </div>
@@ -114,67 +98,44 @@
           <h2>Data stays on the device</h2>
           <ul>
             <li>No accounts, no PicSpeak server, no analytics, no cookies.</li>
-            <li>Boards, photos and settings stay in the device’s browser. A backup is a file you decide where to keep.</li>
-            <li>The child’s usage habits, used to suggest the next word, stay on the device and the parent can protect
-              them with a PIN.</li>
+            <li>Boards, photos and settings stay in the device’s browser. You decide where to keep the backup.</li>
+            <li>The child’s usage habits, used for suggestions, stay on the device and the parent can protect them with a PIN.</li>
           </ul>
           <p><a href="../privacy-en.html">Full privacy details</a></p>
         </div>
       </div>
     </section>
 
-    <section id="where">
+    <section id="dove">
       <div class="wrap">
-        <h2>Where it works</h2>
         <div class="text">
-          <p>iPad and iPhone, Android tablets and phones, Windows and Mac computers, with Safari, Chrome, Firefox or
-            Edge. The interface is in Italian, English and Spanish. Boards can be printed to PDF and shared with other AAC apps
-            in the open Open Board Format.</p>
+          <h2>Everywhere, even offline</h2>
+          <p>iPad and iPhone, Android tablets and phones, Windows and Mac computers, with Safari, Chrome, Firefox or Edge. After the first visit it works without internet and can be added to the home screen like an app. The interface is in Italian, English and Spanish.</p>
+          <p>Designed for children from 3 years old, it stays useful for young people and adults who communicate with pictures. It is used by families, speech therapists, therapists and teachers.</p>
         </div>
       </div>
     </section>
 
-    <section id="courses">
-      <div class="wrap">
-        <div class="box text">
-          <h2>Courses for speech therapists and therapists</h2>
-          <p>There are two training courses, currently in Italian, with hands-on activities:</p>
-          <ul>
-            <li><strong>Short course (2 hours)</strong>: the child’s screen and adult mode, starting from a ready-made
-              board, folders, colours by word type, access for people with tremors or low vision, suggestions and
-              contexts, where the data is kept.</li>
-            <li><strong>Full course (8 hours)</strong>: every feature in detail, including profiles, protection,
-              backups, sharing with other apps and printing, up to a checklist for the first session.</li>
-          </ul>
-          <p>For everything else the <a href="../guida.html" hreflang="it">user guide</a> (in Italian) explains each
-            feature step by step, with screenshots.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="start">
+    <section id="inizia">
       <div class="wrap">
         <h2>Getting started</h2>
-        <div class="text">
-          <p>Open PicSpeak, choose a ready-made board and try building a sentence. To keep it at hand, add it to the
-            home screen: the guide explains how on every device.</p>
-        </div>
+        <p class="text">Open PicSpeak, choose a ready-made board and try building a sentence.</p>
         <ul class="actions">
           <li><a class="btn primary" href="../?lang=en">Try it now</a></li>
           <li><a class="btn" href="../guida.html#installare" hreflang="it">Add it to the home screen</a></li>
         </ul>
+        <div class="box text courses" id="corsi">
+          <h3>For speech therapists and therapists</h3>
+          <p>Two training courses are available in Italian, of 2 and 8 hours, with hands-on activities. The <a href="../guida.html" hreflang="it">user guide</a> (in Italian) explains each feature step by step.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>PicSpeak is free and open source, GNU AGPL-3.0 licence.
-        <a rel="noopener noreferrer" href="https://github.com/MCdeplTESTenv/picspeak">Source code</a></p>
-      <p>Pictograms: Sergio Palao. Origin: ARASAAC (<a rel="noopener noreferrer" href="https://arasaac.org">arasaac.org</a>).
-        Licence: <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
-        Owner: Government of Aragon (Spain). Other symbols and their licences are listed on the app’s Credits page
-        (three-dots menu, “Credits”).</p>
+      <p>PicSpeak is free and open source, GNU AGPL-3.0 licence. <a rel="noopener noreferrer" href="https://github.com/MCdeplTESTenv/picspeak">Source code</a></p>
+      <p>Pictograms: Sergio Palao. Origin: ARASAAC (<a rel="noopener noreferrer" href="https://arasaac.org">arasaac.org</a>). Licence: <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Owner: Government of Aragon (Spain). Other symbols and their licences are listed on the app’s Credits page (three-dots menu, “Credits”).</p>
     </div>
   </footer>
 </body>
