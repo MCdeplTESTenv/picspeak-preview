@@ -4,14 +4,22 @@
  */
 
 :root {
-  --bg: #f6f4ef;
+  /* Stessi colori dei materiali del corso: blu PicSpeak, giallo, verde, arancione, rosa, viola e le loro tinte */
+  --bg: #ffffff;
   --surface: #ffffff;
   --text: #1d1d1f;
-  --text-muted: #4f4f55;
-  --border: #d8d4ca;
-  --accent: #1f6feb;
+  --text-muted: #4a4a50;
+  --navy: #17306e;
+  --border: #dfe3ea;
+  --accent: #2f6fdb;
   --accent-dark: #1a5dc8;
-  --soft: #e8f0fe;
+  --soft: #eef3fc;
+  --blue: #2f6fdb;   --t-blue: #e8f0fd;
+  --yellow: #f5c518; --t-yellow: #fef5d0;
+  --green: #3fa34d;  --t-green: #e5f3e7;
+  --orange: #f08a24; --t-orange: #fdebd8;
+  --pink: #e05fa3;   --t-pink: #fbe5f0;
+  --purple: #8a5cd6; --t-purple: #efe8fa;
   color-scheme: light;
 }
 
@@ -183,9 +191,62 @@ footer p { margin: 8px 0; }
   .cards { grid-template-columns: 1fr 1fr 1fr; }
 }
 
+/* ---------- Colori (stile dei materiali del corso) ---------- */
+h1, h2, h3 { color: var(--navy); }
+
+/* Apertura su fondo blu, testo bianco, pulsante principale giallo */
+.hero { background: var(--blue); color: #fff; padding-bottom: 40px; }
+.hero h1, .hero .lead, .hero .note { color: #fff; }
+.hero .btn { border-color: #fff; background: transparent; color: #fff; }
+.hero .btn.primary { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+.hero a:focus-visible { outline-color: var(--yellow); }
+.hero-shot { border: 0; box-shadow: 0 12px 36px rgba(10, 30, 80, .35); }
+
+/* Tre tessere colorate, come nella copertina del corso */
+.deco { display: flex; gap: 8px; margin: 0 0 18px; }
+.deco span { width: 22px; height: 34px; border-radius: 6px; }
+.deco span:nth-child(1) { background: var(--yellow); }
+.deco span:nth-child(2) { background: var(--green); }
+.deco span:nth-child(3) { background: var(--orange); }
+
+/* Schede su fondi tenui, un colore per ciascuna, con il quadratino del colore pieno */
+.cards li { border: 0; }
+.cards h3::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  border-radius: 4px;
+  background: var(--c);
+  vertical-align: -1px;
+}
+.cards li:nth-child(6n+1) { background: var(--t-yellow); --c: var(--yellow); }
+.cards li:nth-child(6n+2) { background: var(--t-green);  --c: var(--green); }
+.cards li:nth-child(6n+3) { background: var(--t-orange); --c: var(--orange); }
+.cards li:nth-child(6n+4) { background: var(--t-blue);   --c: var(--blue); }
+.cards li:nth-child(6n+5) { background: var(--t-pink);   --c: var(--pink); }
+.cards li:nth-child(6n+6) { background: var(--t-purple); --c: var(--purple); }
+
+/* Riquadri: privacy in verde, corsi in giallo, con una striscia colorata a sinistra */
+.box { border: 0; border-left: 8px solid var(--c, var(--blue)); background: var(--t, var(--t-blue)); }
+#privacy .box { --c: var(--green); --t: var(--t-green); }
+#corsi .box, #courses .box { --c: var(--yellow); --t: var(--t-yellow); }
+
+#schermate, #screenshots { background: var(--soft); }
+.shots img { border: 0; box-shadow: 0 8px 24px rgba(10, 30, 80, .12); }
+
+footer { background: var(--navy); color: #e8ecf5; border-top: 0; }
+footer a { color: #fff; }
+
 /* ---------- Stampa ---------- */
 @media print {
   .langs, .actions { display: none; }
   body { background: #fff; }
+  .hero { background: #fff; color: var(--text); }
+  .hero h1 { color: var(--navy); }
+  .hero .lead, .hero .note { color: var(--text-muted); }
+  footer { background: #fff; color: var(--text-muted); }
+  footer a { color: var(--accent-dark); }
   .hero-shot, .shots img { box-shadow: none; }
 }

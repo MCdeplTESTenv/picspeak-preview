@@ -1,0 +1,148 @@
+/*
+ * PicSpeak – stile della sezione animata della pagina di presentazione (storia.js).
+ * Solo opacità e piccoli spostamenti, brevi; con «riduci movimento» nessuna transizione e frase già composta.
+ */
+
+.hero-text { padding-bottom: 36px; }
+.hero-text .wrap > div { max-width: 760px; }
+
+.story { padding: 28px 0; background: var(--soft); }
+.story-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+/* ---------- Tabella di esempio ---------- */
+.mock {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+  font-family: "Avenir Next", "Nunito", "Segoe UI", Roboto, -apple-system, sans-serif;
+}
+.mock-bar { display: flex; gap: 8px; align-items: stretch; }
+.mock-sentence {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  min-height: 62px;
+  padding: 5px;
+  border: 2px solid #e3e5e9;
+  border-radius: 12px;
+  background: #fff;
+}
+.mock-speak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  border-radius: 12px;
+  border: 2px solid #a9d6b8;
+  background: #e7f4ec;
+  color: #1f7a3a;
+}
+.mock-said {
+  margin: 8px 0 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: #1f7a3a;
+}
+.mock-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Tessere e parole della frase con i colori per tipo di parola dell'app */
+.type-pronoun   { --fill: #fdf7d9; --line: #f0d76b; }
+.type-verb      { --fill: #e7f4ec; --line: #a9d6b8; }
+.type-noun      { --fill: #fdf0e3; --line: #f5c99d; }
+.type-adjective { --fill: #e5f2f8; --line: #a3d2e3; }
+.type-social    { --fill: #fbeaf2; --line: #eeb0cd; }
+.type-negation  { --fill: #fbe6e6; --line: #eea4a4; }
+
+.tile, .chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--fill);
+  border: 3px solid var(--line);
+  border-radius: 12px;
+  color: #1d1d1f;
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+}
+.tile { padding: 6px 2px 5px; font-size: 13px; letter-spacing: .02em; }
+.tile img { width: 62%; max-width: 72px; margin-bottom: 4px; }
+.chip { width: 52px; padding: 2px; font-size: 9px; border-width: 2px; border-radius: 9px; }
+.chip img { width: 30px; height: 30px; }
+
+/* ---------- Passi di testo ---------- */
+.step {
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.step + .step { margin-top: 12px; }
+.step p { margin: 0; color: var(--text-muted); }
+
+/* ---------- Animazione (solo con storia.js attivo) ---------- */
+.story.live .chip,
+.story.live .mock-said { transition: opacity .3s ease, transform .3s ease; }
+.story.live .chip:not(.shown),
+.story.live .mock-said:not(.shown) { opacity: 0; transform: translateY(6px); }
+.story.live .tile,
+.story.live .mock-speak { transition: transform .2s ease, box-shadow .2s ease; }
+.story.live .pressed { transform: scale(.94); box-shadow: 0 0 0 4px var(--accent); }
+.story.live .step { opacity: .5; transition: opacity .3s ease; }
+.story.live .step.active { opacity: 1; }
+
+.story.live .story-stage {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 0;
+  background: var(--soft);
+}
+.story.live .step {
+  min-height: 55vh;
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: transparent;
+  border: 0;
+  padding: 0 4px 6vh;
+}
+.story.live .step:last-child { min-height: 75vh; }
+.story.live .step h3 { font-size: 22px; }
+
+/* Telefono: tabella più piccola, così resta posto per il testo sotto */
+@media (max-width: 719px) {
+  .story.live .mock { max-width: 340px; padding: 8px; }
+  .story.live .mock-grid { gap: 6px; margin-top: 8px; }
+  .story.live .tile { font-size: 10px; padding: 4px 1px; border-width: 2px; }
+  .story.live .mock-said { font-size: 16px; margin-top: 4px; }
+  .story.live .mock-sentence { min-height: 54px; }
+}
+
+/* Schermi larghi: tabella a sinistra ferma, testi a destra che scorrono */
+@media (min-width: 900px) {
+  .story-grid { grid-template-columns: 6fr 5fr; gap: 48px; align-items: start; }
+  .story.live .story-stage { top: 24px; padding: 0; background: none; }
+  .story.live .step { min-height: 80vh; justify-content: center; padding: 0 4px; }
+  .story.live .step:first-child { min-height: 60vh; justify-content: flex-start; padding-top: 40px; }
+  .story.live .step:last-child { min-height: 90vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story .chip, .story .mock-said, .story .tile, .story .step { transition: none !important; }
+}

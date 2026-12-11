@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- Niente indicizzazione finché il tool non avrà un dominio proprio (ROADMAP, Tappa 10) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="PicSpeak: comunicazione aumentativa alternativa con le immagini, gratuita e open source. Si apre nel browser, funziona offline e i dati restano sul dispositivo.">
+  <title>PicSpeak – comunicare con le immagini, gratis e nel browser</title>
+  <link rel="icon" type="image/png" href="../icons/icon-192.png">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="stylesheet" href="stile.css">
+  <link rel="stylesheet" href="storia.css">
+  <script src="storia.js" defer></script>
+</head>
+<body>
+  <!-- PROVA con la sezione animata, da confrontare con index.html / en.html. Pagina di presentazione per famiglie, terapisti e scuole. È separata dall'app: non la modifica e non è
+       nell'elenco offline del service worker. La traduzione inglese è en.html: le due pagine vanno tenute uguali
+       nel contenuto. -->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="animata.html"><img src="../icons/icon-192.png" alt="" width="40" height="40">PicSpeak</a>
+      <nav class="langs" aria-label="Lingua">
+        <span aria-current="page">IT</span>
+        <a href="animata-en.html" hreflang="en" lang="en" aria-label="English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-text">
+      <div class="wrap">
+        <div>
+          <div class="deco" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h1>Comunicare con le immagini, gratis e nel browser</h1>
+          <p class="lead">PicSpeak è uno strumento di Comunicazione Aumentativa Alternativa (CAA) gratuito e open source.
+            Si tocca un’immagine, si compone una frase e il dispositivo la pronuncia. Pensato per i bambini, cresce con
+            la persona e resta utile anche da adulti.</p>
+          <ul class="actions">
+            <li><a class="btn primary" href="../">Prova subito</a></li>
+            <li><a class="btn" href="../guida.html">Guida</a></li>
+            <li><a class="btn" href="#corsi">Corsi per terapisti</a></li>
+          </ul>
+          <p class="note">Niente da installare, niente account. Si apre su tablet, telefono e computer.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Sezione animata: la tabella resta ferma mentre si scorre e la frase si compone (presentazione/storia.js).
+         Senza JavaScript o con «riduci movimento» si vede la frase già composta e i passi come testo normale. -->
+    <section class="story" id="storia" aria-label="Come funziona">
+      <div class="wrap story-grid">
+        <div class="story-stage">
+          <div class="mock" role="img" aria-label="Esempio di tabella di PicSpeak: si toccano le tessere io, voglio, acqua e il dispositivo legge la frase «Io voglio acqua»." data-step="5">
+            <div class="mock-bar">
+              <div class="mock-sentence"><span class="chip type-pronoun" data-from="2"><img src="../symbols/arasaac/2617.png" alt="" width="40" height="40">io</span><span class="chip type-verb" data-from="3"><img src="../symbols/arasaac/5441.png" alt="" width="40" height="40">voglio</span><span class="chip type-noun" data-from="4"><img src="../symbols/arasaac/2248.png" alt="" width="40" height="40">acqua</span></div>
+              <span class="mock-speak" data-at="5" title="Leggi la frase"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </div>
+            <div class="mock-said" data-from="5">«Io voglio acqua»</div>
+            <div class="mock-grid"><span class="tile type-pronoun" data-at="2"><img src="../symbols/arasaac/2617.png" alt="" width="80" height="80">io</span><span class="tile type-verb" data-at="3"><img src="../symbols/arasaac/5441.png" alt="" width="80" height="80">voglio</span><span class="tile type-negation"><img src="../symbols/arasaac/5526.png" alt="" width="80" height="80">non</span><span class="tile type-adjective"><img src="../symbols/arasaac/37162.png" alt="" width="80" height="80">ancora</span><span class="tile type-negation"><img src="../symbols/arasaac/8289.png" alt="" width="80" height="80">basta</span><span class="tile type-social"><img src="../symbols/arasaac/32648.png" alt="" width="80" height="80">aiuto</span><span class="tile type-social"><img src="../symbols/arasaac/5584.png" alt="" width="80" height="80">sì</span><span class="tile type-negation"><img src="../symbols/arasaac/5525.png" alt="" width="80" height="80">no</span><span class="tile type-verb"><img src="../symbols/arasaac/28641.png" alt="" width="80" height="80">mangiare</span><span class="tile type-verb"><img src="../symbols/arasaac/29716.png" alt="" width="80" height="80">bere</span><span class="tile type-noun" data-at="4"><img src="../symbols/arasaac/2248.png" alt="" width="80" height="80">acqua</span><span class="tile type-noun"><img src="../symbols/arasaac/2462.png" alt="" width="80" height="80">mela</span></div>
+          </div>
+        </div>
+        <div class="story-steps">
+          <div class="step" data-step="1"><h3>Una tabella di parole</h3><p>Ogni tessera è una parola, con il suo pittogramma. I colori aiutano a riconoscere il tipo di parola: persone, azioni, cose.</p></div>
+          <div class="step" data-step="2"><h3>Si tocca «io»…</h3><p>La parola compare nella striscia in alto. Le tessere restano sempre al loro posto, così il bambino impara dove trovarle.</p></div>
+          <div class="step" data-step="3"><h3>…poi «voglio»…</h3><p>Le parole si mettono in fila, una dopo l’altra, come in una frase scritta.</p></div>
+          <div class="step" data-step="4"><h3>…e «acqua»</h3><p>Se una parola è sbagliata si toglie con un tocco, senza ricominciare da capo.</p></div>
+          <div class="step" data-step="5"><h3>Il dispositivo la legge ad alta voce</h3><p>Con il pulsante dell’altoparlante la frase si sente con la voce del dispositivo. Tutto questo funziona anche senza internet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cose">
+      <div class="wrap">
+        <h2>Che cos’è</h2>
+        <div class="text">
+          <p>PicSpeak mostra una griglia di tessere con pittogrammi e foto. Il bambino tocca le tessere, le parole si
+            mettono in fila nella striscia in alto e con un tocco il dispositivo legge la frase ad alta voce.</p>
+          <p>L’adulto (genitore, logopedista, insegnante) entra in una modalità protetta per aggiungere parole, foto e
+            cartelle, scegliere una scheda pronta da cui partire e regolare l’aspetto, la voce e il modo di toccare.
+            Nella modalità del bambino non c’è nulla che modifichi i dati.</p>
+        </div>
+        <ul class="cards">
+          <li><h3>Gratuito, sempre</h3><p>Niente pubblicità, niente funzioni a pagamento, niente abbonamenti.</p></li>
+          <li><h3>Nel browser</h3><p>Si apre dall’indirizzo web e si può aggiungere alla schermata Home come un’app.</p></li>
+          <li><h3>Anche offline</h3><p>Dopo la prima apertura funziona senza internet, a casa, a scuola e in viaggio.</p></li>
+          <li><h3>Cresce con la persona</h3><p>Si parte da poche tessere grandi e si aggiungono parole, cartelle e
+            pagine quando servono.</p></li>
+          <li><h3>Le tessere stanno ferme</h3><p>Ogni parola resta dove il bambino l’ha imparata, anche quando l’adulto
+            ne aggiunge altre.</p></li>
+          <li><h3>Open source</h3><p>Il codice è pubblico con licenza GNU AGPL-3.0: chiunque può controllarlo e
+            migliorarlo.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="per-chi">
+      <div class="wrap">
+        <h2>Per chi è</h2>
+        <div class="text">
+          <p>Per bambini dai 3 anni in su, ragazzi e adulti che comunicano meglio con le immagini che con la voce, e per
+            le persone che stanno loro accanto:</p>
+        </div>
+        <ul class="cards">
+          <li><h3>Famiglie</h3><p>Per comunicare a casa e fuori, con le foto delle persone e delle cose di tutti i
+            giorni.</p></li>
+          <li><h3>Logopedisti e terapisti</h3><p>Per preparare le schede in seduta e continuare il lavoro a casa, con
+            le stesse parole al loro posto.</p></li>
+          <li><h3>Insegnanti e scuole</h3><p>Per usarlo in classe su qualsiasi dispositivo e stampare le schede su
+            carta.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="schermate">
+      <div class="wrap">
+        <h2>Come si presenta</h2>
+        <div class="shots">
+          <figure>
+            <img src="img/impostazioni-it.webp" width="1400" height="973" loading="lazy"
+              alt="Le impostazioni dell’adulto, nella sezione Schede: le schede pronte da cui partire, con 9, 16, 36 o 60 tessere.">
+            <figcaption>Le impostazioni dell’adulto: si parte da una scheda pronta e poi si cambia ogni tessera.</figcaption>
+          </figure>
+          <figure class="phone">
+            <img src="img/telefono-it.webp" width="780" height="1328" loading="lazy"
+              alt="PicSpeak su un telefono, dentro la cartella Cibo: mela, banana, pane, pasta, pizza, acqua, latte.">
+            <figcaption>Sul telefono, dentro una cartella.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="box text">
+          <h2>I dati restano sul dispositivo</h2>
+          <ul>
+            <li>Niente account, niente server di PicSpeak, niente statistiche, niente cookie.</li>
+            <li>Schede, foto e impostazioni restano nel browser del dispositivo. Il backup è un file che decidete voi
+              dove tenere.</li>
+            <li>Le abitudini d’uso del bambino, che servono a suggerire la parola successiva, restano sul dispositivo e
+              il genitore può proteggerle con un PIN.</li>
+          </ul>
+          <p><a href="../privacy.html">Tutti i dettagli sulla privacy</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dove">
+      <div class="wrap">
+        <h2>Dove funziona</h2>
+        <div class="text">
+          <p>iPad e iPhone, tablet e telefoni Android, computer Windows e Mac, con Safari, Chrome, Firefox o Edge.
+            L’interfaccia è in italiano e in inglese. Le schede si stampano in PDF e si scambiano con altre app di CAA
+            nel formato aperto Open Board Format.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="corsi">
+      <div class="wrap">
+        <div class="box text">
+          <h2>Corsi per logopedisti e terapisti</h2>
+          <p>Ci sono due percorsi di formazione in italiano, con esercitazioni pratiche:</p>
+          <ul>
+            <li><strong>Corso breve (2 ore)</strong>: lo schermo del bambino e la modalità adulto, partire da una scheda
+              pronta, cartelle, colori per tipo di parola, accesso per chi ha tremori o vede poco, suggerimenti e
+              contesti, dove restano i dati.</li>
+            <li><strong>Corso completo (8 ore)</strong>: tutte le funzioni nel dettaglio, compresi profili, protezione,
+              backup, scambio con altre app e stampa, fino alla checklist per la prima seduta.</li>
+          </ul>
+          <p>Per tutto il resto la <a href="../guida.html">guida d’uso</a> spiega ogni funzione passo per passo, con le
+            schermate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="inizia">
+      <div class="wrap">
+        <h2>Iniziare</h2>
+        <div class="text">
+          <p>Aprite PicSpeak, scegliete una scheda pronta e provate a comporre una frase. Per averlo sempre a portata di
+            mano aggiungetelo alla schermata Home: la guida spiega come fare su ogni dispositivo.</p>
+        </div>
+        <ul class="actions">
+          <li><a class="btn primary" href="../">Prova subito</a></li>
+          <li><a class="btn" href="../guida.html#installare">Come aggiungerlo alla Home</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>PicSpeak è gratuito e open source, licenza GNU AGPL-3.0.
+        <a rel="noopener noreferrer" href="https://github.com/MCdeplTESTenv/picspeak">Codice sorgente</a></p>
+      <p>Pittogrammi: Sergio Palao. Origine: ARASAAC (<a rel="noopener noreferrer" href="https://arasaac.org">arasaac.org</a>).
+        Licenza: <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a>.
+        Proprietà: Governo di Aragona (Spagna). Gli altri simboli e le loro licenze sono nella pagina Crediti
+        dell’app (menu dei tre puntini, voce «Crediti»).</p>
+    </div>
+  </footer>
+</body>
+</html>

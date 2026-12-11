@@ -379,10 +379,10 @@
     if ('caches' in window) await caches.delete(PACK_CACHE_PREFIX + id);
   }
 
-  function onlineResult(id, item, label, lang) {
+  function onlineResult(id, item, label) {
     const base = {
       key: `${id}:${item.key}`, source: id, sourceId: item.key, imageId: ID_PREFIX[id] + item.key,
-      label, keywords: { it: item.it, en: item.en, ...(lang === 'es' ? { es: [label] } : {}) },
+      label, keywords: { it: item.it, en: item.en },
     };
     // Miniatura leggera (PNG 72 px); per il simbolo salvato si usa il disegno vettoriale, ridisegnato a 256 px
     return { ...base, thumb: `${TWEMOJI_BASE}/72x72/${item.id}.png`, file: `${TWEMOJI_BASE}/svg/${item.id}.svg` };
@@ -395,14 +395,14 @@
     const exact = [];
     const partial = [];
     index.items.forEach((item) => {
-      const own = lang === 'en' ? item.en : (item[lang] || []);
+      const own = lang === 'it' ? item.it : item.en;
       const hit = own.some((k) => terms.includes(k)) || item.en.some((k) => enTerms.includes(k));
       const near = !hit && (matches(own, terms) || matches(item.en, enTerms));
       if (!hit && !near) return;
       // Etichetta: la parola cercata se il simbolo la contiene, altrimenti la prima parola del simbolo
       const label = own.find((k) => terms.includes(k)) || (item.en.some((k) => enTerms.includes(k)) ? terms[0] : '')
         || own[0] || item.en[0] || '';
-      (hit ? exact : partial).push(onlineResult(id, item, label, lang));
+      (hit ? exact : partial).push(onlineResult(id, item, label));
     });
     return exact.concat(partial).slice(0, 30);
   }
@@ -520,16 +520,14 @@
     const exact = [];
     const partial = [];
     index.items.forEach((item) => {
-      const own = lang === 'en' ? item.en : (item[lang] || []);
+      const own = lang === 'it' ? item.it : item.en;
       const hit = own.some((k) => terms.includes(k)) || item.en.some((k) => enTerms.includes(k));
       const near = !hit && (matches(own, terms) || matches(item.en, enTerms));
       if (!hit && !near) return;
-      // In spagnolo i pacchetti hanno solo parole inglesi: l'etichetta è la parola cercata
-      const label = own[0] || (lang === 'es' ? terms[0] : item.en[0]) || '';
       const result = {
         key: `${id}:${item.id}`, source: id, sourceId: item.id, imageId: ID_PREFIX[id] + item.id,
         thumb: packUrl(id, item.f), file: packUrl(id, item.f),
-        label, keywords: { it: item.it, en: item.en, ...(lang === 'es' ? { es: [label] } : {}) },
+        label: (own[0] || item.en[0] || ''), keywords: { it: item.it, en: item.en },
       };
       (hit ? exact : partial).push(result);
     });
@@ -562,8 +560,8 @@
     return item.keywords.map((k) => normalize(k.keyword)).filter(Boolean).slice(0, 3);
   }
 
-  async function myMemory(term, lang) {
-    const json = await fetchJson(`${MYMEMORY_API}?q=${encodeURIComponent(term)}&langpair=${lang === 'es' ? 'es' : 'it'}|en`);
+  async function myMemory(term) {
+    const json = await fetchJson(`${MYMEMORY_API}?q=${encodeURIComponent(term)}&langpair=it|en`);
     const text = json && json.responseData && normalize(json.responseData.translatedText);
     return text && text !== term && text.length <= MAX_TERM ? [text] : [];
   }
@@ -583,8 +581,7 @@
     const sources = await activeSources();
     const lang = i18n.language;
     const terms = lang === 'it' ? italianVariants(term) : [term];
-    // Parole inglesi per pacchetti e fonti online: dal dizionario locale (italiano), cercate dopo (spagnolo)
-    let enTerms = lang === 'en' ? [term] : (lang === 'it' ? await translateLocal(term) : []);
+    let enTerms = lang === 'it' ? await translateLocal(term) : [term];
 
     // 1. Sul dispositivo e nei pacchetti scaricati: immediato, anche offline
     const device = searchDevice(terms, enTerms);
@@ -623,7 +620,7 @@
     const webIds = online && web ? WEB_IDS.filter((id) => sources[id]) : [];
     let webDone = null;
     if (webIds.length) {
-      const query = lang !== 'en' && enTerms.length ? enTerms[0] : term;
+      const query = lang === 'it' && enTerms.length ? enTerms[0] : term;
       webIds.forEach((id) => { groups[id] = { state: 'loading', items: [] }; });
       emit();
       webDone = Promise.all(webIds.map(async (id) => {
@@ -640,9 +637,9 @@
     }
 
     if (!online || !sources.arasaac) {
-      if (online && lang !== 'en' && !enTerms.length && englishUsers) {
+      if (online && lang === 'it' && !enTerms.length && englishUsers) {
         // ARASAAC spento: la traduzione online serve solo ai pacchetti e alle altre fonti
-        enTerms = await myMemory(term, lang).catch(() => []);
+        enTerms = await myMemory(term).catch(() => []);
         if (enTerms.length) await refreshEnglish();
       }
       if (webDone) await webDone;
@@ -658,9 +655,9 @@
       groups.arasaac = { state: 'done', items };
       emit();
       // 3. Traduzione per i pacchetti se il dizionario non la conosceva: ponte ARASAAC, poi MyMemory
-      if (lang !== 'en' && !enTerms.length && englishUsers) {
+      if (lang === 'it' && !enTerms.length && englishUsers) {
         if (items.length) enTerms = await arasaacEnglish(items[0].sourceId).catch(() => []);
-        if (!enTerms.length) enTerms = await myMemory(term, lang).catch(() => []);
+        if (!enTerms.length) enTerms = await myMemory(term).catch(() => []);
         if (enTerms.length) await refreshEnglish();
       }
     } catch (error) {
