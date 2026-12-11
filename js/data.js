@@ -34,7 +34,7 @@
 
   // ---------- Primo avvio: profilo predefinito dalle schede di prova ----------
 
-  function arasaacImage(id, labelIt, labelEn) {
+  function arasaacImage(id, label) {
     return {
       id: `img_ar_${id}`,
       source: 'arasaac',
@@ -45,7 +45,7 @@
       licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
       mime: 'image/png',
       path: `symbols/arasaac/${id}.png`, // immagine inclusa nel tool (nessun blob da salvare)
-      keywords: { it: [labelIt], en: [labelEn] },
+      keywords: { it: [label.it], en: [label.en], es: [label.es || label.en] },
       addedAt: now(),
     };
   }
@@ -62,7 +62,7 @@
         const item = sampleData.symbols[symbolKey] || sampleData.folders[symbolKey];
         let imageId = null;
         if (item.arasaac) {
-          const image = arasaacImage(item.arasaac, item.label.it, item.label.en);
+          const image = arasaacImage(item.arasaac, item.label);
           images.set(image.id, image);
           imageId = image.id;
         }

@@ -786,7 +786,7 @@
     const url = URL.createObjectURL(blob);
     const link = el('a');
     link.href = url;
-    link.download = `PicSpeak-${i18n.language === 'it' ? 'abitudini' : 'habits'}-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `PicSpeak-${{ it: 'abitudini', es: 'habitos' }[i18n.language] || 'habits'}-${new Date().toISOString().slice(0, 10)}.csv`;
     link.rel = 'noopener';
     document.body.append(link);
     link.click();
