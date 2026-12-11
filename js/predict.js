@@ -361,7 +361,7 @@
       edits,
       // Contesto pronto (dalla base di PicSpeak): quale e in che lingua. Mai da un file importato
       ...(typeof raw.builtin === 'string' && builtinDef(raw.builtin)
-        ? { builtin: raw.builtin, lang: raw.lang === 'it' ? 'it' : 'en' } : {}),
+        ? { builtin: raw.builtin, lang: baseLang(raw.lang) } : {}),
     };
   }
 
@@ -886,7 +886,7 @@
   }
 
   function startLabel(lang) {
-    return lang === 'it' ? '(inizio)' : '(start)';
+    return { it: '(inizio)', es: '(inicio)' }[lang] || '(start)';
   }
 
   /*
@@ -895,8 +895,11 @@
    * (reimportate con peso 0 cancellerebbero la coppia). Separatore «;».
    */
   function exportCsv(lang) {
-    const decimal = lang === 'it' ? ',' : '.';
-    const head = lang === 'it' ? ['parola precedente', 'parola', 'peso', 'contesto'] : ['previous word', 'word', 'weight', 'context'];
+    const decimal = lang === 'it' || lang === 'es' ? ',' : '.';
+    const head = {
+      it: ['parola precedente', 'parola', 'peso', 'contesto'],
+      es: ['palabra anterior', 'palabra', 'peso', 'contexto'],
+    }[lang] || ['previous word', 'word', 'weight', 'context'];
     const rows = [];
     generalWeights().forEach((item) => { if (item.weight >= 0.05) rows.push([item.prev, item.word, item.weight, '']); });
     rows.sort((a, b) => b[2] - a[2]);
@@ -952,7 +955,7 @@
         return;
       }
       const rawPrev = cells[0].toLowerCase();
-      const prev = !rawPrev || rawPrev === '(inizio)' || rawPrev === '(start)' || rawPrev === '^' ? START : wordKey(cells[0]);
+      const prev = !rawPrev || rawPrev === '(inizio)' || rawPrev === '(start)' || rawPrev === '(inicio)' || rawPrev === '^' ? START : wordKey(cells[0]);
       const word = wordKey(cells[1]);
       if (!word || !prev || weight < 0) { skipped += 1; return; }
       const context = String(cells[3] || '').slice(0, NAME_MAX).trim();
@@ -1332,7 +1335,10 @@
    * di partenza del contesto (sbiadiscono in un anno) e non modifiche dell'adulto, così l'uso reale le supera.
    */
   const baseData = () => window.PicSpeak.predictionBase || { general: {}, contexts: [] };
-  const baseLang = (lang) => (lang === 'it' ? 'it' : 'en');
+  // Lingue della base: italiano, inglese e spagnolo (11/12/2026); un'altra lingua usa l'inglese
+  function baseLang(lang) {
+    return lang === 'it' || lang === 'es' ? lang : 'en';
+  }
 
   function builtinDef(id) {
     return baseData().contexts.find((c) => c.id === id) || null;

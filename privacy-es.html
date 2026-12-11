@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <title>Privacidad – PicSpeak</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/guida.css">
+</head>
+<body>
+  <!-- Pagina per gli adulti, in spagnolo: si apre dalle impostazioni, voce «Privacy» di «Backup online», quando il tool
+       è in spagnolo. È la traduzione di privacy.html: le tre pagine vanno tenute uguali nel contenuto. -->
+  <header class="guide-top">
+    <a class="back" href="./">‹&nbsp;<span class="long">Volver a&nbsp;</span>PicSpeak</a>
+  </header>
+  <main class="guide">
+    <h1>Privacidad</h1>
+    <p class="lead">PicSpeak no recoge ningún dato. No hay cuentas, ni servidores de PicSpeak, ni publicidad, ni estadísticas.</p>
+
+    <h2>Cookies y datos en el dispositivo</h2>
+    <ul>
+      <li>PicSpeak <strong>no usa cookies</strong>: ni de perfilado, ni de estadísticas, ni de terceros. No hay píxeles,
+        contadores ni scripts de otros sitios.</li>
+      <li>Los tableros, las fotos, los hábitos de uso, los ajustes y la huella del PIN (nunca el PIN) se quedan en el
+        dispositivo, en el almacenamiento del navegador (IndexedDB).
+        Una copia de los archivos de la herramienta y de los paquetes de símbolos descargados permite usarla sin internet.
+        Después de recargar, una nota de sesión que dura unos instantes vuelve a abrir la misma página.</li>
+      <li>Estos datos solo sirven para que PicSpeak funcione y nadie los recibe: por eso no hace falta ningún aviso de
+        consentimiento. Se borran con <strong>Borrar todo</strong> en los ajustes o borrando los datos del sitio en el
+        navegador.</li>
+    </ul>
+
+    <h2>Los hábitos del niño</h2>
+    <ul>
+      <li>Las sugerencias de la siguiente palabra salen de las frases del niño: PicSpeak cuenta qué palabras usa juntas
+        y en qué momentos (los contextos). Estos recuentos se quedan en el dispositivo como todo lo demás y nunca se
+        envían a nadie.</li>
+      <li>Solo se pueden leer de forma clara en <strong>Ajustes › Predicción</strong> y también están en las copias de
+        seguridad. Quien abre los ajustes, por ejemplo un terapeuta, puede verlos. El padre o la madre puede elegir en
+        <strong>Ajustes › Seguridad</strong> un segundo PIN, el <strong>PIN de privacidad</strong>, distinto del PIN de los
+        ajustes: sin ese PIN no se abren ni Predicción ni Copia y restauración, así que nadie puede ver los hábitos ni
+        llevárselos con una copia.</li>
+      <li>Sin PIN de privacidad (la opción habitual), Predicción y las copias están abiertas para quien entra en los
+        ajustes. La decisión es del padre o la madre y se puede cambiar en cualquier momento.</li>
+      <li>En las fichas, las sugerencias se ven siempre como un contorno o un sombreado: indican las palabras frecuentes
+        pero no muestran los hábitos de forma clara. Se pueden desactivar en Ajustes › Predicción.</li>
+    </ul>
+
+    <h2>Servicios externos</h2>
+    <p>Como en cualquier sitio web, quien responde a una petición ve la dirección IP y el tipo de navegador. PicSpeak solo
+      se conecta con:</p>
+    <ul>
+      <li><strong>GitHub Pages</strong>, que aloja el sitio: cuando se abre PicSpeak, llega una actualización o se
+        descarga un paquete de símbolos.</li>
+      <li><strong>ARASAAC</strong> (arasaac.org), al buscar símbolos en internet: solo recibe la palabra buscada y envía
+        las imágenes.</li>
+      <li><strong>MyMemory</strong> (mymemory.translated.net), solo cuando hay que traducir la palabra al inglés para
+        buscar un símbolo: solo recibe esa palabra.</li>
+      <li><strong>jsDelivr</strong> (cdn.jsdelivr.net), solo con los emoji Twemoji activados: la búsqueda se hace en el
+        dispositivo, jsDelivr no recibe la palabra pero ve qué emoji se muestran.</li>
+      <li><strong>Openverse</strong> (api.openverse.org) y <strong>Wikimedia Commons</strong> (commons.wikimedia.org,
+        upload.wikimedia.org), solo si el adulto los activa, al buscar imágenes libres en internet: solo reciben la
+        palabra buscada (en inglés, si PicSpeak puede traducirla) y envían las imágenes.</li>
+      <li>Con la búsqueda en internet desactivada (Ajustes › General › Internet y uso de datos) nunca se contacta con
+        estos servicios de búsqueda.</li>
+      <li>Las <strong>voces</strong>: con «Automática» PicSpeak usa una voz del dispositivo, si tiene una para ese idioma,
+        y el texto leído no sale de él. Las voces marcadas «solo con internet» son del fabricante del navegador o del
+        sistema (por ejemplo Google, Microsoft), que recibe el texto que hay que leer: solo se usan si el adulto las elige
+        en Ajustes › Voz, o si el dispositivo no tiene ninguna voz para ese idioma.</li>
+    </ul>
+
+    <h2>Copia de seguridad en internet (Dropbox)</h2>
+    <ul>
+      <li>Si el adulto conecta la <strong>copia en internet</strong>, PicSpeak guarda una copia solo en la carpeta
+        <code>Apps/PicSpeak</code> de su Dropbox, y solo para los perfiles en los que la activa. La copia va directamente
+        del dispositivo a Dropbox: nadie más la recibe. PicSpeak no puede ver ni tocar los demás archivos de Dropbox.
+        Cada perfil tiene una carpeta con el nombre del perfil, elegido por el adulto.</li>
+      <li>PicSpeak no pide a Dropbox el nombre ni el correo de la cuenta: solo usa su propia carpeta.</li>
+      <li>El permiso de Dropbox se queda solo en este dispositivo. Con <strong>Desconectar</strong> PicSpeak se lo devuelve
+        a Dropbox; las copias ya guardadas se quedan en el Dropbox del adulto, que puede borrarlas cuando quiera.</li>
+      <li>Las copias en Dropbox no tienen contraseña propia: las protege la cuenta de Dropbox. Usa una contraseña segura y
+        activa la verificación en dos pasos de Dropbox.</li>
+    </ul>
+    <p class="lang-switch"><a href="privacy.html" hreflang="it" lang="it">Leggi in italiano</a> ·
+      <a href="privacy-en.html" hreflang="en" lang="en">Read in English</a></p>
+  </main>
+</body>
+</html>

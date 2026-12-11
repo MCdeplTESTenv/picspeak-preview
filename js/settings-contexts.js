@@ -207,7 +207,7 @@
 
   function exportOne(id, name) {
     const text = predict.exportContextJson(id);
-    if (text) download(text, `PicSpeak-${i18n.language === 'it' ? 'contesto' : 'context'}-${safeName(name)}-${stamp()}.json`, 'application/json');
+    if (text) download(text, `PicSpeak-${{ it: 'contesto', es: 'contexto' }[i18n.language] || 'context'}-${safeName(name)}-${stamp()}.json`, 'application/json');
   }
 
   function choose(title, help, options) {

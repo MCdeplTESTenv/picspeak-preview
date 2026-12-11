@@ -366,7 +366,7 @@
     habitsFileTitle: 'previsione', ctxTitle: 'contesti', ctxBuiltinTitle: 'contesti-pronti', secColorsTitle: 'aspetto',
     secQuickTitle: 'pulsanti-rapidi', secTouchTitle: 'tocco', secSentenceOptTitle: 'frase', secBackupLocalTitle: 'backup',
     secFolderTitle: 'backup-cartella', secBackupOnlineTitle: 'backup-online', secBackupRestoreTitle: 'ripristino',
-    secSourcesOnlineTitle: 'simboli', secSourcesWebTitle: 'simboli',
+    secSourcesOnlineTitle: 'simboli', secSourcesWebTitle: 'simboli', secLanguageTitle: 'lingua',
   };
 
   // La guida si apre in una finestra sopra le impostazioni: chiudendola si torna dove si era
@@ -1260,7 +1260,7 @@
       line.append(creditAnchor(src.site, t('srcSiteLink').replace('{name}', src.siteName)), ` · ${t('srcLicenseVarious')}`);
       return line;
     }
-    const deed = i18n.language === 'it' ? 'deed.it' : 'deed.en';
+    const deed = ['it', 'es'].includes(i18n.language) ? `deed.${i18n.language}` : 'deed.en';
     line.append(
       creditAnchor(src.site, t('srcSiteLink').replace('{name}', t(src.nameKey))),
       ` · ${t('srcLicenseLabel')} `,
@@ -1521,8 +1521,8 @@
   }
 
   // Novità delle versioni: una pagina per lingua, quella della lingua del tool (come la privacy), dal sito stesso
-  // e quindi anche senza internet
-  const NEWS_PAGES = { it: 'novita.html', en: 'novita-en.html' };
+  // e quindi anche senza internet. In spagnolo (per ora) si apre quella inglese
+  const NEWS_PAGES = { it: 'novita.html', en: 'novita-en.html', es: 'novita-en.html' };
 
   // Accanto ai crediti: la versione in uso e le novità di ogni versione
   function renderVersionSection() {
