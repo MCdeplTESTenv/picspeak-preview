@@ -58,7 +58,12 @@
     Object.keys(sampleData.pages).forEach((key) => { pageIds[key] = newId('pg'); });
 
     const pages = Object.entries(sampleData.pages).map(([key, page]) => {
-      const cells = page.cells.map((symbolKey, index) => {
+      // Una parola vuota in questa lingua vuol dire che la tessera qui non c'è («non» in spagnolo è come «no»)
+      const present = page.cells.filter((symbolKey) => {
+        const item = sampleData.symbols[symbolKey] || sampleData.folders[symbolKey];
+        return item.label[lang] !== '';
+      });
+      const cells = present.map((symbolKey, index) => {
         const item = sampleData.symbols[symbolKey] || sampleData.folders[symbolKey];
         let imageId = null;
         if (item.arasaac) {

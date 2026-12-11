@@ -22,7 +22,7 @@
     andare:    { arasaac: 2432, emoji: '🚶', type: 'verb',      label: { it: 'andare', en: 'go', es: 'ir' } },
     ancora:    { arasaac: 37162, emoji: '🔁', type: 'adjective', label: { it: 'ancora', en: 'more', es: 'más' } },
     basta:     { arasaac: 8289, emoji: '✋', type: 'negation',  label: { it: 'basta', en: 'stop', es: 'basta' } },
-    non:       { arasaac: 5526, emoji: '🚫', type: 'negation',  label: { it: 'non', en: 'not', es: 'no' } },
+    non:       { arasaac: 5526, emoji: '🚫', type: 'negation',  label: { it: 'non', en: 'not', es: '' } },
     si:        { arasaac: 5584, emoji: '👍', type: 'social',    label: { it: 'sì', en: 'yes', es: 'sí' } },
     no:        { arasaac: 5525, emoji: '👎', type: 'negation',  label: { it: 'no', en: 'no', es: 'no' } },
     aiuto:     { arasaac: 32648, emoji: '🆘', type: 'social',    label: { it: 'aiuto', en: 'help', es: 'ayuda' } },

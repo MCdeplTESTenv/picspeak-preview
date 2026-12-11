@@ -65,6 +65,13 @@
     return '';
   }
 
+  // Tessera che non esiste nella lingua attuale: parola vuota per quella lingua (per esempio in spagnolo «non» e
+  // «no» sono la stessa parola, quindi «non» non c'è). La sua casella resta vuota, le altre non si spostano
+  function absentHere(label) {
+    return Boolean(label) && typeof label === 'object' && Object.prototype.hasOwnProperty.call(label, i18n.language)
+      && label[i18n.language] === '';
+  }
+
   // Testo pulito: niente caratteri di controllo, lunghezza massima
   function cleanText(value, max) {
     if (typeof value !== 'string') return '';
@@ -502,7 +509,7 @@
       title: (mode === 'add' && p.key === template.homePage ? name : localized(p.title)) || name,
       grid: { ...p.grid },
       contextIds: [],
-      cells: p.cells.map((c) => ({
+      cells: p.cells.filter((c) => !absentHere(c.label)).map((c) => ({
         id: data.newId('c'),
         row: c.row,
         col: c.col,

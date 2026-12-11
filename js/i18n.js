@@ -3789,7 +3789,7 @@
       legendExample_noun: 'manzana, pelota, casa',
       legendExample_adjective: 'grande, más, feliz',
       legendExample_social: 'sí, hola, gracias, ayuda',
-      legendExample_negation: 'no, basta',
+      legendExample_negation: 'no, basta, nunca',
       legendExample_question: '¿quién? ¿qué? ¿dónde?',
       legendExample_connector: 'y, con, de, el',
       legendExample_folder: 'comida, juguetes, personas',
