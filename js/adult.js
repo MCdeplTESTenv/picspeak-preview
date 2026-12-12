@@ -351,12 +351,19 @@
     });
   }
 
-  // Guida all'uso: pagina statica dello stesso sito (funziona anche offline)
-  function openGuide() {
-    window.location.assign('guida.html');
+  // Guida all'uso: una pagina statica per lingua, dello stesso sito (funziona anche offline), come la privacy.
+  // Le tre pagine hanno le stesse sezioni con le stesse àncore
+  const GUIDE_PAGES = { it: 'guida.html', en: 'guida-en.html', es: 'guida-es.html' };
+
+  function guidePage() {
+    return GUIDE_PAGES[i18n.language] || GUIDE_PAGES.it;
   }
 
-  // Sezione della guida che spiega una sezione delle impostazioni (titolo della sezione → àncora in guida.html).
+  function openGuide() {
+    window.location.assign(guidePage());
+  }
+
+  // Sezione della guida che spiega una sezione delle impostazioni (titolo della sezione → àncora, uguale nelle tre guide).
   // Il testo sotto la voce resta di una frase: i dettagli si leggono qui, senza uscire dalle impostazioni.
   const GUIDE_TOPICS = {
     secTplTitle: 'schede-pronte', secMyTplTitle: 'modelli', secObfTitle: 'altre-app', secLayoutTitle: 'posizioni',
@@ -379,7 +386,7 @@
         const frame = document.createElement('iframe');
         frame.className = 'guide-frame';
         frame.title = t('secGuideTitle');
-        frame.src = `guida.html#${encodeURIComponent(anchor)}`;
+        frame.src = `${guidePage()}#${encodeURIComponent(anchor)}`;
         return frame;
       },
     }).then(() => el.dialog.classList.remove('is-wide'));

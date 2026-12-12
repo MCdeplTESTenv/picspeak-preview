@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Pagina statica: solo stili, immagini e lo script di ricerca del sito stesso -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- Niente indicizzazione finché il tool non avrà un dominio proprio (ROADMAP, Tappa 10) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <title>Guía – PicSpeak</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/guida.css">
+  <script src="js/guida.js" defer></script>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/anteprima.css">
+</head>
+<body>
+  <p class="preview-banner preview-banner--guide">VERSIONE DI PROVA, non per l’uso quotidiano: usa il <a href="https://mcdepltestenv.github.io/picspeak/">sito ufficiale</a>.</p>
+  <!--
+    Guida all'uso in spagnolo (parole della Spagna): stessa struttura e stesse àncore di guida.html e guida-en.html.
+    Regola di progetto: va aggiornata insieme alla guida italiana, solo con istruzioni d'uso.
+    Le immagini in guida/ sono schermate del tool in italiano con dati di prova, condivise dalle tre guide.
+  -->
+  <header class="guide-top">
+    <a class="back" href="./">‹&nbsp;<span class="long">Volver a&nbsp;</span>PicSpeak</a>
+    <div class="top-actions">
+      <a class="top-link" href="#indice">Índice</a>
+      <!-- Stampa: compare solo se il browser esegue lo script (prepara tutte le immagini e apre la stampa) -->
+      <button type="button" class="top-link print-btn" id="guide-print" hidden>
+        <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+        <span>Imprimir</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="guide" id="inizio">
+    <h1>Guía de PicSpeak</h1>
+    <!-- Le altre lingue della guida: per chi apre il link e preferisce un'altra lingua -->
+    <p class="lang-switch"><a href="guida.html" hreflang="it" lang="it">Italiano</a> · <a href="guida-en.html" hreflang="en" lang="en">English</a> · <span aria-current="page">Español</span></p>
+    <p class="lead">PicSpeak ayuda a comunicarse con imágenes: se tocan las fichas para formar una frase y el
+      dispositivo la lee en voz alta. Esta guía es para los adultos que acompañan a la persona: padres, madres,
+      profesores, logopedas y terapeutas.</p>
+
+    <!-- Ricerca: compare solo se il browser esegue lo script; senza, restano indice e indice delle parole -->
+    <div class="search" id="guide-search" hidden>
+      <label for="guide-search-input">Buscar en la guía</label>
+      <input type="search" id="guide-search-input" placeholder="P. ej.: imprimir, PIN, colores" autocomplete="off" spellcheck="false">
+      <p class="search-status" id="guide-search-status" aria-live="polite"></p>
+    </div>
+
+    <div data-hide-on-search>
+      <section class="essentials" aria-labelledby="essenziali">
+        <h2 id="essenziali">Las tres cosas que hay que saber</h2>
+        <ol class="cards">
+          <li><strong>El niño toca las fichas</strong> y PicSpeak dice la palabra. No puede cambiar ni borrar
+            nada. <a href="#comunicare">Formar una frase</a></li>
+          <li><strong>El adulto mantiene pulsados los tres puntos</strong> arriba a la derecha (3 segundos, al principio):
+            se abre el menú con Ajustes, Créditos, Guía y Primeros pasos. <a href="#menu">Abrir el menú</a></li>
+          <li><strong>Los ajustes se protegen como prefieras</strong>: solo con la pulsación larga, con una suma que
+            resolver o con un PIN. Tras 5 minutos sin toques se cierran solos. Los hábitos del niño se pueden mantener
+            privados con un segundo PIN, el PIN de privacidad. <a href="#pin">Proteger los ajustes</a></li>
+        </ol>
+      </section>
+
+      <nav class="toc" id="indice" aria-labelledby="indice-titolo">
+        <h2 id="indice-titolo">Cómo…</h2>
+        <div class="toc-groups">
+          <div>
+            <h3>Empezar</h3>
+            <ul>
+              <li><a href="#schermo">Conocer la pantalla</a></li>
+              <li><a href="#comunicare">Formar y leer una frase</a></li>
+              <li><a href="#menu">Abrir el menú de los tres puntos</a></li>
+              <li><a href="#come-iniziare">Volver a ver «Primeros pasos»</a></li>
+              <li><a href="#pin">Proteger y abrir los ajustes</a></li>
+              <li><a href="#pin-privacy">Mantener privados los hábitos del niño (PIN de privacidad)</a></li>
+              <li><a href="#impostazioni">Encontrar una opción en los ajustes</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Preparar los tableros</h3>
+            <ul>
+              <li><a href="#schede-pronte">Empezar con un tablero listo</a></li>
+              <li><a href="#tessere">Añadir o cambiar una ficha</a></li>
+              <li><a href="#piu-tessere">Crear varias fichas a la vez</a></li>
+              <li><a href="#spostare">Mover las fichas</a></li>
+              <li><a href="#eliminare">Borrar fichas y carpetas</a></li>
+              <li><a href="#cartelle">Crear y ordenar las carpetas</a></li>
+              <li><a href="#simboli">Buscar un símbolo o usar una foto</a></li>
+              <li><a href="#colori">Colorear las palabras por tipo</a></li>
+              <li><a href="#posizioni">Mantener las fichas siempre en el mismo sitio</a></li>
+              <li><a href="#misura">Agrandar o reducir las fichas</a></li>
+              <li><a href="#frase-grande">Agrandar la frase para quien ve poco</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Adaptar PicSpeak a la persona</h3>
+            <ul>
+              <li><a href="#profili">Usar PicSpeak con varias personas (perfiles)</a></li>
+              <li><a href="#pulsanti-rapidi">Añadir «Uy», «Ayuda» y frases rápidas</a></li>
+              <li><a href="#tocco">Ayudar a quien tiene temblores o toca sin querer</a></li>
+              <li><a href="#frase">Decidir cómo se comporta la frase</a></li>
+              <li><a href="#previsione">Sugerir la palabra siguiente</a></li>
+              <li><a href="#combinazioni-base">Tener sugerencias desde el primer día</a></li>
+              <li><a href="#contesti">Dar más peso a las palabras de un momento (contextos)</a></li>
+              <li><a href="#contesti-pronti">Usar los contextos listos (casa, colegio, comidas…)</a></li>
+              <li><a href="#aspetto">Cambiar el aspecto del tablero</a></li>
+              <li><a href="#voce">Elegir la voz</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Compartir e imprimir</h3>
+            <ul>
+              <li><a href="#modelli">Guardar, exportar e importar los tableros</a></li>
+              <li><a href="#altre-app">Intercambiar tableros con otras apps (.obf, .obz)</a></li>
+              <li><a href="#stampa">Imprimir o guardar como PDF</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Dispositivo, seguridad y datos</h3>
+            <ul>
+              <li><a href="#installare">Instalar como app y usarla sin internet</a></li>
+              <li><a href="#accesso-guidato">Mantener PicSpeak siempre abierto y a pantalla completa</a></li>
+              <li><a href="#dati">Saber dónde se quedan los datos</a></li>
+              <li><a href="#backup">Hacer una copia y restaurarla</a></li>
+              <li><a href="#backup-cartella">Copia en una carpeta (solo ordenador)</a></li>
+              <li><a href="#backup-online">Copia en internet con Dropbox</a></li>
+              <li><a href="#ripristino">Reiniciar la app</a></li>
+              <li><a href="#crediti">Encontrar créditos y licencias</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ayuda</h3>
+            <ul>
+              <li><a href="#novita">Versión y novedades</a></li>
+              <li><a href="#stampa-guida">Imprimir esta guía</a></li>
+              <li><a href="#problemi">Si algo no va bien</a></li>
+              <li><a href="#parole">Índice de palabras de la A a la Z</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <p class="legend-note"><span class="dot">1</span> Los números naranjas de las imágenes corresponden a los números
+        de la lista que hay debajo de cada imagen. Algunas imágenes son de una tableta y otras de un móvil: las opciones
+        son las mismas, a veces colocadas una debajo de otra. Las imágenes muestran PicSpeak en italiano: en español los
+        botones y las opciones están en los mismos sitios.</p>
+    </div>
+
+    <!-- ===================== INIZIARE ===================== -->
+    <h2 class="chapter" data-hide-on-search>Empezar</h2>
+
+    <section id="schermo" data-search>
+      <h3>Conocer la pantalla</h3>
+      <p>PicSpeak se abre en el navegador, sin instalar nada y sin cuenta. Funciona en tabletas, móviles y ordenadores
+        (Safari, Chrome, Edge, Firefox).</p>
+      <figure class="shot">
+        <img src="guida/schermo.webp" width="1200" height="900" alt="Pantalla principal de PicSpeak: arriba la frase «yo quiero comer» con los botones para leerla y borrarla, debajo el botón Inicio y los tres puntos y luego el tablero de fichas." loading="lazy">
+      </figure>
+      <ol class="legend">
+        <li><strong>Franja de la frase</strong>: recoge las fichas tocadas. Se puede mover abajo (ver
+          <a href="#aspetto">Aspecto</a>) y hacer más alta (ver <a href="#frase-grande">Agrandar la frase</a>).</li>
+        <li><strong>Botones de la frase</strong>: altavoz (lee toda la frase), flecha con la × (quita la última
+          palabra), × (lo borra todo).</li>
+        <li><strong>Recorrido</strong>: indica en qué página estás (por ejemplo «Inicio › Palabras básicas › Colores»).
+          Toca <strong>Inicio</strong> o el nombre de una carpeta para volver a ella; dentro de una carpeta aparece a la
+          izquierda la <strong>flecha ←</strong>, que te lleva a la carpeta de la que vienes.</li>
+        <li><strong>Tres puntos</strong>: solo para el adulto; se mantienen pulsados para abrir el menú.</li>
+        <li><strong>Tablero</strong>: las fichas con imagen y palabra. Las fichas grises son <strong>carpetas</strong>
+          y abren otra página.</li>
+      </ol>
+      <p class="tip">El niño solo ve el tablero y la frase: ningún botón le permite cambiar ni borrar las
+        fichas.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="comunicare" data-search>
+      <h3>Formar y leer una frase</h3>
+      <ol class="steps">
+        <li>Toca una ficha: PicSpeak dice la palabra y la añade a la frase.</li>
+        <li>Toca una <strong>carpeta</strong> (por ejemplo «Comida») para abrir su página. La
+          <strong>flecha ←</strong> vuelve una carpeta atrás; <strong>Inicio</strong> en el recorrido te lleva a la
+          página principal.</li>
+        <li>Toca el <strong>altavoz</strong> para oír toda la frase.</li>
+        <li>Para corregir, toca la <strong>flecha con la ×</strong> (quita la última palabra) o la
+          <strong>×</strong> (borra toda la frase).</li>
+      </ol>
+      <p>Si tocas una palabra que ya está en la frase, PicSpeak la repite sin quitarla.</p>
+      <p>Dos gestos opcionales, que se activan en <span class="where"><span>Ajustes</span><span>Toque</span><span>Gestos</span></span>:</p>
+      <ul>
+        <li><strong>Lanzar la frase lejos</strong>: un deslizamiento decidido del dedo sobre la franja la borra.</li>
+        <li><strong>Agitar para empezar de nuevo</strong>: dos sacudidas decididas de la tableta o del móvil vuelven a
+          Inicio y borran la frase. En iPad y iPhone el navegador pide permiso para usar los sensores.</li>
+      </ul>
+      <p>También se puede hacer que las palabras se lean solo al final, que la frase se borre sola o volver a Inicio
+        después de cada palabra: ver <a href="#frase">Decidir cómo se comporta la frase</a>.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="menu" data-search>
+      <h3>Abrir el menú de los tres puntos</h3>
+      <ol class="steps">
+        <li>Apoya el dedo en los <strong>tres puntos</strong> de arriba a la derecha y <strong>mantenlos pulsados 3
+          segundos</strong>. Arriba de la pantalla aparece una barra azul que se va llenando y el texto «Sigue
+          pulsando…».</li>
+        <li>Cuando la barra está llena se abre el menú. Un toque rápido no hace nada: así el niño no lo abre sin
+          querer.</li>
+        <li>Elige una opción, o <strong>Cerrar</strong> (o la tecla Esc) para volver al tablero.</li>
+      </ol>
+      <figure class="shot">
+        <img src="guida/tre-puntini.webp" width="1200" height="234" alt="Mientras se mantienen pulsados los tres puntos, arriba aparece una barra azul que se va llenando y el texto «Sigue pulsando…»." loading="lazy">
+        <figcaption><span class="dot">1</span> Los tres puntos, que hay que mantener pulsados. Arriba, la barra azul que se va llenando.</figcaption>
+      </figure>
+      <figure class="shot shot-dialog">
+        <img src="guida/menu.webp" width="880" height="1027" alt="El menú con cuatro opciones: Ajustes, Créditos, Guía, Primeros pasos, y el botón Cerrar." loading="lazy">
+      </figure>
+      <ul>
+        <li><strong>Ajustes</strong>: si lo has elegido, pide la suma o el PIN y luego permite cambiarlo
+          todo (ver más abajo).</li>
+        <li><strong>Créditos</strong>: autores de los símbolos, licencias y privacidad. No hace falta el PIN.</li>
+        <li><strong>Guía</strong>: abre esta página. No hace falta el PIN.</li>
+        <li><strong>Primeros pasos</strong>: los primeros pasos en breve, para quien prepara PicSpeak (ver más abajo).
+          No hace falta el PIN.</li>
+      </ul>
+      <p>Al final del menú aparece la <a href="#novita">versión de PicSpeak</a> en uso, por ejemplo
+        «PicSpeak v1.0».</p>
+      <p class="tip">La guía también se abre desde <span class="where"><span>Ajustes</span><span>General</span><span>Abrir la guía</span></span>.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="come-iniziare" data-search>
+      <h3>Volver a ver «Primeros pasos»</h3>
+      <p>La primera vez que se abre PicSpeak en un dispositivo aparece <strong>Primeros pasos</strong>: siete tarjetas
+        breves para el adulto que lo prepara (frase, instalar como app, menú y protección, perfil, tableros y fichas,
+        ajustes, copias). La tarjeta para instalar muestra las instrucciones del dispositivo en uso (ver
+        <a href="#installare">Instalar como app</a>) y no aparece si PicSpeak ya está abierto como app. Aparece sola
+        solo mientras no hayas elegido una suma o un PIN para proteger los ajustes.</p>
+      <ol class="steps">
+        <li>Toca <strong>Siguiente</strong> para pasar a la tarjeta siguiente y <strong>Atrás</strong> para volver a la
+          anterior.</li>
+        <li><strong>Saltar</strong> (o la tecla Esc) la cierra enseguida. Una vez saltada o terminada, no vuelve a
+          aparecer sola.</li>
+        <li>En la última tarjeta, si solo está la pulsación larga, <strong>Elegir la protección</strong> abre
+          enseguida <span class="where"><span>Ajustes</span><span>Seguridad</span></span>.</li>
+      </ol>
+      <figure class="shot shot-dialog">
+        <img src="guida/come-iniziare.webp" width="1040" height="904" alt="La ventana «Primeros pasos» en el paso 1 de 7, con los botones Saltar y Siguiente." loading="lazy">
+      </figure>
+      <p>Para volver a verla: menú de los tres puntos → <strong>Primeros pasos</strong>, o
+        <span class="where"><span>Ajustes</span><span>General</span><span>Guía de uso</span><span>Primeros pasos</span></span>.
+        Después de <a href="#ripristino">Reiniciar la app</a> vuelve a aparecer, como la primera vez.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="pin" data-search>
+      <h3>Proteger y abrir los ajustes</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Seguridad</span><span>Protección de los ajustes</span></span></p>
+      <p>Para abrir los ajustes siempre se mantienen pulsados los tres puntos. Después de la pulsación larga puedes pedir:</p>
+      <ul>
+        <li><strong>Nada</strong> (al principio): los ajustes se abren enseguida. Sirve si el niño no intenta abrir
+          el menú.</li>
+        <li><strong>Suma</strong>: aparece una operación que resolver, distinta cada vez y rápida: una suma o una resta
+          con un número de una cifra (por ejemplo 34 + 7 o 52 − 6) o una multiplicación entre dos números de una cifra
+          (por ejemplo 7 × 8). Un adulto la resuelve enseguida, un niño pequeño difícilmente. Adecuada para niños
+          pequeños.</li>
+        <li><strong>PIN</strong>: un número de 4 a 6 cifras que eliges tú. Adecuado para chicos mayores, que ya saben
+          hacer sumas.</li>
+      </ul>
+      <p>En la misma sección se ajusta <strong>cuánto tiempo hay que mantener pulsados</strong> los tres puntos, de 0 a
+        10 segundos (al principio 3). Con 0 segundos no hace falta la pulsación larga: el menú se abre en cuanto se tocan
+        los tres puntos, y luego vale la protección elegida; solo conviene si el niño no toca los tres puntos, o junto con
+        la suma o el PIN. Protección y duración cambian al momento, sin confirmaciones: quien está en los ajustes ya ha
+        entrado. Al elegir otra protección se quita el PIN.</p>
+      <h4>Elegir el PIN</h4>
+      <ol class="steps">
+        <li>En <span class="where"><span>Ajustes</span><span>Seguridad</span></span> toca <strong>PIN</strong>.</li>
+        <li>Escribe un PIN de 4 a 6 cifras, repítelo y toca <strong>Confirmar</strong>.</li>
+        <li>PicSpeak muestra un <strong>código de recuperación</strong>: apúntalo o hazle una foto y guárdalo en un lugar
+          seguro. Sirve si olvidas el PIN y no se volverá a mostrar.</li>
+        <li>Toca <strong>He apuntado el código</strong>: los ajustes quedan abiertos.</li>
+      </ol>
+      <figure class="shot shot-dialog">
+        <img src="guida/pin.webp" width="880" height="842" alt="Ventana «Crear el PIN de los ajustes» con los campos PIN y Repite el PIN y los botones Cancelar y Confirmar." loading="lazy">
+      </figure>
+      <h4>Abrir los ajustes</h4>
+      <p>Menú → <strong>Ajustes</strong> → escribe el resultado de la suma o el PIN, si los has elegido →
+        <strong>Confirmar</strong>.</p>
+      <p class="tip">Si el resultado o el PIN son incorrectos puedes volver a intentarlo enseguida, todas las veces que
+        quieras: PicSpeak no se bloquea nunca, ni siquiera si el niño prueba muchos números. La comunicación del niño no
+        se detiene en ningún caso. Por eso elige un PIN de 6 cifras difícil de adivinar: evita 123456, cifras todas
+        iguales y fechas de nacimiento. Si hace falta una protección más fuerte, usa el bloqueo del dispositivo (ver
+        <a href="#accesso-guidato">Mantener PicSpeak siempre abierto y a pantalla completa</a>).</p>
+      <h4>Con los ajustes abiertos</h4>
+      <p>Arriba aparece una barra oscura y cada ficha tiene un lápiz: al tocarla se abre su edición. En la esquina
+        opuesta hay una pequeña <strong>✕ roja</strong> para borrarla (ver <a href="#eliminare">Borrar fichas y
+        carpetas</a>).</p>
+      <figure class="shot">
+        <img src="guida/barra-adulto.webp" width="1200" height="539" alt="Con los ajustes abiertos, arriba hay una barra oscura con los botones menos, 100 %, más, Ajustes y Volver a la comunicación; las fichas tienen un pequeño lápiz." loading="lazy">
+      </figure>
+      <p>El <strong>candado abierto</strong> al principio de la barra no es un botón: recuerda que los ajustes están
+        abiertos (en pantallas anchas aparece al lado el texto «Ajustes abiertos»). Mientras ajustas el tamaño de las
+        fichas, en su lugar aparece «Vista previa».</p>
+      <ol class="legend">
+        <li><strong>− 100 % +</strong>: tamaño de las fichas (ver <a href="#misura">Agrandar o reducir</a>).</li>
+        <li><strong>Ajustes</strong>: abre todas las categorías.</li>
+        <li><strong>Volver a la comunicación</strong> (en el móvil <strong>Hecho</strong>): lo cierra todo y vuelve al
+          modo del niño.</li>
+        <li>Al tocar una ficha se abre su <strong>edición</strong> (ver <a href="#tessere">Añadir o cambiar una
+          ficha</a>).</li>
+      </ol>
+      <figure class="shot shot-phone">
+        <img src="guida/telefono-sbloccato.webp" width="780" height="1688" alt="Los ajustes abiertos en un móvil: arriba los botones menos, 100 %, más, la rueda dentada de Ajustes y Hecho." loading="lazy">
+        <figcaption>En el móvil: <span class="dot">1</span> tamaño, <span class="dot">2</span> rueda dentada de
+          Ajustes, <span class="dot">3</span> Hecho.</figcaption>
+      </figure>
+      <p class="tip">Tras 5 minutos sin toques, PicSpeak vuelve solo al modo de comunicación.</p>
+      <h4>Una sola protección para todo el dispositivo</h4>
+      <p>La protección es del dispositivo, no del perfil: el mismo PIN (o la misma elección) vale para todos los perfiles.
+        Las demás opciones de la categoría <strong>Seguridad</strong> también valen para todos los perfiles: lo recuerda
+        la etiqueta verde <strong>Todos los perfiles</strong> junto al título.</p>
+      <p>Protección, duración de la pulsación, PIN y código de recuperación nunca están en la copia, ni en el archivo ni
+        en la copia en internet: en otro dispositivo se eligen de nuevo.</p>
+      <h4>Cambiar el PIN</h4>
+      <p><span class="where"><span>Ajustes</span><span>Seguridad</span><span>Protección de los ajustes</span><span>Cambiar el PIN</span></span>: hace falta el PIN actual. El nuevo PIN vale enseguida para todos los perfiles.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="pin-privacy" data-search>
+      <h3>Mantener privados los hábitos del niño (PIN de privacidad)</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Seguridad</span><span>PIN de privacidad</span></span></p>
+      <div class="tip">
+        <p><strong>El PIN de privacidad en breve</strong></p>
+        <ul>
+          <li><strong>Para qué sirve.</strong> Con las sugerencias, PicSpeak aprende qué palabras usa el niño juntas y en
+            qué momentos (los contextos). Son datos personales del niño: se leen tal cual en Predicción y están dentro de
+            cada copia. Quien abre los ajustes, por ejemplo el terapeuta u otro adulto, podría verlos o llevárselos con
+            una copia. El PIN de privacidad deja que la familia decida quién puede hacerlo.</li>
+          <li><strong>Dónde se pide.</strong> Solo al abrir <strong>Predicción</strong> y <strong>Copia y
+            restauración</strong> (también el botón «Guardar la copia» del recordatorio y la copia que se propone al
+            borrar un perfil). Se pide una vez cada vez que abres los ajustes; al volver a la comunicación las dos
+            secciones se cierran de nuevo. Todos los demás ajustes siguen como antes.</li>
+          <li><strong>Cómo se crea.</strong> La primera vez que abres Predicción, PicSpeak pregunta «¿Quién puede ver los
+            datos privados?»: elige <strong>PIN de privacidad</strong>, escribe dos veces un PIN de 4 a 6 cifras y apunta
+            el código de recuperación. O bien, en cualquier momento, en <span class="where"><span>Ajustes</span><span>Seguridad</span><span>PIN de privacidad</span></span>.</li>
+        </ul>
+      </div>
+      <p><strong>Es un segundo PIN, distinto del de los ajustes.</strong> El PIN de los ajustes (si lo usas) abre los
+        ajustes; el PIN de privacidad solo abre Predicción y Copia y restauración. Cada uno tiene su código de
+        recuperación. Se puede tener uno, otro, los dos o ninguno: por ejemplo, el terapeuta puede conocer el PIN de los
+        ajustes pero no el PIN de privacidad. La ventana que lo pide siempre se titula «PIN de privacidad» y recuerda que
+        no es el PIN de los ajustes.</p>
+      <p>Las dos opciones:</p>
+      <ul>
+        <li><strong>Ninguno</strong>: Predicción y Copia y restauración se abren como el resto de los ajustes. Es la
+          opción más habitual, por ejemplo cuando la familia quiere que el terapeuta vea los hábitos.</li>
+        <li><strong>PIN de privacidad</strong>: sin ese PIN no se ven los hábitos y no se puede hacer una copia (ni en
+          archivo ni en Dropbox). El archivo de la copia no se cifra por esto: su contraseña sigue siendo opcional como
+          siempre. La copia en internet en Dropbox que ya esté activada sigue funcionando sola.</li>
+      </ul>
+      <p class="tip"><strong>Créalo tú primero.</strong> Mientras no exista el PIN de privacidad, quien entre en los
+        ajustes podría crearlo en tu lugar. Si quieres usarlo, elígelo enseguida, antes de dejar el dispositivo a otros
+        adultos. El PIN de privacidad puede ser igual al de los ajustes, pero si es distinto quien solo conoce el PIN de
+        los ajustes no ve los datos privados. Con el PIN de privacidad, en la barra de arriba el botón del contexto no
+        muestra el nombre del contexto activo hasta que lo introduces.</p>
+      <p>Para quitar o cambiar el PIN de privacidad hace falta el propio PIN de privacidad. Vale para todos los perfiles
+        de este dispositivo y nunca entra en las copias.</p>
+      <p class="tip">Los contornos y degradados de las sugerencias en las fichas se ven siempre, también con el PIN de
+        privacidad: dejan intuir las palabras frecuentes, pero no muestran los hábitos tal cual. Si no quieres que se
+        vean, desactívalos en Predicción antes de dejar el dispositivo a otros.</p>
+      <h4>Si olvidas el PIN de privacidad</h4>
+      <p class="tip"><strong>Atención: guarda el código de recuperación y haz copias con regularidad.</strong> Sin PIN de
+        privacidad y sin código de recuperación, PicSpeak no puede mostrar los hábitos a nadie, ni siquiera a ti: solo se
+        pueden <strong>borrar para siempre</strong>, y la única forma de recuperarlos es restaurar una copia hecha antes.
+        Si no tienes una copia, los hábitos y los contextos de todos los perfiles del dispositivo se pierden. Es el precio
+        de la protección: si existiera otro camino, cualquiera podría usarlo. PicSpeak lo recuerda cuando muestra el
+        código de recuperación y pide una confirmación escrita antes de borrar.</p>
+      <ol class="steps">
+        <li>En la ventana del PIN de privacidad toca <strong>¿Has olvidado el PIN?</strong> y escribe el <strong>código
+          de recuperación</strong> que recibiste al crearlo: luego elige un PIN de privacidad nuevo.</li>
+        <li>Si tampoco tienes el código, toca <strong>No tengo el código: borrar los hábitos</strong>, lee el aviso y
+          escribe la palabra de confirmación: los hábitos y los contextos de todos los perfiles de este dispositivo solo
+          se pueden borrar, y con ellos el PIN de privacidad. También se desconecta la
+          <a href="#backup-online">copia en internet</a>: las copias se quedan en tu Dropbox y para recuperarlas hay que
+          volver a conectar la cuenta. Tableros, fichas, fotos y ajustes se quedan.</li>
+        <li>Si tienes una copia, ahora Copia y restauración se abre sin PIN: <a href="#backup">restáurala</a> para
+          recuperar los hábitos y luego crea de nuevo el PIN de privacidad en Ajustes › Seguridad.</li>
+      </ol>
+      <p class="tip">Restaurar una copia por sí solo no quita el PIN de privacidad, porque el PIN nunca está en la copia:
+        por eso, sin código de recuperación, primero se borran los hábitos y luego se restaura. Guarda el código de
+        recuperación en un lugar seguro y haz copias con regularidad.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="impostazioni" data-search>
+      <h3>Encontrar una opción en los ajustes</h3>
+      <p>Los ajustes están divididos en categorías, en una lista a la izquierda (en el móvil una debajo de otra: toca
+        una para abrirla y <strong>Atrás</strong> para volver a la lista).</p>
+      <figure class="shot">
+        <img src="guida/impostazioni.webp" width="1200" height="900" alt="La página Ajustes: a la izquierda la lista de categorías, a la derecha el contenido de la categoría General; arriba el botón Atrás." loading="lazy">
+      </figure>
+      <ol class="legend">
+        <li>Las <strong>categorías</strong>.</li>
+        <li><strong>Atrás</strong>: vuelve al tablero (con los ajustes todavía abiertos).</li>
+      </ol>
+      <table class="map">
+        <caption>Qué hay en cada categoría</caption>
+        <tbody>
+          <tr><th scope="row">General</th><td>idioma, búsqueda de símbolos en internet, instalar como app, guía, créditos, versión</td></tr>
+          <tr><th scope="row">Perfiles</th><td>las personas que usan PicSpeak en este dispositivo: usar, añadir, duplicar, renombrar, borrar un perfil</td></tr>
+          <tr><th scope="row">Aspecto</th><td>estilos listos, colores, fondo, símbolos, texto, casillas, posición de la frase</td></tr>
+          <tr><th scope="row">Toque</th><td>botones «Uy» y «Ayuda», frases rápidas, tiempo de pulsación, toques repetidos, resaltado al tocar, gestos</td></tr>
+          <tr><th scope="row">Tableros</th><td>tableros listos, mis plantillas, importar y exportar, otras apps, imprimir, disposición y posiciones, colores por tipo de palabra</td></tr>
+          <tr><th scope="row">Predicción</th><td>sugerencias de la palabra siguiente y hábitos de uso</td></tr>
+          <tr><th scope="row">Símbolos</th><td>ARASAAC, Twemoji, imágenes libres de internet (Openverse, Wikimedia Commons), Mulberry, OpenMoji, fotos personales</td></tr>
+          <tr><th scope="row">Voz y frase</th><td>voz, velocidad, tono, cómo tener una voz más natural, comportamiento de la frase, nombre de las carpetas</td></tr>
+          <tr><th scope="row">Seguridad</th><td>protección de los ajustes (nada, suma o PIN) y duración de la pulsación, pantalla siempre encendida, pantalla completa, bloqueo del dispositivo en PicSpeak (Acceso guiado, fijar app)</td></tr>
+          <tr><th scope="row">Copia y restauración</th><td>copia local (con contraseña opcional), restaurar una copia, copia en internet en Dropbox, reiniciar la app (ajustes iniciales, borrar todo)</td></tr>
+          <tr><th scope="row">Próximamente</th><td>las funciones previstas para las próximas versiones</td></tr>
+        </tbody>
+      </table>
+      <figure class="shot shot-phone">
+        <img src="guida/telefono-impostazioni.webp" width="780" height="1688" alt="En el móvil las categorías de los ajustes son una lista: General, Aspecto, Toque, Tableros, Predicción, Símbolos, Voz y frase, Seguridad, Copia y restauración, Próximamente." loading="lazy">
+        <figcaption>En el móvil las categorías son una lista.</figcaption>
+      </figure>
+      <h4>Abrir y cerrar las secciones con la flecha</h4>
+      <p>Cada sección de los ajustes tiene el título con una flecha delante. Toca el título para abrirla (la flecha se
+        convierte en <strong>▾</strong>) y tócalo otra vez para cerrarla (<strong>▸</strong>). Al entrar en una categoría
+        al principio están todas cerradas: así ves enseguida la lista de lo que contiene y abres solo lo que
+        necesitas.</p>
+      <p>Cada sección se queda como la dejaste también las veces siguientes: si abres una, la encuentras abierta; si la
+        cierras, se queda cerrada. Cerrar una sección no cambia nada: las opciones elegidas dentro siguen valiendo.</p>
+      <p>En la página de un contexto, al principio están abiertos el nombre, <strong>Cuándo vale</strong> y <strong>Las
+        combinaciones del contexto</strong>; los botones para guardar siempre se ven.</p>
+      <h4>Las explicaciones debajo de las opciones</h4>
+      <p>Debajo de cada opción una frase breve dice para qué sirve. Cuando una opción tiene varias posibilidades (por
+        ejemplo <strong>Automática</strong> o <strong>Cuadrícula fija</strong>), la frase describe cada una en pocas
+        palabras, así sabes qué cambia antes de tocarla.</p>
+      <p>Debajo del título de muchas secciones está el enlace <strong>Guía ›</strong>: abre la parte de esta guía que
+        habla de ella, en una ventana sobre los ajustes. Con <strong>Cerrar</strong> vuelves a donde estabas, con los
+        ajustes todavía abiertos.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <!-- ===================== PREPARARE LE SCHEDE ===================== -->
+    <h2 class="chapter" data-hide-on-search>Preparar los tableros</h2>
+
+    <section id="schede-pronte" data-search>
+      <h3>Empezar con un tablero listo</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Tableros</span><span>Tableros listos</span></span></p>
+      <p>Son puntos de partida construidos según las indicaciones de los expertos en Comunicación Aumentativa: pocas
+        palabras <strong>básicas</strong> (yo, quiero, más, basta, ayuda, sí, no, ¿dónde?…) que sirven en cualquier
+        situación, siempre <strong>en el mismo sitio</strong> para que la mano aprenda adónde ir, <strong>coloreadas por
+        tipo</strong> de palabra, y <strong>carpetas</strong> para todo lo demás (comida, juguetes, personas, lugares,
+        cuerpo, ropa, colegio…).</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/schede-pronte.webp" width="764" height="1530" alt="Los tableros listos en los ajustes: cada tablero tiene una vista previa, el nombre, una descripción y los botones Usar y Exportar." loading="lazy">
+      </figure>
+      <table class="map">
+        <caption>Cuál elegir</caption>
+        <tbody>
+          <tr><th scope="row">Primeros pasos · 9 fichas</th><td>una página de 3×3 con las primeras peticiones. Para empezar, también desde los 3 años.</td></tr>
+          <tr><th scope="row">Primeros pasos · 16 fichas y 4 carpetas</th><td>página de 4×4 con Comida, Juguetes, Personas y Cómo me siento.</td></tr>
+          <tr><th scope="row">Palabras básicas · 36 fichas y 7 carpetas</th><td>cuadrícula de 6×6, para tableta o móvil en horizontal.</td></tr>
+          <tr><th scope="row">Palabras básicas · 60 fichas y 12 carpetas</th><td>cuadrícula de 10×6 para tableta y ordenador, con las preguntas.</td></tr>
+          <tr><th scope="row">Palabras básicas · 36 fichas, carpetas arriba</th><td>cuadrícula de 6×6 con las carpetas en la
+            primera fila, las personas a la izquierda, sí / terminado / no abajo a la izquierda y las preguntas a la derecha.</td></tr>
+          <tr><th scope="row">Palabras básicas · 60 fichas, carpetas arriba</th><td>cuadrícula de 10×6 con la misma
+            disposición que la de 36 «carpetas arriba»: al pasar de la de 36 a la de 60 las palabras se quedan en los
+            mismos sitios. Animales y colores están dentro de Juguetes.</td></tr>
+        </tbody>
+      </table>
+      <p class="tip">Las dos series «Palabras básicas» son alternativas: pruébalas las dos y quédate con la que funcione
+        mejor. Si cambias de idea, en <strong>Recuperación</strong> siempre está <strong>Restaurar los tableros
+        anteriores</strong>. La carpeta <strong>palabras cortas</strong> contiene las palabras de enlace (y, con, para,
+        de, el, un…). Los lugares (casa, colegio, parque…) son fichas de la carpeta <strong>lugares</strong>, así «quiero
+        ir a casa» se completa con un toque; las acciones de cada día están donde hacen falta: lavarse y despertarse en
+        <strong>cuerpo</strong>, vestirse en <strong>ropa</strong>, desayuno, comida y cena en <strong>comida</strong>.
+        Los objetos y las personas del colegio están en la carpeta <strong>cosas de clase</strong>.
+        Los tableros listos son un punto de partida: la elección de las palabras hay que adaptarla al niño, mejor junto
+        con el logopeda.</p>
+      <ol class="steps">
+        <li>Toca <strong>Usar</strong> debajo del tablero elegido.</li>
+        <li>Elige <strong>Convertirlos en los tableros del niño</strong> (sustituyen a los actuales) o
+          <strong>Añadir como carpeta en Inicio</strong> (los tableros actuales se quedan y se añade una carpeta).</li>
+        <li>PicSpeak descarga los pictogramas una sola vez (hace falta internet, unos 10 KB por imagen). A partir de ese
+          momento funciona también sin conexión.</li>
+      </ol>
+      <figure class="shot shot-dialog">
+        <img src="guida/usa-scheda.webp" width="880" height="840" alt="Ventana «¿Usar Primeros pasos 16 fichas y 4 carpetas?» con las opciones Convertirlos en los tableros del niño y Añadir como carpeta en Inicio." loading="lazy">
+      </figure>
+      <p>Cada ficha de un tablero listo se puede luego cambiar, ocultar o quitar como todas las demás.</p>
+      <p class="tip"><strong>¿Lo has sustituido sin querer?</strong> En la misma página, sección
+        <strong>Recuperación</strong>, está <strong>Restaurar los tableros anteriores</strong>. Si no había internet, las
+        fichas solo muestran la palabra: en cuanto tengas conexión toca <strong>Descargar … pictogramas</strong> en la
+        sección Recuperación. Con la búsqueda en internet en <em>Solo con wifi</em>, si PicSpeak no sabe qué red estás
+        usando no descarga nada: descargas tú los pictogramas desde Recuperación cuando estés con wifi.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="tessere" data-search>
+      <h3>Añadir o cambiar una ficha</h3>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a>.</li>
+        <li>Toca la ficha que quieres cambiar, o la ficha <strong>+</strong> al final de la página para crear una
+          nueva (eligiendo <strong>Ficha</strong> o <strong>Carpeta</strong>). Se abre la ventana de edición.</li>
+        <li>Escribe la <strong>Palabra</strong> y elige la <strong>Imagen</strong> (<em>Buscar símbolo</em> o
+          <em>Imagen del dispositivo</em>, o <em>Hacer una foto</em> en tableta y móvil).</li>
+        <li>Toca <strong>Guardar</strong>.</li>
+      </ol>
+      <div class="split">
+        <figure class="shot shot-tall">
+          <img src="guida/modifica-tessera.webp" width="708" height="3584" alt="La ventana Editar ficha: Palabra, Imagen, las partes Tipo de palabra y color y Más opciones abiertas (Palabra pronunciada, Oculta, Posición bloqueada, Está en, Antes y Después), Borrar, Cancelar y Guardar." loading="lazy">
+        </figure>
+        <dl class="fields">
+          <dt>Palabra</dt><dd>el texto debajo de la imagen.</dd>
+          <dt>Imagen</dt><dd><em>Buscar símbolo</em>, <em>Imagen del dispositivo</em>, <em>Hacer una foto</em> (en tableta y móvil), o <em>Quitar
+            imagen</em> para dejar solo la palabra.</dd>
+          <dt>Tipo de palabra y color</dt><dd>parte cerrada al principio: toca la flecha para abrirla. El
+            <strong>tipo de palabra</strong> da el color (ver <a href="#colori">Colorear las palabras por tipo</a>) y se
+            propone solo mientras escribes o eliges un símbolo de ARASAAC. En <strong>Color</strong>, «A» usa el color del
+            tipo de palabra; se puede elegir otro (entonces la parte se abre sola).</dd>
+          <dt>Más opciones</dt><dd>parte cerrada al principio, con las opciones que se usan menos. Se abre sola si una de
+            ellas es distinta de lo habitual (por ejemplo una ficha oculta o bloqueada), así no pasa desapercibida.</dd>
+          <dt>Palabra pronunciada</dt><dd>(en Más opciones) opcional: si la voz tiene que decir algo distinto de lo
+            escrito.</dd>
+          <dt>Oculta</dt><dd>(en Más opciones) quita la ficha de la vista sin borrarla.</dd>
+          <dt>Posición bloqueada</dt><dd>(en Más opciones) la ficha no se puede mover, y no se mueve ni siquiera cuando
+            arrastras las demás. Si está activado <strong>Bloquear la posición de todas las fichas</strong>, la opción está
+            en gris y no se puede tocar: debajo pone de qué ajuste depende; para cambiarla aquí, primero quita ese
+            bloqueo.</dd>
+          <dt>Está en</dt><dd>(en Más opciones) la carpeta donde está la ficha: elige otra para moverla
+            allí.</dd>
+          <dt>← Antes / Después →</dt><dd>(en Más opciones) mueve la ficha un puesto (no aparecen si la posición está
+            bloqueada).</dd>
+          <dt>Borrar</dt><dd>abajo, fuera de las partes que se cierran: borra la ficha (pide confirmación). También se
+            puede tocar la <strong>✕</strong> de la esquina de la ficha, sin abrir la edición (ver
+            <a href="#eliminare">Borrar fichas y carpetas</a>).</dd>
+        </dl>
+      </div>
+      <p>Para una <strong>carpeta</strong> (una ficha que abre otra página) mira
+        <a href="#cartelle">Crear y ordenar las carpetas</a>.</p>
+      <h4 id="piu-tessere">Crear varias fichas a la vez</h4>
+      <p>Útil para llenar de una vez una carpeta (por ejemplo «Transportes»: coche, bicicleta, moto,
+        avión, tren).</p>
+      <ol class="steps">
+        <li>Entra en la carpeta (o quédate en Inicio) y toca <strong>+</strong>, luego <strong>Varias fichas a la
+          vez…</strong>.</li>
+        <li>Escribe las palabras separadas por una <strong>coma</strong> o <strong>una por línea</strong> (como máximo 40
+          cada vez; también se puede pegar una lista) y toca <strong>Buscar</strong>.</li>
+        <li>Para cada palabra aparecen los símbolos de <strong>todas las colecciones activas</strong> (los que ya están en
+          el dispositivo, ARASAAC y las demás), con el primero ya elegido y con borde azul. Toca otro para cambiarlo, o
+          <strong>Solo palabra</strong> para una ficha sin imagen. Desliza la fila de lado para verlos todos.</li>
+        <li>Las palabras sin símbolos aparecen en naranja: corrígelas en el campo de arriba y toca otra vez
+          <strong>Buscar</strong> (las elecciones ya hechas para las demás palabras se quedan), o toca
+          <strong>Quitar</strong> para no crearlas.</li>
+        <li>Toca <strong>Crear … fichas</strong>: las fichas se añaden al final de la página abierta, en el orden en que
+          escribiste las palabras. Una página puede tener como máximo 400 fichas: las que sobran no se crean y PicSpeak
+          lo avisa (ponlas en una carpeta).</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/piu-tessere.webp" width="860" height="1650" alt="La ventana Varias fichas a la vez: arriba el campo con manzana, plátano, pan, pizza, abuela Pina y el botón Buscar; debajo, para cada palabra, el símbolo elegido con borde azul y la casilla Solo palabra; abuela Pina en naranja porque no tiene símbolos; abajo Cancelar y Crear 5 fichas." loading="lazy">
+      </figure>
+      <p class="tip">Aquí solo se elige la imagen. El tipo de palabra (y por tanto el color) se propone solo, como para una
+        ficha suelta; el color, la voz, la posición bloqueada y las demás opciones se cambian después tocando cada ficha.
+        Sin internet, o con la búsqueda en internet desactivada, solo aparecen los símbolos que ya están en el
+        dispositivo y en los paquetes descargados. Al tocar <strong>Buscar</strong> las palabras se envían a ARASAAC
+        para encontrar los pictogramas: para los nombres de personas (por ejemplo «abuela Pina») mejor usar una foto.</p>
+      <p class="tip">Con los ajustes abiertos, al tocar una imagen en la franja de la frase se quita de la frase.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="spostare" data-search>
+      <h3>Mover las fichas</h3>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a>.</li>
+        <li>Mantén pulsada una ficha medio segundo: se «despega» y sigue al dedo (o al ratón).</li>
+        <li>Arrástrala adonde quieras: las demás se mueven para dejarle sitio. Las fichas bloqueadas siempre se quedan
+          quietas: las demás se recolocan a su alrededor. Con las <a href="#posizioni">filas fijas</a> también puedes
+          dejarla en una casilla vacía.</li>
+        <li>Suéltala: el nuevo orden se guarda solo.</li>
+      </ol>
+      <p>Un toque breve, en cambio, abre la edición. Otra opción es usar <strong>← Antes</strong> y <strong>Después →</strong>
+        en la edición de la ficha.</p>
+      <p><strong>Dentro o fuera de una carpeta:</strong> arrastra la ficha <strong>al centro de una carpeta</strong>: la
+        carpeta se pone azul y, al soltar, la ficha entra (al final de su página). Para sacarla
+        <strong>fuera</strong>, arrástrala sobre la <strong>flecha ←</strong> o sobre un elemento del recorrido de arriba
+        (por ejemplo <strong>Inicio</strong>). En el borde de una carpeta, en cambio, tras un momento las dos fichas se
+        intercambian el sitio como siempre. Abajo aparece un momento «Movida a…». Lo mismo vale para las carpetas: una
+        carpeta se puede meter dentro de otra con todo su contenido (no dentro de sí misma ni dentro de una de sus
+        carpetas).</p>
+      <p class="tip">Las fichas con la posición bloqueada tienen un <strong>candado</strong> en la esquina de arriba a la
+        izquierda y no se mueven. En los tableros listos, las fichas de Inicio están todas bloqueadas. Si mantienes
+        pulsada una ficha bloqueada se abre una ventana que lo explica y permite <strong>desbloquear esta ficha</strong>
+        o <strong>todas las fichas de la página</strong>; luego se mueve como las demás (ver también
+        <a href="#posizioni">Mantener las fichas siempre en el mismo sitio</a>).</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="eliminare" data-search>
+      <h3>Borrar fichas y carpetas</h3>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a>.</li>
+        <li>Toca la <strong>✕ roja</strong> de la esquina de arriba a la izquierda de la ficha o de la carpeta (el lápiz
+          está en la esquina opuesta).</li>
+        <li>Aparece una pregunta de confirmación: toca <strong>Borrar</strong> para borrarla, o
+          <strong>Cancelar</strong> si la has tocado sin querer.</li>
+        <li>Abajo aparece un momento «Borrado: …». Para quitar otras, repite con la ✕ de cada una: la página sigue
+          abierta y no hace falta entrar en la edición.</li>
+      </ol>
+      <p><strong>Carpetas:</strong> al borrar una carpeta se borra también todo lo que contiene. La pregunta de
+        confirmación dice cuántas fichas y cuántas carpetas internas desaparecen con ella (por ejemplo «12 fichas y 2
+        carpetas»). Si una página interna también se abre desde otra carpeta, esa página se queda.</p>
+      <p class="tip">Las fichas con la <strong>posición bloqueada</strong> no tienen la ✕ (en esa esquina está el
+        candado), y la ✕ no aparece en ninguna ficha si está activado el bloqueo de todas las posiciones: así no se borran
+        sin querer. Para borrar una, tócala y usa <strong>Borrar</strong> en su edición, o quita antes el bloqueo. Si solo
+        quieres quitarla de la vista del niño, elige en cambio <strong>Oculta</strong>: la ficha se queda y puedes volver
+        a ponerla cuando quieras.</p>
+      <p class="tip">El borrado no se puede deshacer. Antes de una gran limpieza conviene hacer una
+        <a href="#backup">copia</a>.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="cartelle" data-search>
+      <h3>Crear y ordenar las carpetas</h3>
+      <p>Una carpeta es una ficha que abre otra página de fichas (por ejemplo «Comida»). Las carpetas pueden contener
+        otras carpetas.</p>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a>.</li>
+        <li>Toca <strong>+</strong>, arriba en la ventana elige <strong>Carpeta</strong>, escribe el nombre y guarda. Si
+          la carpeta tiene que tener una cuadrícula distinta de la general, puedes elegirla ya aquí, en
+          <strong>Más opciones</strong> › <strong>Cuadrícula de la carpeta</strong>.</li>
+        <li><strong>Toca la carpeta</strong> para entrar (también con los ajustes abiertos) y añade sus fichas con
+          <strong>+</strong>.</li>
+        <li>Para cambiar el nombre, la imagen o el color de la carpeta toca el <strong>lápiz azul de su esquina</strong>.</li>
+      </ol>
+      <dl class="fields">
+        <dt>Abrir la carpeta</dt><dd>arriba en la ventana de la carpeta: entra en la carpeta.</dd>
+        <dt>Decir su nombre al abrirla</dt><dd>(en Más opciones, como las opciones de abajo salvo Abrir la carpeta) <strong>Sí</strong>: al abrir la carpeta la voz dice su nombre.
+          <strong>No</strong>: la carpeta se abre en silencio (útil para las carpetas con nombres largos, como las de los
+          tableros listos). Los tableros listos añadidos como carpeta en Inicio empiezan ya en <strong>No</strong>. Para
+          dar la misma opción a todas las carpetas a la vez: <span class="where"><span>Ajustes</span><span>Voz y frase</span><span>Frase</span><span>Nombres de las carpetas</span></span>.</dd>
+        <dt>Cuadrícula de la carpeta</dt><dd><strong>Igual que la general</strong> o <strong>Propia</strong>, con
+          disposición, columnas y filas solo para esta carpeta. También está en la ventana de la carpeta nueva (ver <a href="#posizioni">Mantener las fichas siempre en el
+          mismo sitio</a>).</dd>
+        <dt>Guardar como plantilla</dt><dd>debajo de la cuadrícula de la carpeta: guarda una copia de la carpeta, con
+          todas las carpetas que contiene, en <a href="#modelli">Mis plantillas</a>. Mira más abajo.</dd>
+        <dt>Está en</dt><dd>mueve la carpeta entera, con todo su contenido, a otra carpeta o a Inicio. Las carpetas que
+          están dentro de esta no se pueden elegir.</dd>
+      </dl>
+      <h4 id="cartella-modello">Guardar una carpeta como plantilla</h4>
+      <p>Una carpeta bien preparada (por ejemplo «Transportes» o «Merienda») se puede reutilizar para otro niño o en
+        otro perfil.</p>
+      <ol class="steps">
+        <li>Con los ajustes abiertos toca el <strong>lápiz azul</strong> de la carpeta.</li>
+        <li>Abre <strong>Más opciones</strong>, toca <strong>Guardar como plantilla</strong>, revisa el nombre (al principio es el de la carpeta) y
+          toca <strong>Guardar</strong>.</li>
+        <li>La plantilla aparece en <strong>Ajustes › Tableros › Mis plantillas</strong>, como las guardadas desde allí:
+          se puede usar, exportar a un archivo o borrar.</li>
+      </ol>
+      <p>La plantilla recuerda también <strong>el aspecto de la carpeta</strong>: imagen, color y si el nombre se lee al
+        abrirla. Cuando la usas con <strong>Añadir como carpeta en Inicio</strong>, la carpeta vuelve igual que aquella de
+        la que nació, con el nombre que has dado a la plantilla. Las plantillas guardadas antes de esta versión no lo
+        recuerdan: para tenerlo, guarda de nuevo la carpeta con el mismo nombre.</p>
+      <p>La plantilla es una <strong>copia</strong>: si después cambias la carpeta, la plantilla se queda como estaba. La
+        plantilla no se edita desde los ajustes: para actualizarla cambia la carpeta y guárdala otra vez con el mismo
+        nombre. PicSpeak te pregunta si quieres <strong>sustituir</strong> la plantilla anterior o <strong>conservar las
+        dos</strong>.</p>
+      <p class="tip">Para poner la carpeta en otro perfil: guárdala como plantilla, pasa al otro perfil y en
+        <strong>Mis plantillas</strong> toca <strong>Usar</strong> y luego <strong>Añadir como carpeta en
+        Inicio</strong>. Las fotos personales de la carpeta entran así también en los tableros del otro perfil.</p>
+      <p>Para mover fichas dentro o fuera de una carpeta arrastrándolas mira <a href="#spostare">Mover las
+        fichas</a>.</p>
+      <p class="tip">El recorrido de arriba siempre muestra de dónde vienes: la <strong>flecha ←</strong> vuelve a la
+        carpeta anterior e <strong>Inicio</strong> a la página principal.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="simboli" data-search>
+      <h3>Buscar un símbolo o usar una foto</h3>
+      <ol class="steps">
+        <li>En la edición de la ficha toca <strong>Buscar símbolo</strong>.</li>
+        <li>Escribe una palabra sencilla, mejor en singular («manzana», «beber»), y toca <strong>Buscar</strong>.</li>
+        <li>Primero aparecen los símbolos <strong>que ya están en el dispositivo</strong> (al instante, también sin
+          internet) y luego los de ARASAAC y de las demás colecciones activas. Si ya has escrito la palabra en la ficha,
+          la búsqueda empieza sola en cuanto se abre la ventana, también en internet: no hace falta volver a tocar
+          <strong>Buscar</strong>. La palabra se envía a ARASAAC solo para buscar el pictograma; para los nombres de
+          personas mejor usar una foto.</li>
+        <li>Toca la imagen elegida: se guarda en el dispositivo y funcionará también sin conexión.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/cerca-simbolo.webp" width="860" height="570" alt="La ventana Buscar símbolo con la palabra «manzana» y el resultado que ya está en el dispositivo." loading="lazy">
+      </figure>
+      <p>Para una <strong>foto</strong> (personas, objetos y lugares reales de la persona) toca en cambio <strong>Imagen
+        del dispositivo</strong> o, en tableta y móvil, <strong>Hacer una foto</strong> para abrir enseguida la
+        cámara.</p>
+      <h4>Elegir las colecciones de símbolos</h4>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Símbolos</span></span></p>
+      <p>Las colecciones están divididas en cuatro grupos; toca el título de un grupo para abrirlo o cerrarlo. Debajo de
+        cada colección está el enlace al <strong>sitio de quien la publica</strong> y a su <strong>licencia</strong>: se
+        abren en otra ventana del navegador. Solo están en los ajustes, así que el niño no los ve.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/fonti-simboli.webp" width="780" height="5158" alt="Ajustes, Símbolos: los grupos Fuentes en internet (ARASAAC y Twemoji), Imágenes de internet (Openverse y Wikimedia Commons), Fuentes libres para descargar (Mulberry, OpenMoji y Tawasol pendiente) y Fotos y cámara (Imágenes del dispositivo y Cámara), con los botones Activada y Desactivada y, debajo de cada colección, los enlaces al sitio y a la licencia." loading="lazy">
+      </figure>
+      <h5>Fuentes en internet</h5>
+      <p>Se busca en internet <strong>cada vez</strong>, así que hace falta conexión (y el interruptor «Búsqueda en
+        internet» de <span class="where"><span>Ajustes</span><span>General</span></span> tiene que permitirlo). El símbolo
+        que eliges se guarda en el dispositivo: en las fichas funciona también sin internet, y en la búsqueda vuelve a
+        aparecer entre los que ya están en el dispositivo.</p>
+      <ul>
+        <li><strong>ARASAAC</strong>: pictogramas de colores, el estándar de la CAA en España. Recomendado como base.
+          Algunos pictogramas de ARASAAC ya vienen incluidos en PicSpeak y se encuentran también sin internet.</li>
+        <li><strong>Twemoji</strong>: emojis de colores al estilo de los móviles, familiares para muchos chicos. Solo se
+          guarda el emoji que eliges. Las imágenes llegan del servicio jsDelivr, que no recibe la palabra buscada pero ve
+          qué emojis se muestran.</li>
+      </ul>
+      <h5>Imágenes de internet</h5>
+      <p>Un grupo aparte, porque aquí no hay símbolos sino <strong>fotos y dibujos con licencia libre</strong>, útiles
+        cuando hace falta un objeto real o genérico que los símbolos no tienen (por ejemplo un bollo, un juguete, un medio
+        de transporte). Las dos fuentes están <strong>desactivadas al principio</strong>: las activas tú si te hacen
+        falta. Para un producto concreto de tu casa sigue siendo más sencillo <strong>Hacer una foto</strong>.</p>
+      <ul>
+        <li><strong>Openverse</strong>: el mayor archivo de imágenes libres. Openverse filtra los contenidos para adultos
+          y PicSpeak descarta además las imágenes con palabras poco adecuadas; aun así, mira siempre la imagen antes de
+          elegirla.</li>
+        <li><strong>Wikimedia Commons</strong>: más fotos y dibujos libres, útiles si Openverse no encuentra nada o no
+          responde. Commons no tiene filtro para contenidos para adultos: PicSpeak descarta las imágenes con palabras poco
+          adecuadas en el título, la descripción o las categorías, pero revisa con más atención.</li>
+      </ul>
+      <p>En la ventana <em>Buscar símbolo</em> estas imágenes aparecen al final, en un grupo por cada fuente, con el
+        nombre del autor debajo de cada imagen. Solo llegan después de tocar <strong>Buscar</strong>, no mientras
+        escribes, como máximo 20 por fuente cada vez. Si no encuentras la adecuada, debajo de las imágenes toca
+        <strong>Siguientes ›</strong>: aparece la página siguiente (pone <em>Página 2</em>, <em>Página 3</em>, etc.) y la
+        ventana vuelve sola al principio de las imágenes de internet; con <strong>‹ Anteriores</strong> vuelves a las que
+        ya has visto, sin esperar. En la primera página <strong>‹ Anteriores</strong> está desactivado y un texto dice que
+        son las primeras imágenes; cuando no hay más, <strong>Siguientes ›</strong> se desactiva y aparece <em>No hay más
+        imágenes</em>. Se llega como máximo a la página 10; una búsqueda nueva empieza de nuevo por la primera. La imagen
+        elegida se reduce al tamaño de una ficha (como las fotos del dispositivo), se guarda en el dispositivo y desde
+        ahí funciona también sin internet; el autor y la licencia pasan solos a los <a href="#crediti">Créditos</a> y a
+        las impresiones. En <em>Varias fichas a la vez</em> estas imágenes no se usan: se eligen una por una. Si estás
+        sin internet, o si la búsqueda en internet está desactivada en
+        <span class="where"><span>Ajustes</span><span>General</span></span>, debajo de las dos fuentes aparece un aviso y
+        en la búsqueda solo ves los símbolos que ya están en el dispositivo.</p>
+      <h5>Fuentes libres para descargar</h5>
+      <p>Colecciones completas que se descargan <strong>una sola vez</strong>, cuando las activas; a partir de ese momento
+        se buscan también sin internet. Al desactivarlas se libera espacio (los símbolos que ya están en las fichas se
+        quedan).</p>
+      <ul>
+        <li><strong>Mulberry</strong>: dibujos limpios, adecuados también para adultos (unos 3,8 MB).</li>
+        <li><strong>OpenMoji</strong>: emojis de línea, muy buenos para emociones, comida y objetos (unos 3,1 MB).</li>
+        <li><strong>Tawasol</strong>, con el texto «Pendiente»: es una colección que llegará más adelante y por ahora no
+          se puede activar.</li>
+      </ul>
+      <h5>Fotos y cámara</h5>
+      <ul>
+        <li><strong>Imágenes del dispositivo</strong>: muestra el botón <em>Imagen del dispositivo</em> en la edición de
+          la ficha, para usar fotos e imágenes ya guardadas. Las fotos son lo más eficaz para quien reconoce mejor lo
+          real.</li>
+        <li><strong>Cámara</strong>: muestra el botón <em>Hacer una foto</em>, que abre enseguida la cámara (solo en
+          tableta y móvil). En algunos dispositivos la cámara también se puede abrir desde <em>Imagen del
+          dispositivo</em>: para quitarla del todo desactiva las dos.</li>
+      </ul>
+      <p>Las fotos se quedan solo en este dispositivo y en las copias que hagas tú.</p>
+      <p class="tip">Si no encuentras un símbolo prueba con un sinónimo o una palabra más sencilla, o mira entre las
+        imágenes libres de internet. También se puede guardar la ficha solo con la palabra, o con una foto.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="colori" data-search>
+      <h3>Colorear las palabras por tipo</h3>
+      <p>Cada ficha toma el color de su tipo de palabra (clave de Fitzgerald modificada): ayuda a construir la frase y a
+        encontrar las fichas.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/colori-parole.webp" width="704" height="1892" alt="Leyenda de los colores: Personas amarillo, Acciones verde, Cosas naranja, Descripciones azul, Sociales rosa, Negaciones rojo, Preguntas morado, Palabras cortas gris, Carpetas gris oscuro. Debajo de Acciones está abierta la paleta con doce colores, el color de Fitzgerald marcado con la F y el botón Otro color; abajo el botón Restaurar los colores de Fitzgerald." loading="lazy">
+        <figcaption>La leyenda está en <span class="where"><span>Ajustes</span><span>Tableros</span><span>Colores por tipo de palabra</span></span> (toca el título para abrirla). Aquí está abierta la paleta de «Acciones».</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>Abre la edición de la ficha.</li>
+        <li>En <strong>Tipo de palabra</strong> elige Personas, Acciones, Cosas, Descripciones, Sociales, Negaciones,
+          Preguntas o Palabras cortas.</li>
+        <li>Deja el <strong>Color</strong> en «A» para usar el color del tipo, o elige otro.</li>
+        <li>Toca <strong>Guardar</strong>.</li>
+      </ol>
+      <p class="tip">Para las palabras conocidas el tipo se propone solo. Para quitar los colores a todas las fichas elige
+        el modo de color «Neutro» en <span class="where"><span>Ajustes</span><span>Aspecto</span></span>.</p>
+      <h4>Elegir otros colores para los tipos de palabra</h4>
+      <p>Los colores propuestos son los de la clave de Fitzgerald, pero se pueden cambiar: por ejemplo para seguir el
+        esquema de colores que se usa en el colegio o en terapia, o para distinguir mejor dos colores parecidos.</p>
+      <ol class="steps">
+        <li>Abre <span class="where"><span>Ajustes</span><span>Tableros</span><span>Colores por tipo de palabra</span></span>.</li>
+        <li>Toca el tipo que quieres cambiar (por ejemplo <strong>Acciones</strong>): debajo se abre una pequeña paleta.</li>
+        <li>Toca uno de los colores propuestos, o <strong>Otro color</strong> para elegir cualquiera. El color de
+          Fitzgerald de ese tipo está marcado con una <strong>F</strong>.</li>
+      </ol>
+      <p>Todas las fichas de ese tipo cambian de color enseguida, en todos los tableros. Las fichas a las que has dado un
+        color a mano en su edición se quedan como están. Debajo del tipo aparece el texto «Color personalizado». También
+        cuando creas o editas una ficha, los colores propuestos en <strong>Color</strong> y los de los tipos de palabra
+        son los tuyos; después de «Restaurar los colores de Fitzgerald» vuelven los del método.</p>
+      <p>Para volver a los colores del método toca <strong>Restaurar los colores de Fitzgerald</strong> y confirma: todos
+        los tipos recuperan los colores de Fitzgerald. Para volver a poner el color de Fitzgerald a un solo tipo, toca en
+        su paleta el color con la F.</p>
+      <p class="tip">Los colores elegidos valen para el perfil en uso (cada niño puede tener los suyos), entran en la copia
+        junto con el aspecto y se mantienen también en la impresión y en los tableros exportados para otras apps.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="posizioni" data-search>
+      <h3>Mantener las fichas siempre en el mismo sitio</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Tableros</span><span>Disposición y posiciones</span></span></p>
+      <p>Cuando una palabra está siempre en el mismo sitio, con el tiempo la mano va sola, como en un teclado.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/disposizione.webp" width="704" height="1916" alt="La sección Disposición y posiciones: la cuadrícula general fija con 6 columnas y 4 filas fijas, la lista de carpetas con una cuadrícula propia (Comida, Juguetes) y el interruptor Bloquear la posición de todas las fichas." loading="lazy">
+      </figure>
+      <p>Aquí se elige la <strong>cuadrícula general</strong>: vale para Inicio y para todas las carpetas que no tienen una
+        propia. La cuadrícula de una sola carpeta se cambia desde el <strong>lápiz</strong> de la carpeta (ver más
+        abajo).</p>
+      <h4>Cuadrícula general (Inicio y carpetas)</h4>
+      <ol class="steps">
+        <li>En <strong>Disposición</strong> elige:
+          <ul>
+            <li><strong>Automática</strong>: las fichas se adaptan a la pantalla (pocas fichas = fichas grandes);</li>
+            <li><strong>Cuadrícula fija</strong>: cada ficha se queda en su fila y columna y eliges cuántas
+              <strong>Columnas</strong>. Si ocultas o borras una ficha su sitio se queda vacío y las demás no se
+              mueven.</li>
+          </ul>
+        </li>
+        <li>Con la cuadrícula fija, en <strong>Filas</strong>:
+          <ul>
+            <li><strong>Libres</strong>: las filas crecen con las fichas;</li>
+            <li><strong>Fijas</strong>: eliges también cuántas filas. La página se convierte en una cuadrícula completa que
+              no crece (por ejemplo 6 × 4): cada ficha está en su casilla y puedes dejar casillas vacías incluso en
+              medio.</li>
+          </ul>
+        </li>
+      </ol>
+      <p>La cuadrícula general se aplica a Inicio, a las carpetas que la siguen y a las carpetas nuevas. Debajo está la
+        lista de las <strong>carpetas con una cuadrícula propia</strong>, con sus nombres: esas no cambian. Si una carpeta
+        tiene más fichas de las que caben en la cuadrícula elegida, las conserva todas en filas de más y aparece en la
+        lista <strong>Carpetas con más fichas que la cuadrícula</strong>: no se quita ninguna ficha.</p>
+      <h4>Cuadrícula de una carpeta</h4>
+      <ol class="steps">
+        <li>Con los ajustes abiertos toca el <strong>lápiz azul</strong> de la carpeta. Para una carpeta nueva la misma
+          opción ya está en la ventana de creación, en <strong>Más opciones</strong>.</li>
+        <li>En <strong>Cuadrícula de la carpeta</strong> elige <strong>Igual que la general</strong>, o
+          <strong>Propia</strong> y luego disposición, columnas y filas solo para esta carpeta (por ejemplo Inicio 6 × 4 y
+          una carpeta 6 × 2). «Propia» empieza con los valores de la cuadrícula general.</li>
+        <li>Toca <strong>Guardar</strong>. Para volver a la cuadrícula general elige de nuevo <strong>Igual que la
+          general</strong>.</li>
+      </ol>
+      <p>Con filas fijas no se pueden elegir menos filas de las que hacen falta para las fichas de la carpeta: el botón −
+        se detiene y una nota dice cuántas filas hacen falta. Para tener menos, primero mueve o borra algunas fichas.</p>
+      <h4>Cuadrícula llena</h4>
+      <p>Con filas fijas la cuadrícula no crece. Cuando todas las casillas están ocupadas, con los ajustes abiertos
+        aparece encima de las fichas el aviso <strong>Cuadrícula llena</strong> (por ejemplo «4 × 2») y la ficha
+        <strong>+</strong> ya no está. En la carpeta llena tampoco se pueden arrastrar fichas, y en «Está en» aparece
+        «cuadrícula llena». Para hacer sitio, aumenta las filas desde el lápiz de la carpeta, o borra o mueve alguna
+        ficha. El niño no ve ningún aviso.</p>
+      <h4>Casillas vacías y espacios bloqueados (filas fijas)</h4>
+      <p>Con filas fijas y los ajustes abiertos, cada casilla libre muestra un <strong>+</strong> (la primera también el
+        texto «Añadir»). Toca una: se abre la ventana de la ficha nueva y la ficha (o carpeta) va justo a esa
+        casilla.</p>
+      <p>Con la cuadrícula fija los espacios libres se quedan libres solos: cada ficha está donde la pusiste y, si quitas
+        una, las demás no se mueven. En la tableta del niño las casillas libres son simples espacios vacíos. Una casilla
+        libre solo se llena cuando añades una ficha sin elegir el sitio: con el <strong>+</strong> «Añadir», con «Varias
+        fichas a la vez» o moviendo una ficha desde otra carpeta, la ficha va a la primera casilla libre. Para estar
+        seguro de que un espacio se quede siempre vacío, bloquéalo.</p>
+      <p>Para dejar la casilla vacía, en la misma ventana elige <strong>Bloquear este espacio vacío</strong>: la casilla
+        se queda vacía para siempre, incluso cuando mueves o añades otras fichas. Se ve a rayas con el candado; el niño
+        solo ve un espacio. Al tocarla puedes desbloquearla o poner allí una ficha.</p>
+      <h4>Espacio vacío con la cuadrícula automática</h4>
+      <p>También con la cuadrícula automática, en la ventana de la ficha nueva está <strong>Bloquear este espacio
+        vacío</strong>: en lugar de la ficha queda un espacio, como un salto entre una ficha y otra. Con los ajustes
+        abiertos se ve a rayas con el candado. Atención: aquí las columnas cambian con la pantalla, así que el salto
+        puede caer en sitios distintos en la tableta y en el móvil. Si el espacio tiene que estar siempre en el mismo
+        sitio, usa la cuadrícula fija con filas fijas.</p>
+      <p>Al tocar el espacio puedes desbloquearlo (desaparece y las fichas siguientes se acercan) o poner allí una
+        ficha, que ocupa su lugar.</p>
+      <h4>Bloquear las posiciones</h4>
+      <p>Una sola ficha se bloquea desde su edición («Posición bloqueada»): no se mueve nunca, ni siquiera cuando
+        arrastras las demás. <strong>Bloquear la posición de todas las fichas</strong>, en cambio, lo bloquea todo, en
+        todas las páginas: nadie podrá mover las fichas por error. Con los ajustes abiertos las fichas bloqueadas muestran
+        un candado.</p>
+      <h4>Pantallas estrechas</h4>
+      <p>En una pantalla demasiado estrecha para las columnas elegidas (por ejemplo un móvil en vertical con una
+        cuadrícula de 6 o 10 columnas) decide <strong>Cuadrícula fija en pantallas estrechas</strong>:</p>
+      <ul>
+        <li><strong>Adaptar a la pantalla</strong> (opción inicial): las fichas siguen siendo grandes y en el mismo
+          orden, pero con menos columnas;</li>
+        <li><strong>Mantener la cuadrícula</strong>: mismas columnas y mismas posiciones, con fichas más pequeñas y más
+          difíciles de tocar. Útil por ejemplo para quien prepara los tableros en el móvil; para el niño es mejor una
+          tableta o el móvil en horizontal.</li>
+      </ul>
+      <p>La opción vale para Inicio y para todas las carpetas, también las que tienen una cuadrícula propia: la ventana
+        de la carpeta la muestra, pero solo se cambia aquí. Cuando en la pantalla que estás usando las columnas elegidas
+        dan fichas demasiado pequeñas, aparece un aviso debajo de la cuadrícula.</p>
+      <p class="tip">Para una cuadrícula grande usa siempre la misma tableta, en la misma orientación. Con la cuadrícula
+        fija los botones − y + no cambian el tamaño. En los tableros listos las fichas de Inicio ya están bloqueadas.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="misura" data-search>
+      <h3>Agrandar o reducir las fichas</h3>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a>.</li>
+        <li>En la barra oscura de arriba toca <strong>−</strong> o <strong>+</strong>: las fichas cambian de 10 % en 10 %.</li>
+        <li>Mientras ajustas, la página se muestra exactamente como la verá el niño (la barra dice «Vista previa»). El
+          primer toque fuera de − y + vuelve a la edición.</li>
+      </ol>
+      <p>Al tocar el porcentaje se vuelve al tamaño automático (100 %, que llena la pantalla). Las fichas nunca se hacen
+        más pequeñas que un dedo.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="frase-grande" data-search>
+      <h3>Agrandar la frase para quien ve poco</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Aspecto</span><span>Franja de la frase y recorrido</span><span>Altura de la franja de la frase</span></span></p>
+      <p>El − y el + agrandan las fichas del tablero. Para agrandar también la <strong>frase</strong> elige la altura de
+        la franja:</p>
+      <ul>
+        <li><strong>Normal</strong>: como al principio.</li>
+        <li><strong>Grande</strong>: imágenes y palabras de la frase más grandes.</li>
+        <li><strong>Muy grande</strong>: para quien ve poco; las palabras de la frase se leen de lejos.</li>
+      </ul>
+      <figure class="shot">
+        <img src="guida/frase-grande.webp" width="1180" height="820" alt="Tableta en horizontal con la franja de la frase «Muy grande»: arriba las fichas yo, quiero, no, más con imágenes y palabras grandes; debajo el tablero con tres filas de fichas." loading="lazy">
+      </figure>
+      <p>Las fichas del tablero se adaptan solas al espacio que queda. En el móvil en vertical con «Muy grande» en la
+        franja se ven dos o tres palabras a la vez: a las demás se llega deslizando la franja. En el móvil en horizontal
+        la pantalla es baja: el tablero se desplaza arriba y abajo en lugar de reducir las fichas.</p>
+      <p>Al cambiar de estilo listo, la altura elegida se mantiene.</p>
+      <p class="tip">Para quien ve poco, combina la franja más alta con el estilo «Alto contraste» y el texto «Grande» o
+        «Muy grande» (ver <a href="#aspetto">Aspecto</a>).</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <!-- ===================== ADATTARE ===================== -->
+    <h2 class="chapter" data-hide-on-search>Adaptar PicSpeak a la persona</h2>
+
+    <section id="profili" data-search>
+      <h3>Usar PicSpeak con varias personas (perfiles)</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Perfiles</span></span></p>
+      <p>En el mismo dispositivo puede haber varias personas, por ejemplo los niños que atiende una terapeuta o una
+        profesora. Cada <strong>perfil</strong> tiene sus tableros, sus contextos, sus hábitos de uso, su aspecto, su voz y
+        sus opciones de toque y de frase. El PIN es uno solo para todo el dispositivo, el del adulto (<a href="#pin">ver
+        más arriba</a>).</p>
+      <p>También las <strong>fotos personales</strong> son de cada perfil: al buscar un símbolo solo se encuentran las
+        fotos subidas en ese perfil o ya usadas en sus tableros, nunca las de otro niño. Los símbolos de las colecciones
+        (ARASAAC y las demás), en cambio, son comunes y se descargan una sola vez.</p>
+      <p>PicSpeak siempre se abre en el <strong>último perfil usado</strong>, sin preguntar nada: quien comunica solo ve
+        sus tableros y no puede cambiar de perfil. Cuando hay más de un perfil, en la barra de los ajustes abiertos
+        aparece el nombre del perfil en uso, así siempre se editan los tableros de la persona correcta.</p>
+      <p>También en <strong>Ajustes</strong>, junto al título de arriba, siempre está el nombre del perfil en uso, en
+        mayúsculas sobre un fondo azul claro: las opciones que eliges (aspecto, voz, predicción y las demás) solo valen
+        para ese perfil. Si el perfil todavía no tiene nombre aparece <strong>SIN NOMBRE</strong>: para darle uno toca
+        <strong>Renombrar</strong> en la página Perfiles.</p>
+      <figure class="shot">
+        <img src="guida/profili.webp" width="1176" height="758" alt="La página Perfiles con dos perfiles: Luca, con los botones Usar este perfil, Duplicar, Renombrar y Borrar, y Luca mayor, resaltado con el texto En uso y los botones Duplicar, Renombrar y Borrar. Debajo, el botón Añadir un perfil." loading="lazy">
+      </figure>
+      <ol class="steps">
+        <li><strong>Pasar a otro perfil</strong>: toca <strong>Usar este perfil</strong> junto al nombre. PicSpeak se
+          vuelve a abrir con sus tableros y se queda en la página Perfiles, sin pedir otra vez el PIN.</li>
+        <li><strong>Añadir un perfil nuevo</strong>: toca <strong>Añadir un perfil</strong>, escribe el nombre y toca
+          <strong>Crear y usar este perfil</strong>. Empieza con los tableros de la primera apertura, con aspecto y voz
+          iniciales; los tableros listos, como Palabras básicas 36 o 60, se eligen luego en Tableros.</li>
+        <li><strong>Duplicar un perfil</strong>: toca <strong>Duplicar</strong> junto al perfil que quieres copiar,
+          aunque no sea el que está en uso, escribe el nombre y toca <strong>Duplicar</strong>. El perfil nuevo es igual
+          al original (tableros con las fichas en los mismos sitios, contextos, hábitos de uso, aspecto y voz) y aparece
+          en la lista; el original no cambia. Para usarlo toca <strong>Usar este perfil</strong>.</li>
+        <li><strong>Cambiar el nombre</strong>: toca <strong>Renombrar</strong>. El nombre solo lo ve el adulto: mejor un
+          apodo o las iniciales que nombre y apellidos.</li>
+        <li><strong>Borrar un perfil</strong>: toca <strong>Borrar…</strong>. Se borran para siempre sus tableros, sus
+          contextos, los hábitos de uso, su aspecto y su voz, y las fotos que solo usaba ese perfil; los demás perfiles y
+          las imágenes comunes se quedan. Para el perfil en uso PicSpeak propone antes guardar una copia; para los demás,
+          si quieres conservar una copia, primero usa ese perfil y guarda una copia. Para confirmar hacen falta el PIN y
+          la palabra <strong>BORRAR</strong>. Si borras el perfil en uso, PicSpeak pasa a otro perfil. Con un solo perfil
+          el botón no está: para empezar de cero está <a href="#ripristino">Borrar todo</a>.</li>
+      </ol>
+      <p class="tip"><strong>Hacer crecer el tablero con la persona.</strong> Para los cambios de cada día quédate en el
+        mismo perfil: añade fichas u ocúltalas y muéstralas poco a poco, sin mover las que la persona ya conoce (ver
+        <a href="#posizioni">Mantener las fichas siempre en el mismo sitio</a>). Para un paso más grande, por ejemplo una
+        cuadrícula con muchas más fichas, usa <strong>Duplicar</strong>: la copia tiene las fichas en los mismos sitios y
+        los mismos hábitos de uso, así las sugerencias no empiezan de cero. Prepara la copia con calma y pasa a ella
+        cuando la persona esté lista; el perfil anterior se queda de reserva hasta que lo borres.</p>
+      <p>La copia guarda el perfil en uso. Al restaurar una copia puedes elegir si crear con ella un perfil nuevo, sin
+        tocar el que está en uso, o ponerla en lugar del perfil en uso
+        (ver <a href="#backup">Hacer una copia y restaurarla</a>).</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="pulsanti-rapidi" data-search>
+      <h3>Añadir «Uy», «Ayuda» y frases rápidas</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Toque</span><span>Botones rápidos</span></span></p>
+      <p>Son botones siempre visibles, en todas las páginas, junto al recorrido «Inicio» (en el móvil en una fila
+        debajo). Hablan enseguida y no entran en la frase. Al principio están desactivados.</p>
+      <figure class="shot">
+        <img src="guida/pulsanti-rapidi.webp" width="1200" height="223" alt="Junto al botón Inicio aparecen el botón Uy, las frases rápidas Espera, Para, Baño, No lo sé y el botón rojo Ayuda." loading="lazy">
+      </figure>
+      <ol class="legend">
+        <li><strong>Uy</strong>: dice «Uy, me he equivocado» y quita la última palabra de la frase. Una forma sencilla de
+          corregirse solo.</li>
+        <li><strong>Frases rápidas</strong>: hasta 6 frases breves para decir al momento.</li>
+        <li><strong>Ayuda</strong> (rojo): dice «¡Necesito ayuda!». Con el <strong>sonido de aviso</strong> antes suenan
+          tres notas fuertes, para que se oiga de lejos. Sube el volumen del dispositivo.</li>
+      </ol>
+      <ol class="steps">
+        <li>Pon en <strong>Sí</strong> los botones que quieras: Botón «Uy», Botón «Ayuda» (y si quieres Sonido de aviso),
+          Frases rápidas.</li>
+        <li>Para las frases rápidas: cambia el texto escribiendo en los campos, toca <strong>Quitar</strong> para quitar
+          una, escribe en el último campo y toca <strong>Añadir</strong> para añadir una.</li>
+        <li>Vuelve a la comunicación: los botones están en la fila del recorrido. Si no caben todos, la fila se desliza de lado.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/impostazioni-pulsanti-rapidi.webp" width="764" height="1966" alt="La sección Botones rápidos: interruptores para Uy, Ayuda, Sonido de aviso y Frases rápidas, luego la lista de frases con los botones Quitar y el campo para añadir una nueva." loading="lazy">
+      </figure>
+      <figure class="shot shot-phone">
+        <img src="guida/telefono.webp" width="780" height="1688" alt="En un móvil los botones rápidos Uy, Espera, Para y Ayuda están en una fila debajo del botón Inicio." loading="lazy">
+        <figcaption>En el móvil: <span class="dot">1</span> tres puntos, <span class="dot">2</span> fila de los botones rápidos.</figcaption>
+      </figure>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="tocco" data-search>
+      <h3>Ayudar a quien tiene temblores o toca sin querer</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Toque</span><span>Elegir una ficha</span></span></p>
+      <figure class="shot shot-narrow">
+        <img src="guida/impostazioni-tocco.webp" width="764" height="1210" alt="La sección Toque con las opciones Una ficha se elige (al soltar o al tocar), Mantener para elegir (de 0,3 a 1,5 segundos) e Ignorar toques repetidos (de 0,5 a 2 segundos)." loading="lazy">
+      </figure>
+      <ul>
+        <li><strong>Una ficha se elige</strong> «al soltar» (cuando se levanta el dedo: todavía se puede deslizar fuera si
+          te has equivocado) o «al tocar» (en cuanto se apoya el dedo: más rápido).</li>
+        <li><strong>Mantener para elegir</strong> (0,3 – 1,5 segundos): para elegir hay que mantener el dedo sobre la
+          ficha; mientras tanto la ficha se llena de azul claro desde abajo. Si se levanta el dedo antes no pasa nada. Se
+          toleran pequeños movimientos del dedo.</li>
+        <li><strong>Ignorar toques repetidos</strong> (0,5 – 2 segundos): después de elegir, los demás toques no cuentan.
+          Evita palabras dobles cuando el dedo rebota.</li>
+        <li><strong>Resaltado al tocar</strong> (Normal, Fuerte o Ninguno): la ficha tocada se ilumina un momento, así el
+          niño ve que el toque ha llegado.</li>
+      </ul>
+      <p class="tip">Estas reglas solo valen mientras el niño comunica: con los ajustes abiertos las fichas se abren con
+        un toque normal.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="frase" data-search>
+      <h3>Decidir cómo se comporta la frase</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Voz y frase</span><span>Frase</span></span></p>
+      <ul>
+        <li><strong>Hablar</strong>: «Cada palabra» (cada ficha se oye enseguida) o «Solo la frase» (las fichas se añaden
+          en silencio y se oyen tocando el altavoz). Útil para quien construye frases largas.
+          Con «Cada palabra», si se tocan varias fichas seguidas las palabras se oyen una detrás de otra, sin que la
+          segunda corte la primera. Si se tocan muchas fichas muy deprisa la voz se salta alguna palabra para no quedarse
+          atrás; el altavoz (leer la frase) y la papelera (borrar) interrumpen la voz al momento.</li>
+        <li><strong>Borrar después de leer</strong>: cuando la voz ha terminado de leer la frase, la franja se vacía
+          sola.</li>
+        <li><strong>Volver a Inicio</strong>: después de una palabra tomada de una carpeta (por ejemplo «manzana» en
+          «Comida») se vuelve solo a la página principal.</li>
+        <li><strong>Nombres de las carpetas</strong>: si la voz debe decir el nombre de una carpeta al abrirla se decide
+          carpeta por carpeta, en su ventana de edición («Decir su nombre al abrirla»). Aquí se ve en cuántas carpetas se
+          lee el nombre, y con <strong>Leer en todas</strong> o <strong>No leer en ninguna</strong> se da la misma opción
+          a todas las carpetas del perfil. Antes PicSpeak pide confirmación, porque la opción sustituye a las elegidas
+          carpeta por carpeta (también las hechas a propósito); después siempre se puede cambiar una sola carpeta.
+          Con «Solo la frase» el nombre de las carpetas no se lee nunca.</li>
+      </ul>
+      <p>La posición de la franja (arriba o abajo) y de sus botones (a la derecha o a la izquierda, para zurdos) se
+        elige en <span class="where"><span>Ajustes</span><span>Aspecto</span><span>Franja de la frase y recorrido</span></span>.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="previsione" data-search>
+      <h3>Sugerir la palabra siguiente</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Predicción</span></span></p>
+      <p>PicSpeak aprende qué palabras pone el niño una detrás de otra (por ejemplo «yo → quiero → comer») y puede
+        <strong>resaltar con un borde azul</strong> las fichas que probablemente usará a continuación, o la carpeta que
+        las contiene. Las fichas no se mueven ni cambian de tamaño.</p>
+      <p>Estos hábitos se quedan en el dispositivo. Si quieres, el PIN de privacidad, distinto del de los ajustes, impide
+        que otros adultos abran esta página y la copia (ver <a href="#pin-privacy">Mantener privados los hábitos del
+        niño</a>).</p>
+      <figure class="shot">
+        <img src="guida/previsione.webp" width="1200" height="900" alt="Después de las palabras «yo quiero» la ficha Comer tiene un borde azul: es la sugerencia de la palabra siguiente." loading="lazy">
+        <figcaption>Después de «yo quiero» la ficha <strong>Comer</strong> está resaltada con el borde azul.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>Pon <strong>Mostrar sugerencias</strong> en <strong>Sí</strong> (al principio está desactivado).</li>
+        <li>En <strong>Estilo de las sugerencias</strong> elige cómo mostrarlas (ver más abajo).</li>
+        <li>Con <strong>Demás fichas transparentes</strong> en <strong>Sí</strong> las fichas no sugeridas se vuelven
+          claras: se puede añadir al contorno o al degradado, y los efectos se suman.</li>
+        <li>Justo debajo, en <strong>Transparencia</strong>, elige cuánto deben aclararse con los botones
+          <strong>−</strong> y <strong>+</strong>, del 10 % al 90 % (al principio está en el 50 %): con un porcentaje más
+          alto las fichas no sugeridas se ven menos. Las fichas de ejemplo al final de la sección muestran el efecto al
+          momento.</li>
+        <li>En <strong>Grosor del contorno</strong> y <strong>Color del contorno</strong> ajusta el borde: más grueso se ve
+          mejor; elige un color distinto de los de las fichas.</li>
+        <li>En <strong>Fichas resaltadas</strong> elige cuántas: de 1 a 3 con el contorno simple, 3, 5 o 10 con los demás
+          estilos.</li>
+        <li>Deja activado <strong>Registrar los hábitos</strong> (lo está desde el principio): las sugerencias aparecen
+          después de que una secuencia se haya usado al menos un par de veces hace poco.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/impostazioni-previsione.webp" width="744" height="2644" alt="La sección Sugerencias: Mostrar sugerencias, Estilo de las sugerencias (Contorno, Degradado, Solo sugeridas), Demás fichas transparentes, grosor y color del contorno, número de fichas y tres fichas de ejemplo con el borde cada vez más suave." loading="lazy">
+      </figure>
+      <table class="map">
+        <caption>Los estilos de las sugerencias</caption>
+        <tbody>
+          <tr><th scope="row">Contorno</th><td>un borde alrededor de las fichas sugeridas (de 1 a 3).</td></tr>
+          <tr><th scope="row">Degradado</th><td>hasta 10 fichas: el borde es más marcado para las palabras más usadas y más
+            suave para las demás, así molesta menos.</td></tr>
+          <tr><th scope="row">Solo sugeridas</th><td>solo se ven las fichas sugeridas; las demás desaparecen pero dejan
+            vacío su sitio, así que ninguna ficha se mueve ni cambia de tamaño. El botón <strong>Todas</strong> junto a la
+            frase vuelve a mostrar el tablero entero hasta la palabra siguiente. Si no hay sugerencias bastante seguras,
+            el tablero se queda entero.</td></tr>
+        </tbody>
+      </table>
+      <p>Con <strong>Demás fichas transparentes</strong> las fichas no sugeridas se vuelven claras pero se quedan en su
+        sitio y se pueden tocar; cuánto se aclaran lo decides tú con <strong>Transparencia</strong>. Para un niño que se
+        distrae con facilidad puede servir un porcentaje alto; si en cambio tiene que poder encontrar también las demás
+        palabras, mejor quedarse alrededor del 50 %. Junto con el <strong>Degradado</strong> las palabras más probables
+        destacan más y las demás siguen estando a mano.</p>
+      <figure class="shot">
+        <img src="guida/sfumato-trasparenza.webp" width="1180" height="820" alt="Degradado con las demás fichas transparentes: después de «yo quiero» Comer, Beber y Jugar tienen el borde, más marcado en Comer; las demás fichas son claras." loading="lazy">
+        <figcaption>«Degradado» con <strong>Demás fichas transparentes</strong>: el borde es más marcado para la palabra más
+          probable y las fichas no sugeridas son claras.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="guida/solo-suggerite.webp" width="1180" height="820" alt="Estilo Solo sugeridas: después de «yo quiero» solo se ven Comer, Beber y Jugar, en su sitio de siempre; arriba a la derecha el botón Todas." loading="lazy">
+        <figcaption>«Solo sugeridas»: después de «yo quiero» quedan <strong>Comer</strong>, <strong>Beber</strong> y
+          <strong>Jugar</strong>, en su sitio de siempre. <strong>Todas</strong> vuelve a mostrar el tablero entero.</figcaption>
+      </figure>
+      <ul>
+        <li>Solo se registran las fichas tocadas durante la comunicación, nunca durante la edición.</li>
+        <li>Los hábitos recientes cuentan más; los antiguos se apagan solos en unas semanas (por ejemplo, al terminar las
+          vacaciones en la playa). También cuentan la hora del día y los <a href="#contesti">contextos</a>.</li>
+        <li>PicSpeak no registra cada toque: para cada día solo guarda cuántas veces se ha usado cada pareja de palabras en
+          cada hora. Así el archivo sigue siendo ligero incluso después de años.</li>
+        <li>En la misma página ves cuántas palabras se han registrado, cuántos días de uso y cuánto espacio ocupan, el
+          contexto activo en ese momento, y puedes <strong>borrar los hábitos registrados</strong> (los contextos, las
+          combinaciones de base y las de los contextos listos se quedan).</li>
+      </ul>
+      <h4 id="combinazioni-base">Empezar enseguida con las combinaciones de base</h4>
+      <p>Al principio PicSpeak todavía no conoce los hábitos del niño, así que no sugiere nada. Para tener sugerencias
+        desde el primer día:</p>
+      <ol class="steps">
+        <li>En <span class="where"><span>Predicción</span><span>Hábitos de uso</span></span> pon
+          <strong>Combinaciones de base</strong> en <strong>Sí</strong> (al principio está desactivado).</li>
+      </ol>
+      <ul>
+        <li>Se añaden unas 120 combinaciones de palabras básicas, elegidas entre las más usadas por los niños pequeños y en
+          el colegio: por ejemplo «yo → quiero», «quiero → beber», «no → quiero», «más → jugar», «me duele → tripa».</li>
+        <li>Tienen pesos bajos (2, 3 o 4): bastan dos o tres usos reales para que los hábitos del niño pasen delante. Las
+          combinaciones que el niño no usa se apagan solas en unas semanas.</li>
+        <li>Funcionan con los tableros listos <strong>Palabras básicas</strong> (36 o 60 fichas), en el idioma elegido para
+          PicSpeak (italiano, inglés o español). Si una palabra no está en tu tablero, esa combinación simplemente no
+          aparece.</li>
+        <li>Al poner <strong>No</strong> se quitan todas; al volver a poner <strong>Sí</strong> empiezan de nuevo. Si
+          cambias el idioma de PicSpeak, pon <strong>No</strong> y luego otra vez <strong>Sí</strong> para tenerlas en el
+          idioma nuevo (lo mismo vale para los contextos listos: bórralos y vuelve a añadirlos).</li>
+        <li>No aparecen en <strong>Secuencias más frecuentes</strong>, que solo muestra los hábitos reales del
+          niño.</li>
+      </ul>
+      <h4>Preparar las palabras prioritarias (para el terapeuta)</h4>
+      <p>La sección <strong>Exportar e importar los hábitos</strong> se abre tocando su título (con la flecha
+        <strong>▸</strong>).</p>
+      <ol class="steps">
+        <li>En <strong>Exportar e importar los hábitos</strong> toca <strong>Exportar los hábitos (CSV)</strong>: se
+          descarga un archivo que se abre con Excel, Numbers u Hojas de cálculo de Google.</li>
+        <li>Cada fila tiene cuatro columnas: <strong>palabra anterior</strong>, <strong>palabra</strong>,
+          <strong>peso</strong> y <strong>contexto</strong>. «(inicio)» quiere decir principio de la frase. Cuanto más alto
+          es el peso, antes se sugiere la palabra; una sugerencia aparece a partir de 1,5 más o menos. Peso 0 quita la
+          pareja.</li>
+        <li>Con la columna <strong>contexto</strong> vacía la fila vale siempre. Si escribes el nombre de un contexto (por
+          ejemplo «ESCUELA»; mayúsculas y minúsculas no importan), la fila vale para ese contexto, como si la hubieras
+          cambiado en su página; el contexto ya tiene que existir en este dispositivo. Los archivos con tres columnas,
+          exportados antes, se siguen pudiendo importar.</li>
+        <li>Añade o cambia filas y guarda siempre el archivo como CSV.</li>
+        <li>Toca <strong>Importar los hábitos desde un archivo</strong> y elige <strong>Añadir a los actuales</strong>
+          (solo cambian las parejas del archivo) o <strong>Sustituir los pesos</strong> (primero se quitan los pesos
+          importados antes y los cambios hechos a mano en los contextos). El historial de uso día a día nunca se borra con
+          la importación.</li>
+      </ol>
+      <p class="tip">Las palabras se escriben como en las fichas (mayúsculas y minúsculas no importan). También los pesos
+        importados se apagan con el tiempo como los hábitos reales, si el niño no usa esas palabras.</p>
+      <p class="warn">El archivo contiene los hábitos del niño: compártelo solo con personas de confianza.</p>
+      <h4>Llevar los hábitos y los contextos a otro dispositivo</h4>
+      <p>Los hábitos de uso y los contextos viajan con la <a href="#backup">copia completa</a>, junto con los tableros. En
+        el dispositivo nuevo abre la copia con <strong>Restaurar…</strong>; si solo quieres recuperar esta parte, elige
+        <strong>Elegir qué restaurar</strong> y deja solo <strong>Hábitos de uso y contextos</strong>. Con
+        <strong>Restaurar…</strong> también se abren los archivos «historial y contextos» guardados con versiones
+        anteriores de PicSpeak.</p>
+      <h4 id="previsione-esempi">Cómo funciona, con algunos ejemplos</h4>
+      <p>PicSpeak guarda un solo archivo de los <strong>hábitos</strong>: para cada día y cada hora, cuántas veces se ha
+        usado cada pareja de palabras. De ahí nacen las sugerencias. Los <a href="#contesti">contextos</a> no tienen un
+        archivo propio: son un filtro sobre estos mismos hábitos, que hace subir las palabras de un momento concreto.</p>
+      <ul>
+        <li><strong>Los hábitos solos.</strong> Cada mañana hacia las 8 el niño forma «quiero → leche». Después de un par
+          de días, cuando a esa hora toca «quiero», <strong>Leche</strong> se sugiere la primera. Por la tarde forma
+          «quiero → jugar»: la misma ficha «quiero» lleva a una sugerencia distinta según la hora. Si un hábito se pierde,
+          por ejemplo ya no pide el biberón, pesa cada vez menos y desaparece de las sugerencias.</li>
+        <li><strong>Un contexto semanal.</strong> Crea «ESCUELA» de lunes a viernes de 8 a 13, con activación automática.
+          En ese horario se activa solo y hace subir las combinaciones que el niño usa en el colegio, como «ir → baño» o
+          «terminado → merienda», incluidas las del año pasado. No hay que enseñarle nada: aprende de lo que el niño dice
+          en ese horario.</li>
+        <li><strong>Un periodo del año.</strong> Crea «PLAYA» como periodo del 1 de julio al 31 de agosto y, en
+          <strong>Aprende de</strong>, elige el periodo exacto de las dos semanas de playa del año pasado. De vuelta en la
+          playa reaparecen «quiero → cubo» o «vamos → agua», palabras que en casa no se usan.</li>
+        <li><strong>Una palabra nueva.</strong> «Compañeros» todavía no está en los hábitos: añádela a mano a ESCUELA con
+          <strong>Añadir una combinación</strong> y un peso más alto, y se sugerirá desde el principio. Cuando el niño
+          empiece a usarla de verdad, su uso tomará el relevo.</li>
+        <li><strong>Un contexto preparado por otros.</strong> La logopeda crea «TERAPIA», añade las combinaciones que está
+          trabajando y toca <strong>Exportar este contexto</strong>. En casa lo importas: antes de confirmar ves el
+          nombre, el horario, cuánto cuenta y las combinaciones preparadas (ver
+          <a href="#contesto-condiviso">Pasar un contexto a otra persona</a>).</li>
+      </ul>
+      <p class="tip">Todo se calcula en este dispositivo, también sin internet: no se envía ningún dato.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="contesti" data-search>
+      <h3>Dar más peso a las palabras de un momento (contextos)</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Predicción</span><span>Contextos</span></span></p>
+      <p>Un <strong>contexto</strong> es un momento que se repite en la vida del niño: el colegio de lunes a viernes, el
+        logopeda el martes por la tarde, las vacaciones en la playa. Cuando un contexto está activo, las combinaciones de
+        palabras usadas en ese momento se sugieren más. Las demás palabras nunca se excluyen.</p>
+      <ol class="steps">
+        <li>Toca <strong>Nuevo contexto</strong> y ponle un nombre, por ejemplo «ESCUELA»: el nombre siempre se escribe en
+          mayúsculas, aunque lo teclees en minúsculas.</li>
+        <li>En <strong>Cuándo vale</strong> elige <strong>Días y horas</strong> (los días de la semana y las horas, de… a…,
+          en franjas de una hora; una franja puede pasar la medianoche, por ejemplo de 18 a 6: las horas después de
+          medianoche pertenecen al día en que empieza la franja, así que «viernes de 18 a 6» vale hasta el sábado por la
+          mañana) o <strong>Periodo del año</strong> (por ejemplo del 1 al 15 de junio, todos los años).</li>
+        <li>Si el contexto vale en varios momentos, toca <strong>Añadir una franja horaria</strong>: cada franja tiene sus
+          días y sus horas. Por ejemplo «COMIDAS» de 12 a 14 y de 19 a 20, o «JUEGO» de lunes a viernes de 16 a 19 y el
+          sábado y el domingo de 9 a 12. Se pueden tener hasta 6 franjas; <strong>Quitar esta franja horaria</strong>
+          quita una. El contexto está activo cuando la hora cae en cualquiera de sus franjas.</li>
+        <li>En <strong>Activación</strong> elige <strong>Automática</strong> (el contexto se activa solo en esos días y
+          horas), <strong>Siempre activado</strong> (por ejemplo el primer día de playa, si este año las fechas son
+          distintas) o <strong>Desactivado</strong>.</li>
+        <li>En <strong>Aprende de</strong> deja <strong>Los mismos días y horas</strong> para tomar las palabras usadas en
+          los mismos días y horas, o elige <strong>Un periodo exacto</strong> e indica las fechas, por ejemplo las dos
+          semanas de playa del año pasado.</li>
+        <li>En <strong>Cuánto cuenta</strong> elige cuánto deben pesar las palabras del contexto: <strong>Poco</strong>,
+          <strong>Medio</strong> o <strong>Mucho</strong> (ver más abajo).</li>
+        <li>Toca <strong>Guardar el contexto</strong>.</li>
+      </ol>
+      <p class="tip"><strong>Aprende de</strong> y <strong>Cuánto cuenta</strong> están en la sección <strong>Qué
+        datos</strong>, cerrada al principio: toca el título para abrirla. Si no la cambias, el contexto usa el historial
+        de los mismos días y horas de la regla, con <strong>Cuánto cuenta</strong> en <strong>Medio</strong>: para empezar
+        está bien así.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/contesti.webp" width="510" height="510" alt="Las combinaciones del contexto: (inicio) → yo con peso 9, cambiada; yo → quiero; quiero → jugar añadida a mano; quiero → más tachada porque se ha quitado del contexto. Cada fila tiene los botones Peso y Quitar, o Volver a poner." loading="lazy">
+        <figcaption>Las combinaciones de un contexto: se pueden cambiar, quitar o añadir.</figcaption>
+      </figure>
+      <h4 id="contesti-pronti">Empezar con un contexto listo</h4>
+      <p>Al final de la página de los contextos, <strong>Contextos listos</strong> propone ocho contextos típicos ya
+        preparados: CASA, ESCUELA, COMIDAS, JUEGO, BAÑO E HIGIENE, FUERA Y PARQUE, TERAPIA y VERANO Y PLAYA. Cada uno
+        tiene un horario de ejemplo y de 11 a 22 combinaciones de palabras adecuadas para ese momento, con pesos bajos. Si
+        la sección está cerrada, toca su título, con la flecha <strong>▸</strong>, para ver la lista.</p>
+      <ol class="steps">
+        <li>Toca <strong>Añadir</strong> junto al contexto que necesitas: aparece en la lista de tus contextos, con el
+          texto «Contexto listo», y se activa solo en su horario.</li>
+        <li>Toca <strong>Editar</strong> y adáptalo: horario, franjas, nombre, cuánto cuenta, combinaciones. Si todavía no
+          lo necesitas, pon <strong>Activación</strong> en <strong>Desactivado</strong>.</li>
+        <li>Para volver a como estaba al principio toca <strong>Restaurar el original</strong>: vuelven el nombre, el
+          horario y las combinaciones iniciales y los cambios hechos se pierden (los hábitos registrados se quedan). Si
+          quieres conservar tu versión, primero toca <strong>Exportar este contexto</strong>.</li>
+      </ol>
+      <ul>
+        <li>Los contextos listos empiezan con <strong>Cuánto cuenta</strong> en <strong>Poco</strong>: ayudan al principio y
+          luego cuenta sobre todo lo que el niño usa de verdad en ese momento. Basta un uso en el contexto para superar
+          una combinación lista.</li>
+        <li>Como las combinaciones de base, están pensados para los tableros listos <strong>Palabras básicas</strong>.</li>
+        <li>Si ya tienes un contexto con el mismo nombre, para añadir el listo cambia el nombre del tuyo.</li>
+        <li>Si borras un contexto listo, puedes volver a añadirlo desde la lista: empieza otra vez como al principio.</li>
+        <li>Si recuperas los hábitos y los contextos de una <a href="#backup">copia</a>, los contextos listos llegan como
+          contextos normales (sin <strong>Restaurar el original</strong>) y las combinaciones de base como pesos normales.
+          Si los necesitas otra vez como listos, añádelos desde la lista.</li>
+      </ul>
+      <h4>Ver y corregir las palabras del contexto</h4>
+      <p>En la página del contexto, <strong>Las combinaciones del contexto</strong> muestra las parejas de palabras que el
+        niño ha usado en el periodo elegido, de la más usada a la menos. La lista cambia al momento cuando cambias días,
+        horas o fechas.</p>
+      <ul>
+        <li><strong>Peso</strong>: escribe un número de 0 a 1000; cuanto más alto, más se sugiere la combinación. Cada uso
+          reciente vale más o menos 1.</li>
+        <li><strong>Quitar</strong>: la combinación deja de recibir el empujón del contexto (se puede seguir sugiriendo
+          como antes). <strong>Volver a poner</strong> la recupera.</li>
+        <li><strong>Añadir una combinación</strong>: para las palabras que el niño ha aprendido después, escribe la
+          palabra anterior (vacía para el principio de la frase), la palabra y el peso.</li>
+        <li><strong>Deshacer los cambios y volver al historial</strong>: quita todas las correcciones hechas a mano.</li>
+      </ul>
+      <p>La lista aparece ya mientras creas el contexto y cambia en cuanto cambias días, horas o fechas. Si hay muchas
+        combinaciones se ven 30, de la que más pesa a la que menos; <strong>Mostrar más</strong> añade 30 cada vez y
+        <strong>Mostrar menos</strong> vuelve a las 30 primeras.</p>
+      <p>Las palabras de un contexto se apagan mucho más despacio que las demás: las palabras de la playa del verano
+        pasado siguen contando el verano siguiente.</p>
+      <h4>Cómo funciona «Cuánto cuenta»</h4>
+      <p>Cuando el contexto está activo, el peso de cada una de sus combinaciones se multiplica y se suma al peso normal:
+        por 2 con <strong>Poco</strong>, por 4 con <strong>Medio</strong>, por 8 con <strong>Mucho</strong>. Por ejemplo,
+        si «quiero → playa» tiene peso 3 en el contexto Playa y «quiero → comer» tiene peso 10 en general, con
+        <strong>Poco</strong> comer sigue delante (6 contra 10), con <strong>Medio</strong> playa la alcanza (12 contra 10)
+        y con <strong>Mucho</strong> playa pasa claramente a la cabeza (24 contra 10). Las demás palabras siempre se pueden
+        sugerir. Cuando el contexto está desactivado no cuenta nada.</p>
+      <h4>Varios contextos activos a la vez</h4>
+      <p>Dos o más contextos pueden estar activos al mismo tiempo, por ejemplo «CASA» todos los días y «LOGOPEDIA» el martes
+        por la tarde. Cada contexto empuja sus combinaciones. Si la misma combinación está en varios contextos activos a la
+        vez, los empujones <strong>no se suman</strong>: solo vale el más fuerte. Por ejemplo, si «quiero → agua» vale 8
+        en CASA y 12 en LOGOPEDIA, cuando los dos están activos recibe 12, no 20. Así dos contextos parecidos no inflan
+        demasiado las mismas palabras.
+        Los nombres aparecen empezando por el contexto que más cuenta: como máximo dos en tableta y ordenador
+        («LOGOPEDIA · CASA», o «LOGOPEDIA · CASA +2» si hay otros dos) y uno solo en los móviles («LOGOPEDIA +3»). La
+        lista completa, con «Activo ahora» junto a cada uno, está en
+        <span class="where"><span>Predicción</span><span>Contextos</span></span>. No hay límite, pero con más de tres
+        contextos activos a la vez aparece un aviso: muchas palabras suben juntas y el efecto de cada contexto se
+        diluye; normalmente bastan uno o dos contextos a la vez.</p>
+      <p>En la ficha de un contexto, debajo de la lista de combinaciones, una línea avisa si algunas están también en otro
+        contexto que se activa en el mismo horario, por ejemplo «12 combinaciones están también en ESCUELA, en el mismo
+        horario». Si hay más de un contexto en común, la línea los enumera todos con el número entre paréntesis («CASA
+        (2), ABUELOS (1)»). Es solo información: no tienes que cambiar nada. Si los contextos se activan en horarios
+        distintos, la línea no aparece. Un contexto en <strong>Siempre activado</strong> cuenta como activo a todas
+        horas.</p>
+      <h4>Ver qué contexto está activo</h4>
+      <p>En el modo adulto, en la barra de arriba, el botón <strong>Contexto</strong> muestra el contexto activo en ese
+        momento y abre esta página. En los móviles más estrechos el botón no está: el contexto activo se lee en
+        <span class="where"><span>Predicción</span><span>Hábitos de uso</span></span>.</p>
+      <p>Si quieres ver el contexto activo también mientras el niño comunica, en
+        <span class="where"><span>Predicción</span><span>Contextos</span></span> pon <strong>Mostrar el contexto en la pantalla del niño</strong> en <strong>Sí</strong>
+        (al principio está desactivado). El nombre aparece pequeño y claro junto a los tres puntos, solo para leer:
+        tocarlo no hace nada y el niño no puede cambiar el contexto. Si no hay ningún contexto activo no aparece nada; en
+        los móviles el nombre largo se acorta con puntos suspensivos.</p>
+      <h4 id="contesto-condiviso">Pasar un contexto a otra persona</h4>
+      <p>Un contexto se puede pasar de casa al colegio, de la logopeda a la familia o entre dos familias. El archivo solo
+        contiene la regla, las fechas, cuánto cuenta y las combinaciones preparadas a mano: <strong>nunca el historial del
+        niño</strong> de quien lo ha creado.</p>
+      <ol class="steps">
+        <li>En la página del contexto toca <strong>Exportar este contexto</strong> y envía el archivo.</li>
+        <li>En el otro dispositivo, en <span class="where"><span>Predicción</span><span>Contextos</span></span>, toca
+          <strong>Importar un contexto desde un archivo</strong>.</li>
+        <li>Antes de importar ves qué hay en el archivo: el nombre, cuándo vale, cuánto cuenta, cuántas combinaciones se
+          han preparado y las más importantes. Si no hay ninguna, el contexto tomará las palabras de los hábitos ya
+          registrados en ese dispositivo.</li>
+        <li>Si no tienes un contexto con el mismo nombre toca <strong>Importar</strong>. Si ya existe, elige
+          <strong>Sustituir</strong> (el tuyo toma la versión del archivo) o <strong>Conservar los dos</strong> (el del
+          archivo llega con un número detrás del nombre, por ejemplo «ESCUELA 2»: puedes compararlos y luego borrar el
+          que no te sirva).</li>
+      </ol>
+      <p>Un contexto listo nunca se sustituye: el del archivo se añade al lado con un número detrás del nombre, así puedes
+        tener tanto el original como la versión personalizada. Los hábitos registrados no cambian con la importación.
+        Para llevar <strong>todos</strong> los contextos junto con los hábitos usa la <a href="#backup">copia
+        completa</a>; si eliges sin querer un archivo de copia o un antiguo archivo «historial y contextos», PicSpeak te
+        recuerda que lo abras desde <strong>Restaurar…</strong>.</p>
+      <p class="tip">Borrar un contexto no borra el historial de uso del niño.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="aspetto" data-search>
+      <h3>Cambiar el aspecto del tablero</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Aspecto</span></span></p>
+      <ol class="steps">
+        <li>En <strong>Estilos listos</strong> toca el estilo más parecido al que buscas.</li>
+        <li>Si hace falta, cambia los detalles más abajo: cada opción se ve al momento.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/stili-pronti.webp" width="764" height="1784" alt="Los estilos listos: Tarjeta, Tarjeta grande, Hojas, Color pleno, Limpio, Esencial, Alto contraste, Blanco y negro, Noche, Solo palabras." loading="lazy">
+      </figure>
+      <ul>
+        <li><strong>Modo de color</strong> (Tarjeta, Hojas, Color pleno, Borde de color, Neutro) y <strong>color de
+          fondo</strong>.</li>
+        <li><strong>Símbolos</strong>: en color, en blanco y negro o con más contraste; imagen y palabra, solo imagen o
+          solo palabra; palabra arriba o abajo.</li>
+        <li><strong>Texto</strong>: MAYÚSCULAS, minúsculas o como se escriben; tamaño; letra de alta legibilidad.</li>
+        <li><strong>Casillas</strong>: espacio, bordes, esquinas, transparencia (el resaltado al tocar está en <a href="#tocco">Toque</a>).</li>
+        <li><strong>Franja de la frase y recorrido</strong>: franja de la frase arriba o abajo, altura de la franja,
+          botones a la derecha o a la izquierda; <strong>Recorrido arriba</strong> visible u oculto (al ocultarlo
+          desaparecen también el botón INICIO y la flecha para volver atrás); <strong>Espacio alrededor del
+          recorrido</strong> (Estrecho, Normal o Amplio: el espacio blanco encima y debajo de la fila del recorrido, igual
+          por los dos lados; con «Estrecho» queda más sitio para las fichas); <strong>Tamaño del recorrido</strong> (con
+          «Grande» la flecha para volver atrás y el botón INICIO son más altos y más fáciles de tocar). Estas dos opciones
+          se mantienen aunque cambies de estilo listo.</li>
+      </ul>
+      <p>Los gestos «Agitar para empezar de nuevo» y «Lanzar la frase lejos» están en
+        <span class="where"><span>Ajustes</span><span>Toque</span><span>Gestos</span></span>.</p>
+      <p>Cada sección se abre tocando su título, con la flecha <strong>▸</strong>.</p>
+      <p class="tip">Piensa en la persona: a quien se distrae con los colores le va mejor «Blanco y negro» o «Esencial»; a
+        quien ve poco, «Alto contraste»; por la noche, «Noche»; quien lee puede pasar a «Solo palabras». El aspecto puede
+        crecer con la persona.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="voce" data-search>
+      <h3>Elegir la voz</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Voz y frase</span></span></p>
+      <ol class="steps">
+        <li>Elige la <strong>Voz</strong> de la lista («Automática» toma la mejor del dispositivo; solo si el dispositivo
+          no tiene ninguna para ese idioma usa una voz de internet).</li>
+        <li>Ajusta <strong>Velocidad</strong> y <strong>Tono</strong> (el tono hace la voz más aguda o más grave).</li>
+        <li>Toca <strong>▶ Probar la voz</strong>.</li>
+      </ol>
+      <p>PicSpeak usa las voces que ya están en el dispositivo. Si la voz suena metálica, en la misma página encontrarás
+        los pasos para instalar gratis una voz más natural (iPad y iPhone, Mac, Android, Windows). Después de instalarla,
+        cierra y vuelve a abrir PicSpeak y elígela.</p>
+      <p>Las voces marcadas «solo con internet» (por ejemplo las de Google en Chrome u «Online» en Edge) suelen sonar
+        mejor, pero envían el texto que hay que leer al fabricante del navegador. PicSpeak solo las usa si las eliges tú de
+        la lista, o si el dispositivo no tiene ninguna voz para ese idioma: en ese caso la página de la voz lo dice, y
+        conviene instalar una voz del dispositivo con los pasos que se indican allí.</p>
+      <p>La velocidad cambia con todas las voces, el tono no: muchas voces, a menudo justo las más naturales o «solo con
+        internet», lo ignoran. Si al mover el control del tono y tocar <strong>▶ Probar la voz</strong> no notas
+        diferencia, no es una avería: esa voz no lo permite. Deja el tono en 1,00× o elige otra voz.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <!-- ===================== CONDIVIDERE ===================== -->
+    <h2 class="chapter" data-hide-on-search>Compartir e imprimir</h2>
+
+    <section id="modelli" data-search>
+      <h3>Guardar, exportar e importar los tableros</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Tableros</span><span>Mis plantillas</span></span></p>
+      <figure class="shot shot-narrow">
+        <img src="guida/modelli.webp" width="764" height="722" alt="La sección Mis plantillas con los botones Guardar los tableros actuales como plantilla, Exportar los tableros actuales a un archivo e Importar una plantilla desde un archivo." loading="lazy">
+      </figure>
+      <ul>
+        <li><strong>Guardar los tableros actuales como plantilla</strong>: guarda una copia en este dispositivo, para
+          volver a usarla (para otro niño o para empezar de nuevo). Hasta 20 plantillas. Si ya existe una plantilla con el
+          mismo nombre, PicSpeak pregunta si sustituirla o conservar las dos.</li>
+        <li><strong>Una sola carpeta</strong>: se guarda como plantilla desde su ventana de edición, con
+          <strong>Guardar como plantilla</strong> (ver <a href="#cartella-modello">Guardar una carpeta como
+          plantilla</a>).</li>
+        <li><strong>Exportar los tableros actuales a un archivo</strong>: crea un archivo con todos los tableros, las
+          imágenes y las fotos. Lo encuentras en las descargas (en iPad y iPhone en la app Archivos) y puedes enviarlo a
+          casa, al colegio o al terapeuta. Cada tablero listo y cada plantilla también tiene su
+          <strong>Exportar</strong>.</li>
+        <li><strong>Importar una plantilla desde un archivo</strong>: abre un archivo exportado desde PicSpeak; puedes
+          guardarlo entre las plantillas o usarlo enseguida.</li>
+      </ul>
+      <p class="warn">El archivo contiene las fotos personales: compártelo solo con personas de confianza. No contiene el
+        PIN ni los hábitos de uso del niño.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="altre-app" data-search>
+      <h3>Intercambiar tableros con otras apps (.obf, .obz)</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Tableros</span><span>Compartir con otras apps</span></span></p>
+      <p>El Open Board Format es un formato abierto que usan varias apps de comunicación (por ejemplo CoughDrop, Board Builder de
+        Global Symbols, Asterics Grid). Un archivo <strong>.obf</strong>
+        contiene un tablero; un archivo <strong>.obz</strong>, un paquete con varios tableros enlazados y sus
+        imágenes.</p>
+      <p>Si la sección está cerrada, toca su título, con la flecha <strong>▸</strong>, para abrirla.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/open-board.webp" width="764" height="964" alt="La sección Compartir con otras apps con los botones Importar un archivo .obf o .obz, Exportar todos los tableros (.obz) y Exportar este tablero (.obf)." loading="lazy">
+      </figure>
+      <h4>Importar</h4>
+      <ol class="steps">
+        <li>Toca <strong>Importar un archivo .obf o .obz</strong> y elige el archivo.</li>
+        <li>PicSpeak dice cuántos tableros y fichas contiene y si algo no se ha podido traer.</li>
+        <li>Guárdalo entre tus plantillas o úsalo enseguida.</li>
+      </ol>
+      <ul>
+        <li>Posiciones, colores, palabras y frases pronunciadas se quedan como en la otra app; el tipo de palabra se
+          propone solo.</li>
+        <li>Las fichas de órdenes de la otra app (borrar, leer, inicio…) no se importan: PicSpeak ya las tiene.</li>
+        <li>Los tableros con más de 12 columnas se reorganizan en 12 columnas.</li>
+        <li>Las imágenes indicadas solo con una dirección de internet no se descargan (salvo los pictogramas de ARASAAC):
+          esas fichas muestran la palabra y puedes elegir tú un símbolo.</li>
+        <li>El autor y la licencia de cada imagen aparecen en los Créditos. Si una imagen no declara una licencia, PicSpeak
+          te lo dice: comprueba que puedes usarla antes de compartir los tableros.</li>
+      </ul>
+      <h4>Exportar</h4>
+      <ul>
+        <li><strong>Exportar todos los tableros (.obz)</strong>: todos los tableros del niño, con imágenes y carpetas.</li>
+        <li><strong>Exportar este tablero (.obf)</strong>: solo el tablero abierto.</li>
+      </ul>
+      <p>Cada imagen lleva consigo autor y licencia. El tipo de palabra, las fichas bloqueadas y la cuadrícula fija vuelven
+        iguales si abres de nuevo el archivo en PicSpeak.</p>
+      <p class="warn">Los pictogramas de ARASAAC tienen licencia CC BY-NC-SA: los archivos se pueden compartir pero no usar
+        con fines comerciales. Contienen también las fotos personales: compártelos solo con personas de confianza.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="stampa" data-search>
+      <h3>Imprimir o guardar como PDF</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>Tableros</span><span>Imprimir</span></span></p>
+      <p>Un tablero de papel es útil cuando la tableta se ha quedado sin batería, en la playa, en la piscina o en el
+        colegio.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/stampa.webp" width="764" height="1080" alt="La sección Imprimir con las opciones Este tablero o Todos los tableros, el tamaño de las fichas (Ajustar, 3, 4 o 5 cm) y el botón Imprimir o guardar como PDF." loading="lazy">
+      </figure>
+      <ol class="steps">
+        <li>Elige <strong>Este tablero</strong> (el abierto) o <strong>Todos los tableros</strong> (uno por hoja,
+          empezando por Inicio).</li>
+        <li>Elige el <strong>tamaño de las fichas</strong>: «Ajustar» llena la hoja; 3, 4 o 5 cm dan fichas de tamaño
+          exacto, útiles también para recortar una rejilla (keyguard).</li>
+        <li>Toca <strong>Imprimir o guardar como PDF</strong>: se abre la ventana de impresión del navegador.</li>
+        <li>Para el PDF elige «Guardar como PDF» como impresora; en iPad y iPhone toca el botón de compartir en la vista
+          previa y guarda en la app Archivos.</li>
+      </ol>
+      <p>Las fichas mantienen posición y colores; las ocultas no se imprimen. Al pie de cada hoja está el crédito de los
+        pictogramas, como pide la licencia.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <!-- ===================== DISPOSITIVO, SICUREZZA, DATI ===================== -->
+    <h2 class="chapter" data-hide-on-search>Dispositivo, seguridad y datos</h2>
+
+    <section id="installare" data-search>
+      <h3>Instalar como app y usarla sin internet</h3>
+      <p class="where-line"><span class="where"><span>Ajustes</span><span>General</span><span>Instalar PicSpeak como una app</span></span></p>
+      <p>Instalado como app, PicSpeak tiene su icono en la pantalla de inicio (o en el escritorio), se abre a pantalla
+        completa sin las barras del navegador y funciona también sin conexión. No se descarga nada de una tienda de apps:
+        es gratis y no hace falta una cuenta. En esa opción de los ajustes, y en la tarjeta «Primeros pasos», PicSpeak ya
+        muestra las instrucciones de tu dispositivo; aquí están todas.</p>
+      <p class="tip"><strong>Instálalo enseguida, antes de preparar los tableros.</strong> En iPad y iPhone la app añadida
+        a la pantalla de inicio tiene sus propios datos, separados de los de Safari: los tableros preparados en Safari no
+        se ven en la app. Si ya los has preparado, haz una <a href="#backup">copia en archivo</a> en Safari y restáurala
+        en la app instalada. En Android y en el ordenador, en cambio, la app y el navegador usan los mismos datos.</p>
+      <figure class="shot shot-dialog">
+        <img src="guida/installa-app.webp" width="1040" height="1404" alt="La tarjeta «Instalar PicSpeak como una app» de Primeros pasos, en el paso 2 de 7, con las instrucciones para iPad: botón Compartir, Añadir a pantalla de inicio, Añadir." loading="lazy">
+      </figure>
+      <h4>iPad y iPhone (Safari)</h4>
+      <ol class="steps">
+        <li>Abre PicSpeak en <strong>Safari</strong>.</li>
+        <li>Toca el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba). Si no lo ves, toca primero
+          <strong>…</strong> junto a la dirección.</li>
+        <li>Baja y elige <strong>Añadir a pantalla de inicio</strong>, luego toca <strong>Añadir</strong>.</li>
+        <li>A partir de ese momento abre PicSpeak siempre desde el icono de la pantalla de inicio.</li>
+      </ol>
+      <h4>Android (Chrome)</h4>
+      <ol class="steps">
+        <li>Abre PicSpeak en <strong>Chrome</strong>.</li>
+        <li>Toca <strong>Instalar PicSpeak</strong> en Ajustes › General, si está, o el menú <strong>⋮</strong> arriba a
+          la derecha y elige <strong>Instalar aplicación</strong> (o <strong>Añadir a pantalla de inicio</strong>).</li>
+        <li>Confirma con <strong>Instalar</strong>: el icono aparece entre las aplicaciones y en la pantalla de inicio.</li>
+      </ol>
+      <h4>Ordenador Windows o Mac (Chrome o Edge)</h4>
+      <ol class="steps">
+        <li>Pulsa <strong>Instalar PicSpeak</strong> en Ajustes › General, si está, o el icono de instalación a la derecha
+          de la barra de direcciones.</li>
+        <li>Si no lo ves, abre el menú del navegador (⋮ o …) y elige «Instalar PicSpeak», o «Enviar, guardar y compartir →
+          Instalar página como aplicación» o «Aplicaciones → Instalar este sitio como una aplicación».</li>
+        <li>PicSpeak se abre en su propia ventana y aparece entre los programas (menú Inicio, Launchpad o Dock).</li>
+      </ol>
+      <h4>Mac (Safari)</h4>
+      <ol class="steps">
+        <li>En el menú <strong>Archivo</strong> de Safari elige <strong>Añadir al Dock</strong>, luego <strong>Añadir</strong>.</li>
+      </ol>
+      <p class="tip">Firefox no permite instalar apps web: abre la dirección de PicSpeak con Chrome, Edge o Safari, o
+        añádela a favoritos. Para quitar la app se hace como con cualquier otra app del dispositivo; antes haz una copia,
+        porque los datos de la app pueden perderse junto con el icono.</p>
+      <p>Instalado como app, PicSpeak consigue más fácilmente del navegador la
+        <a href="#conservazione">conservación de los datos</a>.</p>
+      <h4>Internet y uso de datos</h4>
+      <p>PicSpeak siempre funciona sin internet con los símbolos ya guardados. Internet solo hace falta para buscar
+        símbolos nuevos y para las actualizaciones (pocos KB). En <span class="where"><span>Ajustes</span><span>General</span><span>Búsqueda de símbolos nuevos en internet</span></span>
+        elige <em>Activada</em>, <em>Solo con wifi</em> o <em>Desactivada</em>. Con «Solo con wifi», en iPad, iPhone y
+        ordenador PicSpeak pide confirmación antes de usar internet.</p>
+      <h4 id="lingua">Idioma</h4>
+      <p>En <span class="where"><span>Ajustes</span><span>General</span><span>Idioma</span></span> se elige entre
+        <strong>Italiano</strong>, <strong>English</strong> y <strong>Español</strong>. El idioma vale para los menús, para
+        la voz (PicSpeak busca una voz del dispositivo en ese idioma) y para todo lo que se añade desde ese momento:
+        tableros listos, combinaciones de base y contextos listos de la predicción, búsqueda de símbolos.</p>
+      <ul>
+        <li>Las fichas y los tableros ya hechos <strong>se quedan como están</strong>: PicSpeak no traduce el trabajo ya
+          preparado. Para tener los tableros en el idioma nuevo, elige de nuevo un tablero listo en
+          <span class="where"><span>Ajustes</span><span>Tableros</span><span>Tableros listos</span></span>.</li>
+        <li>Antes de pasar al español comprueba que el dispositivo tiene una voz en español: en
+          <span class="where"><span>Ajustes</span><span>Voz y frase</span></span> toca <strong>▶ Probar la voz</strong>.
+          Si no la hay, la misma página explica cómo instalarla gratis.</li>
+        <li>Las palabras en español de los tableros listos son las de España (por ejemplo «zumo», «coche», «plátano»): se
+          pueden cambiar ficha por ficha, como siempre.</li>
+        <li>Esta guía está en italiano, inglés y español: se abre en el idioma elegido para PicSpeak, y los enlaces de
+          arriba de la página llevan a los otros idiomas.</li>
+      </ul>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="accesso-guidato" data-search>
+      <h3>Mantener PicSpeak siempre abierto y a pantalla completa</h3>
+      <p>Todo está en <span class="where"><span>Ajustes</span><span>Seguridad</span><span>App siempre abierta, visible y a pantalla completa</span></span>.
+        Allí PicSpeak reconoce el dispositivo y muestra primero, ya abiertas, las instrucciones adecuadas; las de los
+        demás sistemas se abren tocando su nombre.</p>
+      <h4>Las dos opciones de PicSpeak</h4>
+      <ul>
+        <li><strong>Mantener la pantalla encendida</strong>: mientras PicSpeak está abierto y en primer plano, la pantalla
+          no se apaga sola. Gasta más batería, así que conviene tener el dispositivo cargando. Si el ahorro de energía lo
+          impide, se vuelve a activar con el toque siguiente.</li>
+        <li><strong>Pantalla completa</strong>: oculta las barras del navegador y del sistema. Si se sale (tecla Esc o un
+          gesto del sistema), PicSpeak vuelve a pantalla completa con el toque siguiente; mientras los ajustes están
+          abiertos no la fuerza.</li>
+      </ul>
+      <p class="tip">Algunos navegadores no permiten una de las dos opciones (por ejemplo la pantalla completa en iPhone):
+        en ese caso debajo de la opción aparece una frase que lo explica, y valen los ajustes del dispositivo que se
+        describen más abajo. Instalar PicSpeak como app (ver más arriba) ya quita la barra de direcciones.</p>
+      <h4>iPad y iPhone: Acceso guiado</h4>
+      <p>Impide salir de PicSpeak sin un código.</p>
+      <ol class="steps">
+        <li>Añade PicSpeak a la pantalla de inicio y ábrelo desde allí.</li>
+        <li>Abre Ajustes → Accesibilidad → <strong>Acceso guiado</strong> y actívalo.</li>
+        <li>En «Ajustes de código» elige un código (puede ser distinto del PIN de PicSpeak).</li>
+        <li>En «Bloqueo automático de pantalla» elige «Nunca», así la pantalla se queda encendida durante el Acceso
+          guiado.</li>
+        <li>Abre PicSpeak y pulsa tres veces el botón lateral (iPhone), el botón superior (iPad) o el botón de inicio.</li>
+        <li>En «Opciones» puedes desactivar los botones de volumen, luego toca «Iniciar».</li>
+        <li>Para salir, vuelve a pulsar tres veces, introduce el código y toca «Finalizar».</li>
+      </ol>
+      <h4>Android: Fijar aplicación</h4>
+      <ol class="steps">
+        <li>Instala PicSpeak y ábrelo desde su icono.</li>
+        <li>Abre Ajustes de Android → Seguridad (o «Seguridad y privacidad») → Avanzado u «Otros ajustes» →
+          <strong>Fijar aplicación</strong> y actívalo, junto con pedir el PIN para dejar de fijar.</li>
+        <li>Abre PicSpeak y luego la pantalla de aplicaciones recientes: desliza desde abajo hasta la mitad de la pantalla
+          y mantén, o toca el botón ▢.</li>
+        <li>Toca el icono de PicSpeak arriba y elige «Fijar».</li>
+        <li>Para salir, desliza hacia arriba y mantén (con botones: Atrás y ▢ a la vez), luego introduce el PIN del
+          teléfono.</li>
+      </ol>
+      <p class="tip">Los nombres de los menús cambian un poco según la marca: si no encuentras la opción, escribe «fijar»
+        en la búsqueda de Ajustes.</p>
+      <h4>Windows y Mac: app a pantalla completa</h4>
+      <ol class="steps">
+        <li>Instala PicSpeak como app y ábrelo desde su icono.</li>
+        <li>Activa «Pantalla completa» y «Mantener la pantalla encendida» en PicSpeak (en Windows también la tecla F11
+          activa la pantalla completa; en el Mac, el botón verde arriba a la izquierda de la ventana).</li>
+        <li>Para que la pantalla no se apague nunca: en Windows, Configuración → Sistema → Energía (o «Energía y
+          batería») y elige «Nunca» para apagar la pantalla; en el Mac, menú Apple → Ajustes del Sistema → Pantalla
+          bloqueada y elige «Nunca» en las opciones que apagan la pantalla por inactividad.</li>
+        <li>Para salir de la pantalla completa pulsa Esc.</li>
+      </ol>
+      <p class="tip">Windows tiene también un modo quiosco («Acceso asignado», solo en las ediciones Pro, Enterprise y
+        Education), pero en ese modo Microsoft Edge borra los datos cada vez que se sale y los tableros del niño se
+        perderían: por eso no lo recomendamos con PicSpeak. El Mac no tiene una función para bloquear una sola app: si
+        hace falta un bloqueo de verdad, la opción más segura es un iPad con Acceso guiado.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="dati" data-search>
+      <h3>Saber dónde se quedan los datos</h3>
+      <p>Las fichas, las fotos y los ajustes de todos los perfiles se quedan <strong>solo en este dispositivo</strong>, en
+        el navegador. No hay cuentas y ningún dato de la persona se envía por internet: cuando buscas un símbolo solo sale
+        la palabra buscada. La única excepción la decides tú: si conectas la <a href="#backup-online">copia en
+        internet</a>, una copia va a <strong>tu</strong> Dropbox, y solo allí.</p>
+      <p>PicSpeak <strong>no usa cookies</strong> y no tiene estadísticas ni publicidad: por eso no aparece ninguna
+        petición de consentimiento. Las voces marcadas «solo con internet» envían el texto que hay que leer al fabricante
+        del navegador: PicSpeak solo las usa si las eliges tú o si el dispositivo no tiene voces para el idioma (ver
+        <a href="#voce">Elegir la voz</a>). Todos los detalles están en la página de privacidad (Ajustes › Copia en
+        internet › Privacidad › Leer).</p>
+      <h4 id="conservazione">Conservación de los datos</h4>
+      <p>Cuando falta espacio en el dispositivo, el navegador puede borrar por su cuenta los datos de los sitios web. Por
+        eso PicSpeak pide <strong>siempre</strong> al navegador que conserve sus datos. Es una opción fija, para la máxima
+        seguridad: no se desactiva. En Firefox puede aparecer una pregunta del navegador, que hay que aceptar.</p>
+      <p><strong>Instalar PicSpeak como app</strong> (o añadirlo a la pantalla de inicio, que es lo mismo; ver
+        <a href="#installare">Instalar como app</a>) ayuda a que el navegador conceda la conservación de los datos.</p>
+      <p>Para ver si el navegador la ha concedido abre
+        <span class="where"><span>Ajustes</span><span>Seguridad</span><span>Conservar los datos</span></span>:</p>
+      <ul>
+        <li><strong>Protegidos</strong>: el navegador no borra los datos por su cuenta.</li>
+        <li><strong>Todavía no protegidos</strong>: por ahora el navegador no lo ha concedido. Instala PicSpeak como app,
+          si todavía no lo has hecho; PicSpeak lo vuelve a pedir solo una vez por semana.</li>
+        <li><strong>Este navegador no permite pedirlo</strong>: todo funciona igual, pero sin esta protección de
+          más.</li>
+      </ul>
+      <p class="warn">La conservación no protege de un borrado hecho a mano: borrar los datos de navegación del navegador
+        para este sitio borra también las fichas personalizadas. Guarda de vez en cuando una copia completa (ver
+        <a href="#backup">Hacer una copia y restaurarla</a>) y guárdala en un lugar seguro.</p>
+      <h4 id="non-salva">Si aparece «PicSpeak no puede guardar en este dispositivo»</h4>
+      <p>Pasa pocas veces: por ejemplo cuando el ordenador se despierta después de muchas horas, con el disco casi lleno o
+        en la navegación privada. Normalmente no hay que hacer nada: PicSpeak vuelve a intentarlo solo y, en cuanto el
+        navegador vuelve a responder, guarda los cambios hechos mientras tanto y el aviso desaparece. Solo los guarda si
+        está seguro de que coinciden con el trabajo más reciente; si no, conserva el trabajo ya guardado, sin mezclar
+        versiones distintas.</p>
+      <p>Mientras está el aviso, visible solo con los ajustes abiertos (el niño no lo ve), la copia, la restauración, la
+        copia en internet y la copia en la carpeta se quedan en pausa, así la última copia buena no se toca. Si hace
+        falta, PicSpeak se recarga solo en un momento en que el niño no lo está usando. Si el problema ya existe al abrir,
+        PicSpeak no sabe si se ha elegido un PIN: por seguridad los ajustes no se abren hasta que todo vuelva a la
+        normalidad.</p>
+      <p>Solo si el aviso se queda mucho tiempo:</p>
+      <ol class="steps">
+        <li>cierra PicSpeak del todo y vuelve a abrirlo (los últimos cambios podrían perderse, el trabajo guardado no);</li>
+        <li>comprueba que no estás en navegación privada y que hay espacio libre en el dispositivo.</li>
+      </ol>
+      <p>Si un día los tableros parecen haber desaparecido:</p>
+      <ul>
+        <li>abre PicSpeak desde la <strong>misma dirección</strong> y con el <strong>mismo navegador</strong> de siempre:
+          cada navegador, y cada dirección distinta, tiene sus propios datos;</li>
+        <li>mira en <span class="where"><span>Ajustes</span><span>Perfiles</span></span> si hay otro perfil con tu
+          trabajo;</li>
+        <li>comprueba que el navegador no esté configurado para borrar los datos de los sitios al cerrarse, y que no haya
+          un programa de limpieza que lo haga;</li>
+        <li>no uses «Borrar todo»: restaura la última copia (ver
+          <a href="#backup">Hacer una copia y restaurarla</a>).</li>
+      </ul>
+      <h4 id="riparte-da-capo">Si PicSpeak empieza de cero cada vez que se abre</h4>
+      <p>Si cada vez que abres PicSpeak encuentras los tableros de prueba, sin tu perfil, casi siempre es el navegador el
+        que borra los datos de los sitios al cerrarlo. Lo hace por una opción del navegador o por un programa de limpieza
+        (por ejemplo la «limpieza del navegador» de algunos antivirus). PicSpeak no puede impedirlo, pero se da cuenta: con
+        la app instalada en ordenador o Android, arriba de los ajustes aparece el aviso «PicSpeak se ha abierto sin tus
+        datos guardados», con los botones <strong>Cómo evitarlo</strong> (lleva aquí) y <strong>Cargar una
+        copia</strong>.</p>
+      <p>Para evitarlo no hace falta desactivar la limpieza: basta con añadir PicSpeak a las excepciones, así el navegador
+        sigue borrando los datos de los demás sitios pero no los de PicSpeak. El mismo consejo, en breve, está también en
+        <span class="where"><span>Ajustes</span><span>Seguridad</span></span>, debajo de «Conservar los datos».</p>
+      <ul>
+        <li><strong>Edge:</strong> escribe <strong>edge://settings/clearBrowsingDataOnClose</strong> en la barra de
+          direcciones (o <span class="where"><span>Configuración</span><span>Privacidad, búsqueda y servicios</span><span>Elegir
+          qué borrar cada vez que cierres el explorador</span></span>). Abre la opción «Cookies y otros datos del sitio» y,
+          junto a «No borrar», toca «Agregar» y escribe <strong>mcdepltestenv.github.io</strong>. La excepción está en
+          «Cookies» aunque PicSpeak no use cookies: para Edge esa opción incluye todos los datos que un sitio guarda en el
+          dispositivo, también los tableros de PicSpeak.</li>
+        <li><strong>Chrome:</strong> escribe <strong>chrome://settings/content/siteData</strong> en la barra de
+          direcciones (o <span class="where"><span>Configuración</span><span>Privacidad y seguridad</span><span>Configuración
+          de sitios</span><span>Datos del sitio en el dispositivo</span></span>). En la lista de los sitios que siempre
+          pueden guardar datos, es decir, cuyos datos no se borran al cerrar, toca «Añadir» y escribe
+          <strong>mcdepltestenv.github.io</strong>.</li>
+        <li><strong>Programas de limpieza:</strong> quita el navegador de la limpieza automática, o al menos los datos de
+          los sitios.</li>
+      </ul>
+      <p>Luego carga la última copia (ver <a href="#backup">Hacer una copia y restaurarla</a>): a partir de ese momento
+        PicSpeak lo recuerda todo también después de cerrarlo.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="backup" data-search>
+      <h3>Hacer una copia y restaurarla</h3>
+      <p>La copia es un único archivo <strong>.picspeak</strong> con todo el trabajo hecho: tableros con imágenes y fotos,
+        hábitos de uso y contextos, plantillas guardadas, aspecto y ajustes. Sirve para no perder nada y para pasar a otro
+        dispositivo. El <strong>PIN nunca entra</strong> en el archivo. Con el <a href="#pin-privacy">PIN de
+        privacidad</a> esta página solo se abre después de introducirlo, porque la copia contiene los hábitos del
+        niño.</p>
+      <h4>Guardar una copia</h4>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a> y abre
+          <span class="where"><span>Ajustes</span><span>Copia y restauración</span></span>.</li>
+        <li>En <strong>Copia local</strong> toca <strong>Guardar copia…</strong>.</li>
+        <li>Escribe el <strong>nombre del perfil</strong>: mejor un apodo o las iniciales que nombre y apellidos. Aparece
+          en el nombre del archivo, junto con la fecha y la hora (por ejemplo
+          <code>PicSpeak-Luca-2026-11-23-2130.picspeak</code>), así se ve enseguida de quién es la copia y cuándo se
+          hizo.</li>
+        <li>Si quieres, escribe una <strong>contraseña</strong> (al menos 4 caracteres, mejor 8 o más) y repítela. Es
+          opcional: si dejas vacíos los dos campos, la copia se guarda sin contraseña. Incluso con contraseña se pueden
+          leer el nombre del perfil y la fecha, que sirven para reconocer el archivo.</li>
+        <li>Toca <strong>Guardar copia</strong>. El archivo va a la carpeta Descargas; en iPad y iPhone se elige dónde
+          guardarlo en la app Archivos.</li>
+      </ol>
+      <p>Cuando el archivo está listo, debajo del botón aparece en verde «Copia preparada a las…» con la hora. Si algo va
+        mal, el texto es rojo y dice el motivo. Mientras trabaja, el botón se pone gris y pone «Guardando…», así no se
+        toca dos veces sin querer. Lo mismo pasa con <strong>Guardar ahora</strong> de la carpeta y con
+        <strong>Actualizar ahora</strong> y <strong>Guardar una copia</strong> de Dropbox.</p>
+      <p>Antes de entregar el archivo, PicSpeak lo vuelve a abrir solo, como haría una restauración, y comprueba que estén
+        todos los tableros, todas las plantillas y todas las imágenes. Si algo no cuadra, vuelve a hacer la copia desde el
+        principio; solo si tampoco así lo consigue aparece un aviso y el archivo no se guarda.</p>
+      <p>Debajo del botón aparece la fecha de la última copia guardada desde este dispositivo para el perfil en uso. El
+        nombre del perfil también se puede cambiar con <strong>Cambiar…</strong>, junto a «Nombre del perfil».</p>
+      <h4 id="promemoria-backup">Recordatorio de la copia</h4>
+      <p>Si el perfil no tiene la <a href="#backup-online">copia en internet</a> conectada en este dispositivo, PicSpeak
+        recuerda que guardes una copia (también la <a href="#backup-cartella">copia en una carpeta</a>, cuando funciona,
+        hace que no haga falta): la primera vez tras una semana de uso, y luego cuando la última copia tiene más de un
+        mes. El recordatorio solo lo ve el adulto, nunca el niño: un punto naranja en el botón
+        <strong>Ajustes</strong> y un recuadro arriba de los ajustes con <strong>Guardar una copia</strong> y <strong>Más
+        tarde</strong>. «Más tarde» lo aplaza una semana; después de una copia desaparece solo.</p>
+      <h4 id="backup-fermo">Cuando una copia automática se detiene</h4>
+      <p>Si la <a href="#backup-cartella">copia en la carpeta</a> lleva más de un día detenida (el navegador vuelve a pedir
+        permiso, o la carpeta ya no se encuentra), o la <a href="#backup-online">copia en Dropbox</a> hay que volver a
+        conectarla, está llena o lleva más de un día fallando, aparece un <strong>punto naranja</strong> en la rueda
+        dentada de los ajustes. Al entrar, el punto está también junto a <strong>Copia y restauración</strong> y luego en
+        el título de la sección que hay que arreglar, que se abre sola: basta con seguir los puntos. Una vez resuelto el
+        problema, desaparecen solos. El niño nunca los ve. Los problemas breves, como la red que falta unas horas, se
+        resuelven solos y no hacen aparecer nada.</p>
+      <p class="warn">El archivo contiene fotos y hábitos del niño: guárdalo con cuidado. Si pones una contraseña y la
+        olvidas, la copia ya no se puede abrir: nadie puede recuperarla.</p>
+      <h4>Restaurar una copia</h4>
+      <ol class="steps">
+        <li>En <strong>Restaurar</strong> toca <strong>Restaurar…</strong>. Si has conectado Dropbox, elige
+          <strong>Un archivo del dispositivo</strong>; luego elige el archivo .picspeak.</li>
+        <li>Si la copia tiene contraseña, escríbela.</li>
+        <li>PicSpeak muestra de quién es la copia, cuándo y desde qué dispositivo se guardó, con qué
+          <a href="#novita">versión de PicSpeak</a> (por ejemplo «Creada con PicSpeak v1.0»; en las copias más antiguas no
+          aparece) y qué contiene, y pregunta dónde restaurarla:
+          <ul>
+            <li><strong>En un perfil nuevo</strong>: se crea un perfil con el nombre de la copia y todo su contenido; el
+              perfil en uso se queda como está y lo encuentras en <a href="#profili">Perfiles</a>. Es la opción resaltada
+              cuando la copia es de otra persona. Si ya hay un perfil con ese nombre, el nuevo lleva un número, por ejemplo
+              «Luca (2)».</li>
+            <li><strong>En el perfil en uso</strong>: la copia ocupa el lugar del perfil en uso. Es la opción resaltada
+              cuando la copia tiene el mismo nombre que el perfil en uso.</li>
+          </ul>
+        </li>
+        <li>En el perfil en uso elige luego <strong>Restaurar todo</strong> o <strong>Elegir qué restaurar</strong>.</li>
+      </ol>
+      <p><strong>Restaurar todo</strong> sustituye todo lo que hay por el contenido de la copia. Antes de confirmar puedes
+        tocar <strong>Primero guardar una copia del estado actual</strong>. El PIN sigue siendo el del dispositivo.</p>
+      <p>Con <strong>Elegir qué restaurar</strong> decides parte por parte; las que se quedan en «No» no cambian:</p>
+      <ul>
+        <li><strong>Tableros</strong>: <em>Sustituir</em> (los tableros actuales se pueden recuperar desde
+          <span class="where"><span>Tableros</span><span>Recuperación</span><span>Restaurar los tableros anteriores</span></span>) o
+          <em>Añadir</em> (los tableros de la copia entran como una carpeta en Inicio, con el nombre del perfil y la
+          fecha).</li>
+        <li><strong>Hábitos de uso y contextos</strong>: <em>Unir</em> (los contextos con el mismo nombre se actualizan; los
+          recuentos se suman solo si la copia es de otro perfil: si es del mismo perfil, por ejemplo la copia en la carpeta
+          o en Dropbox, los toques que ya están no se cuentan dos veces y las estadísticas siguen siendo correctas) o
+          <em>Sustituir</em>.</li>
+        <li><strong>Plantillas guardadas</strong>: se añaden a las que ya hay.</li>
+        <li><strong>Aspecto</strong> y <strong>Otros ajustes</strong>: ocupan el lugar de los actuales.</li>
+      </ul>
+      <p>La restauración no se bloquea nunca: si el archivo está dañado (por ejemplo durante una copia), PicSpeak recupera
+        todo lo que puede y al final dice qué faltaba. Las fichas con una imagen dañada muestran la palabra y la imagen se
+        vuelve a poner desde la edición de la ficha.</p>
+      <p>Al final PicSpeak se reinicia. Se quedan fuera de la copia la opción sobre el uso de internet, que sigue siendo la
+        del dispositivo, y los paquetes de símbolos descargados (Mulberry, OpenMoji): si hacen falta, un aviso recuerda que
+        hay que volver a descargarlos desde <span class="where"><span>Ajustes</span><span>Símbolos</span></span>. También
+        los emojis Twemoji y las imágenes libres de internet (Openverse, Wikimedia Commons), que se buscan en internet, se
+        quedan activados o desactivados como estaban en este dispositivo: si en la copia estaban activados, un aviso lo
+        recuerda y se pueden activar desde la misma página.</p>
+      <h4>Retomar las copias automáticas después de restaurar</h4>
+      <p>La copia recuerda también si el perfil guardaba copias solo en una <a href="#backup-cartella">carpeta</a> o en
+        <a href="#backup-online">Dropbox</a> (junto con <strong>Otros ajustes</strong>). El permiso para escribir en la
+        carpeta, la conexión con Dropbox y la contraseña de las copias, en cambio, nunca están en el archivo: después de
+        restaurar hay que darlos otra vez, y PicSpeak lo recuerda.</p>
+      <ul>
+        <li>En la ventana final de la restauración un aviso dice qué copias automáticas había.</li>
+        <li>Un punto en la rueda dentada lleva a <span class="where"><span>Ajustes</span><span>Copia y restauración</span></span>.
+          Allí, en la sección de la carpeta o de Dropbox, una línea naranja dice dónde guardaba el perfil.</li>
+        <li>Para la carpeta toca <strong>Elegir carpeta…</strong> y elígela de nuevo (si las copias tenían contraseña,
+          vuelve a escribirla). Para Dropbox toca <strong>Conectar Dropbox</strong>, o <strong>Activar para este
+          perfil</strong> si Dropbox ya está conectado para otro perfil. La opción <strong>Manual</strong> o
+          <strong>Automático</strong> vuelve sola como estaba en la copia.</li>
+        <li>En cuanto la copia vuelve a funcionar, la línea desaparece. Si ya no necesitas esa copia toca <strong>Ya no
+          hace falta</strong>.</li>
+      </ul>
+      <p>La pantalla del niño nunca muestra estos avisos.</p>
+      <p>Para una copia en Dropbox, que también puede guardarse sola, mira <a href="#backup-online">Copia en internet con
+        Dropbox</a>.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="backup-cartella" data-search>
+      <h3>Copia en una carpeta (solo ordenador)</h3>
+      <p>En el ordenador PicSpeak puede guardar la copia en una carpeta que elijas tú: una carpeta del ordenador, un
+        pendrive, un disco externo o una carpeta ya sincronizada con un servicio que uses (por ejemplo OneDrive o Google
+        Drive). Es el mismo archivo <strong>.picspeak</strong> de la copia en archivo, con la contraseña opcional. De
+        partida se actualiza solo unos minutos después de cada cambio, al momento cuando sales de los ajustes y cuando se
+        cierra o se oculta la app; si lo prefieres, solo se guarda cuando lo pides tú (ver <a href="#cartella-manuale">Manual
+        o automático</a>). Funciona también junto con la <a href="#backup-online">copia en internet en Dropbox</a>.</p>
+      <p class="warn">Se puede hacer <strong>solo en PC y Mac, con Chrome o Edge</strong>. No se puede en móviles ni en
+        tabletas, ni Android ni iPad o iPhone, ni tampoco con Safari o Firefox: allí la sección lo dice y remite a la copia
+        en internet en Dropbox.</p>
+      <h4>Una copia también en internet, trabajando siempre en local</h4>
+      <p>Si en el ordenador ya tienes instalado el programa de <strong>OneDrive</strong>, <strong>Google Drive</strong>,
+        <strong>iCloud Drive</strong> o <strong>Dropbox</strong>, elige como carpeta de la copia una carpeta que ese programa
+        sincronice (por ejemplo dentro de «OneDrive» o «Google Drive»). PicSpeak solo escribe en el ordenador; luego es el
+        programa del servicio el que sube la copia a internet por su cuenta, como hace con tus otros archivos. Así tienes
+        una copia a salvo aunque el ordenador se estropee, sin conectar ninguna cuenta a PicSpeak. El archivo contiene datos
+        personales del niño: en una carpeta sincronizada la contraseña es todavía más recomendable.</p>
+      <h4>Activarla</h4>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a> y abre
+          <span class="where"><span>Ajustes</span><span>Copia y restauración</span><span>Copia en una carpeta</span></span>.</li>
+        <li>Toca <strong>Elegir carpeta…</strong>. Una ventana recuerda qué hay en el archivo y pide una
+          <strong>contraseña</strong> opcional (al menos 4 caracteres, repetida dos veces), como para la copia en
+          archivo.</li>
+        <li>Elige la carpeta y confirma que PicSpeak puede modificar sus archivos.</li>
+        <li>La primera copia se guarda enseguida. Debajo aparecen la carpeta, el nombre del archivo, la hora de la última
+          copia y si el archivo está protegido con contraseña.</li>
+      </ol>
+      <p class="warn">El archivo contiene <strong>datos personales del niño</strong>: tableros con fotos, hábitos de uso
+        (qué palabras usa, cuándo y dónde) y contextos. Cualquiera que abra la carpeta puede leerlo, también en un servicio
+        de sincronización como OneDrive o Google Drive, si no tiene contraseña. Elige una carpeta solo tuya y, mejor, una
+        contraseña: sirve para restaurar el archivo y, si la olvidas, nadie puede recuperarla. La contraseña no queda
+        escrita en ningún sitio: en el ordenador solo queda una clave que PicSpeak usa para las copias. La contraseña
+        protege los archivos de la carpeta (pendrive, OneDrive, Google Drive…), no el ordenador: quien usa PicSpeak en
+        este ordenador ve igualmente los tableros, como siempre. Con el <a href="#pin-privacy">PIN de privacidad</a> la
+        elección de la carpeta solo se abre después de introducirlo. Para cambiar la contraseña toca
+        <strong>Cambiar…</strong> y elige otra vez la carpeta.</p>
+      <p>En la carpeta PicSpeak solo escribe sus archivos, uno por perfil, con el nombre del perfil:
+        <code>PicSpeak-Luca-automatico-3fa2.picspeak</code>, siempre la última versión, y una copia por día
+        (<code>PicSpeak-Luca-automatico-3fa2-2026-11-28.picspeak</code>), de las que conserva las 7 últimas. Las cuatro
+        letras o cifras finales distinguen dos perfiles con el mismo nombre. Los demás archivos de la carpeta, incluidas
+        las copias guardadas a mano, nunca se tocan. Cada perfil elige su carpeta.</p>
+      <h4 id="cartella-manuale">Manual o automático</h4>
+      <p>En <strong>Actualización</strong> elige cómo se guarda la copia en la carpeta, con las mismas dos opciones de la
+        <a href="#backup-online">copia en internet en Dropbox</a>. Para la carpeta se empieza en
+        <strong>Automático</strong>.</p>
+      <ul>
+        <li><strong>Automático</strong>: la copia se guarda sola, como se describe arriba.</li>
+        <li><strong>Manual</strong>: PicSpeak no escribe en la carpeta hasta que tocas <strong>Guardar ahora</strong>.
+          Si hay cambios todavía sin guardar, la línea de arriba dice «Cambios pendientes de guardar» y el botón se pone
+          azul. El permiso del navegador solo se pide cuando tocas <strong>Guardar ahora</strong>.
+          Si pasas más de un mes sin guardar, vuelve el <a href="#promemoria-backup">recordatorio de la copia</a>.</li>
+      </ul>
+      <p>La opción vale para el perfil en uso en este ordenador, se mantiene aunque cambies de carpeta y entra en la
+        copia. Al volver a <strong>Automático</strong> los cambios pendientes se guardan enseguida.</p>
+      <h4>No tener que dar el permiso cada vez</h4>
+      <p>Para proteger tus archivos, después de cerrar y volver a abrir el navegador, Chrome y Edge pueden pedir otra vez
+        permiso para escribir en la carpeta. PicSpeak nunca lo pide delante del niño: lo pide cuando el adulto entra en los
+        ajustes, o se vuelve a dar con <strong>Permitir</strong> en la sección. Mientras tanto los cambios quedan
+        pendientes de guardar y no se pierden.</p>
+      <ul>
+        <li>Cuando el navegador pida el permiso, elige <strong>Permitir en cada visita</strong>: a partir de ese momento
+          no lo volverá a pedir.</li>
+        <li>Si esa opción no aparece, instala PicSpeak como app (el icono de instalación a la derecha de la barra de
+          direcciones, ver <a href="#installare">instalar PicSpeak</a>), ábrelo desde la app y elige otra vez la carpeta:
+          las apps instaladas conservan el permiso.</li>
+        <li>Si has quitado el permiso en los ajustes del navegador, o has movido o borrado la carpeta, la sección lo dice:
+          toca <strong>Permitir</strong> o <strong>Cambiar…</strong> para elegir otra.</li>
+      </ul>
+      <p><strong>Guardar ahora</strong> guarda al momento, por ejemplo antes de quitar el pendrive: debajo del botón
+        aparece en verde «Guardado a las…» con la hora, o en rojo el motivo si la copia no se ha podido hacer (por ejemplo
+        carpeta no disponible). <strong>Dejar de guardar</strong> detiene las copias de este perfil; los archivos ya
+        guardados se quedan en la carpeta. Para volver a una copia se usa <strong>Restaurar…</strong> y se elige el archivo
+        de la carpeta, como para <a href="#backup">una copia en archivo</a>, escribiendo la contraseña si la hay.</p>
+      <p>Para no ralentizar el uso, cuando solo cambian los toques del niño (los hábitos) el archivo se rehace como mucho
+        una vez por hora, en una pausa del niño, y en cualquier caso al momento cuando se cierra o se oculta la app;
+        después de los cambios del adulto, cada pocos minutos y al momento al salir de los ajustes.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="backup-online" data-search>
+      <h3>Copia en internet con Dropbox</h3>
+      <p>Con la copia en internet PicSpeak guarda una copia de todo en tu Dropbox: tableros con imágenes y fotos, hábitos
+        de uso y contextos, plantillas guardadas, aspecto y ajustes. El PIN nunca entra en la copia. Basta una cuenta de
+        Dropbox, también gratuita.</p>
+      <p>PicSpeak usa <strong>solo su carpeta</strong> <code>Apps/PicSpeak</code> de tu Dropbox: no ve, no modifica y no
+        borra ningún otro archivo. Lo garantiza el propio Dropbox.</p>
+      <p class="tip">Las copias en Dropbox no tienen una contraseña propia: las protege tu cuenta de Dropbox. Usa una
+        contraseña segura y activa la verificación en dos pasos de Dropbox. Las copias ocupan espacio (hasta 10 copias del
+        día, más las copias con nombre): si Dropbox está lleno, PicSpeak lo dice y deja de guardar hasta que liberes
+        espacio.</p>
+      <h4>Conectar Dropbox</h4>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a> y abre
+          <span class="where"><span>Ajustes</span><span>Copia y restauración</span></span>.</li>
+        <li>En <strong>Copia en internet</strong> toca <strong>Conectar Dropbox</strong>. La página de Dropbox se abre en
+          una pestaña nueva.</li>
+        <li>Entra con tu cuenta de Dropbox y toca <strong>Permitir</strong>. Dropbox muestra un código.</li>
+        <li>Copia el código, vuelve a PicSpeak, pégalo en la ventana <strong>Pega el código de Dropbox</strong> y toca
+          <strong>Conectar</strong>. La primera copia empieza enseguida.</li>
+      </ol>
+      <p>La copia en internet vale para el <strong>perfil en uso</strong> y solo en este dispositivo. Si en el mismo
+        dispositivo hay otros perfiles (por ejemplo otros niños), sus copias no van a Dropbox hasta que lo decidas tú: en
+        su perfil toca <strong>Activar para este perfil</strong> y elige la cuenta.</p>
+      <ul>
+        <li>Puedes usar una cuenta ya conectada en este dispositivo (el mismo Dropbox de otro perfil)…</li>
+        <li>…o <strong>Conectar otra cuenta de Dropbox</strong>, por ejemplo la de otra familia en una tableta del colegio.
+          Al conectarla le pones un nombre (por ejemplo «Dropbox familia García») para reconocerla: PicSpeak no pide a
+          Dropbox ni el nombre ni el correo.</li>
+      </ul>
+      <p><strong>Desconectar</strong> apaga la copia en internet solo para ese perfil; si ningún otro perfil usa la misma
+        cuenta, PicSpeak pierde también el acceso a ese Dropbox. En otro dispositivo se conecta de la misma forma.</p>
+      <p>Entre las primeras opciones de la sección está <strong>Privacidad</strong>: con <strong>Leer</strong> se abre la
+        página que explica adónde van las copias en internet, quién puede verlas y cómo protegerlas. La página está en el
+        idioma elegido para PicSpeak (italiano, inglés o español); al final están los enlaces para leerla en los otros
+        idiomas.</p>
+      <h4>Manual o automático</h4>
+      <p>En <strong>Actualización</strong> elige cómo se guarda la copia. Se empieza en <strong>Manual</strong>.</p>
+      <ul>
+        <li><strong>Manual</strong>: PicSpeak no envía ni recibe nada por su cuenta. Toca <strong>Actualizar
+          ahora</strong> cuando quieras guardar los cambios en Dropbox y recibir enseguida los de los demás dispositivos;
+          también <strong>Guardar una copia</strong> guarda una copia con nombre. Debajo del botón un texto verde con la
+          hora confirma que la copia está en Dropbox; si es rojo dice por qué no se ha podido hacer (por ejemplo sin
+          internet). Si te olvidas, la copia en Dropbox se queda atrás: la línea de arriba dice «Cambios pendientes de
+          enviar». Si pasas más de un mes sin actualizar la copia, vuelve el <a href="#promemoria-backup">recordatorio de
+          la copia</a>.</li>
+        <li><strong>Automático</strong>: la copia se guarda sola y, con varios dispositivos, los cambios llegan solos
+          también a los demás.</li>
+      </ul>
+      <p>La opción vale para el perfil en uso en este dispositivo: por ejemplo la tableta de casa en Automático y el móvil
+        en Manual. Con varios dispositivos en Manual, si cambias los tableros en dos de ellos antes de actualizar, es más
+        fácil que PicSpeak te pregunte qué versión conservar.</p>
+      <h4>Cómo se guardan las copias</h4>
+      <ul>
+        <li><strong>Copia al día</strong>: en Automático se guarda sola un par de minutos después de un cambio, y en
+          cualquier caso cada 5 minutos como máximo mientras se usa PicSpeak, y al momento cuando sales del modo adulto.
+          Sin internet los cambios esperan y salen en cuanto vuelve la conexión. Si para internet has elegido
+          <strong>Solo con wifi</strong> y el dispositivo sabe que está con datos móviles (pasa en Android), las copias
+          automáticas esperan a la wifi. En Manual, y también en Automático cuando quieras, la guardas con
+          <strong>Actualizar ahora</strong>.</li>
+        <li><strong>Copias del día</strong>: cada día en que se guarda la copia queda también una copia de ese día. Se
+          conservan las 10 últimas; las más antiguas se borran solas.</li>
+        <li><strong>Copias con nombre</strong>: con <strong>Guardar una copia</strong> haces una copia de todo tal como
+          está ahora, con un nombre si quieres (por ejemplo «antes de las vacaciones»). Se queda en Dropbox hasta que la
+          borres tú (ver <a href="#cancellare-copie-online">Borrar las copias que no sirven</a>).</li>
+        <li>Antes de una restauración o de <strong>Borrar todo</strong> PicSpeak guarda también una copia de seguridad (se
+          conservan las 5 últimas).</li>
+      </ul>
+      <p>Cada perfil tiene sus copias, en una carpeta con el nombre del perfil, por ejemplo <code>Luca B</code>: así en
+        Dropbox reconoces enseguida de qué niño son. Si dos perfiles tienen el mismo nombre, el segundo pasa a ser
+        <code>Luca B (2)</code>. Si cambias el nombre del perfil, la carpeta se renombra sola. El nombre se ve en Dropbox:
+        si lo prefieres, usa solo el nombre y la inicial del apellido (se cambia en <a href="#profili">Perfiles</a>). No
+        renombres ni muevas a mano las carpetas y los archivos que hay dentro de <code>Apps/PicSpeak</code>.</p>
+      <p>Debajo del título ves la fecha de la última copia y si hay cambios pendientes. PicSpeak no pide a Dropbox ni tu
+        nombre ni tu correo.</p>
+      <h4>Volver a una copia</h4>
+      <ol class="steps">
+        <li>En <strong>Restaurar</strong> toca <strong>Restaurar…</strong> y elige <strong>Una copia en Dropbox</strong>.</li>
+        <li>Si en Dropbox hay varios perfiles, elige el que quieres restaurar.</li>
+        <li>Elige la copia. Debajo de cada opción está la fecha y para qué sirve:
+          <ul>
+            <li><strong>La copia más reciente</strong>: todo como estaba en la última copia automática. Es la opción
+              adecuada para recuperarlo todo en un dispositivo nuevo o después de <strong>Borrar todo</strong>. Si
+              restauras el perfil que estás usando, aparece al final como <strong>Copia más reciente (igual que
+              ahora)</strong>, porque es casi igual a lo que ya tienes.</li>
+            <li><strong>Copia «…»</strong>: las copias que has guardado tú, con el nombre que escribiste.</li>
+            <li><strong>Copia del día</strong>: cómo estaba la mañana de ese día, para volver a antes de un cambio
+              equivocado.</li>
+            <li><strong>Copia automática antes de una restauración o un borrado</strong>: para deshacer esa
+              operación.</li>
+          </ul>
+          Elegir todavía no cambia nada: primero ves qué contiene la copia y confirmas.</li>
+        <li>Desde aquí se sigue como en <a href="#backup">Restaurar una copia</a>: en un perfil nuevo o en el que está en
+          uso, todo o parte por parte.</li>
+      </ol>
+      <p>En un dispositivo nuevo, o después de <strong>Borrar todo</strong>, conecta Dropbox y usa <strong>Una copia en
+        Dropbox</strong> como arriba. Luego elige de nuevo la protección de los ajustes.</p>
+      <h4 id="cancellare-copie-online">Borrar las copias que no sirven</h4>
+      <p>Las copias con nombre se quedan hasta que las borres, y también las copias del día y las de seguridad se pueden
+        quitar antes de que se borren solas. Desde la app solo puedes borrar las copias del perfil que estás usando: las de
+        los demás perfiles se pueden restaurar, pero no borrar.</p>
+      <ol class="steps">
+        <li>En <strong>Restaurar</strong> toca <strong>Restaurar…</strong> y elige <strong>Una copia en Dropbox</strong>.</li>
+        <li>Si en Dropbox hay varios perfiles, elige el que está en uso (está marcado «este perfil»).</li>
+        <li>Junto a cada copia que se puede borrar está la <strong>papelera</strong>. Tócala y confirma con
+          <strong>Borrar</strong>. La lista se actualiza y puedes borrar otras, o cerrar.</li>
+      </ol>
+      <p>La copia más reciente no tiene papelera: sirve para mantener al día el perfil y para los demás dispositivos. Para
+        dejar de usar Dropbox está <strong>Desconectar</strong>. Borrar una copia no cambia nada en el dispositivo. Si te
+        has equivocado, la copia se queda un tiempo en la papelera de Dropbox (normalmente 30 días) y desde allí puedes
+        recuperarla.</p>
+      <p><strong>Desde la web o la app de Dropbox</strong> puedes borrar las copias de cualquier perfil:</p>
+      <ol class="steps">
+        <li>Entra en tu Dropbox y abre la carpeta <code>Apps/PicSpeak</code> (en italiano
+          <code>Applicazioni/PicSpeak</code>).</li>
+        <li>Abre la carpeta con el nombre del perfil, por ejemplo <code>Luca B</code>.</li>
+        <li>Borra los archivos que no necesites: <code>foto-…</code> son las copias con nombre, <code>giorno-…</code> las
+          copias del día, <code>prima-…</code> las copias de seguridad. En el nombre está la fecha, por ejemplo
+          <code>foto-2026-11-25-…</code>.</li>
+      </ol>
+      <p class="tip">Si ese perfil todavía está conectado a Dropbox en algún dispositivo, no borres
+        <code>profilo.json</code>, <code>attuale-completo.picspeak</code>, <code>attuale-abitudini.picspeak</code> ni los
+        archivos <code>abitudini-…</code>: sirven para las copias y la sincronización. Un perfil que ya no usas puedes
+        quitarlo entero borrando su carpeta. Los archivos borrados se quedan un tiempo en la papelera de Dropbox
+        (normalmente 30 días).</p>
+      <h4>El mismo perfil en varios dispositivos</h4>
+      <p>Si el niño usa PicSpeak en varios dispositivos (por ejemplo la tableta de casa y la del colegio), puedes hacer que
+        tengan los mismos tableros y que las sugerencias tengan en cuenta las palabras usadas en todos.</p>
+      <ol class="steps">
+        <li>En el primer dispositivo la copia en internet del perfil ya tiene que estar activada.</li>
+        <li>En el otro dispositivo, en <strong>Copia en internet</strong>, toca <strong>Abrir un perfil</strong> (si
+          Dropbox todavía no está conectado, conéctalo: la lista aparece sola).</li>
+        <li>Elige el perfil del niño. Nace un perfil nuevo con todo tal como está en Dropbox: tableros, fotos, contextos y
+          ajustes. El perfil que estabas usando se queda como estaba, y en Dropbox no cambia nada.</li>
+      </ol>
+      <p>La lista solo muestra los perfiles que todavía no están en este dispositivo, con la fecha de la última copia y el
+        dispositivo que la hizo. Con <strong>Desde otra cuenta de Dropbox</strong> puedes abrir también el perfil de un
+        niño guardado en otro Dropbox, por ejemplo el de los padres en la tableta del terapeuta.</p>
+      <p>A partir de ese momento:</p>
+      <ul>
+        <li><strong>Tableros, fotos, contextos y ajustes</strong>: cuando los cambias en un dispositivo, llegan también a
+          los demás (en Manual, después de <strong>Actualizar ahora</strong> en los dos). Para no molestar al niño mientras
+          los usa, solo llegan cuando PicSpeak se abre o vuelve a primer plano, o cuando un adulto sale del modo adulto.
+          En cambio, las opciones de la pantalla (pantalla siempre encendida, pantalla completa) son de cada
+          dispositivo.</li>
+        <li><strong>Palabras usadas</strong>: cada dispositivo solo cuenta las palabras tocadas en él y lee las de los
+          demás. Cada uso cuenta una sola vez: si el niño dice «quiero galleta» 3 veces en casa y 2 en el colegio, los dos
+          dispositivos cuentan 5, por muchas veces que intercambien las copias. También los contextos (por ejemplo
+          «ESCUELA», de lunes a viernes por la mañana) usan las palabras de todos los dispositivos, cada una en el día y la
+          hora en que se usó.</li>
+        <li><strong>Dos versiones distintas</strong>: si los tableros se cambian en dos dispositivos mientras uno de los
+          dos está sin internet, cuando se vuelven a encontrar PicSpeak no elige solo. En cuanto un adulto entra en el
+          modo adulto aparece la ventana <strong>Dos versiones distintas</strong>: elige <strong>Conservar la de este
+          dispositivo</strong> o <strong>Conservar la de Dropbox</strong>. La que no eliges no se pierde: se queda entre
+          las copias como <strong>Copia automática antes de una restauración o un borrado</strong>. Hasta que elijas, la
+          misma pregunta sigue en <strong>Copia en internet</strong> con el botón <strong>Elegir cuál conservar</strong>.
+          Las palabras usadas por el niño se siguen intercambiando.</li>
+        <li>Si borras el perfil de un dispositivo, de ese dispositivo se borran también las palabras de los demás
+          dispositivos que había descargado. En Dropbox las copias se quedan.</li>
+      </ul>
+      <h4>Si un dispositivo se pierde o lo roban</h4>
+      <p>Con el PIN nadie puede cambiar tableros ni ajustes. Pero quien encuentre el dispositivo podría tocar las fichas y
+        cambiar las sugerencias de los demás dispositivos. Para impedirlo:</p>
+      <ol class="steps">
+        <li>En otro dispositivo, en <strong>Copia en internet</strong>, toca <strong>Ver los dispositivos</strong>. Para
+          cada dispositivo ves el nombre (o el tipo, por ejemplo «iPad, Safari») y cuándo envió algo por última vez. Con
+          <strong>Poner un nombre</strong> en «Este dispositivo» puedes llamarlo por ejemplo «Tableta del colegio»: el
+          nombre solo se cambia desde el propio dispositivo.</li>
+        <li>Toca <strong>Excluir</strong> junto al que se ha perdido y confirma. Las palabras usadas en él dejan de contar
+          enseguida, también las que ya habían llegado, y en cuanto se conecta deja de sincronizarse.</li>
+        <li>Para quitarle también la conexión con Dropbox: en la web de Dropbox abre <strong>Configuración</strong> y
+          luego <strong>Aplicaciones conectadas</strong> (dirección <code>dropbox.com/account/connected_apps</code>), y
+          quita <strong>PicSpeak</strong>. Así la conexión se quita a todos los dispositivos: en los demás toca otra vez
+          <strong>Conectar Dropbox</strong> (las copias en Dropbox se quedan).</li>
+        <li>Si alguien ha cambiado los tableros (solo con el PIN), vuelve a una <strong>Copia del día</strong> anterior con
+          <strong>Restaurar…</strong> → <strong>Una copia en Dropbox</strong>.</li>
+      </ol>
+      <p>El perfil del dispositivo excluido se queda como estaba. Si lo recuperas, en ese dispositivo toca <strong>Abrir un
+        perfil</strong> y vuelve a abrir el perfil del niño; el antiguo se puede borrar desde <strong>Perfiles</strong>.</p>
+      <h4>Un dispositivo nuevo</h4>
+      <p>En el dispositivo nuevo conecta el mismo Dropbox. Si allí ya hay perfiles, PicSpeak pregunta enseguida si quieres
+        continuar con uno de ellos: la lista muestra el nombre, la fecha de la última copia y el dispositivo que la hizo.
+        Elige el perfil del niño: tableros, fotos, contextos y ajustes llegan de Dropbox, y a partir de ahí el dispositivo
+        nuevo se sincroniza con los demás. En Dropbox no se sustituye nada. Para un niño distinto elige en cambio
+        <strong>No, guardar como perfil nuevo</strong>. Otros niños se añaden luego con <strong>Abrir un
+        perfil</strong>.</p>
+      <h4>Desconectar</h4>
+      <p>Con <strong>Desconectar</strong> PicSpeak deja de guardar y pierde el acceso a Dropbox. Las copias ya guardadas se
+        quedan en tu Dropbox. Si Dropbox pide volver a conectar (por ejemplo después de quitar el permiso desde la web de
+        Dropbox), toca <strong>Volver a conectar</strong> y repite los pasos de conexión.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="ripristino" data-search>
+      <h3>Reiniciar la app</h3>
+      <p>En la sección <strong>Reiniciar la app</strong> de
+        <span class="where"><span>Ajustes</span><span>Copia y restauración</span></span> hay dos órdenes. Para recuperar
+        una copia se usa en cambio <a href="#backup">Restaurar</a>.</p>
+      <h4>Volver a los ajustes iniciales</h4>
+      <p>Si has probado muchos ajustes y quieres empezar de nuevo:</p>
+      <ol class="steps">
+        <li><a href="#pin">Abre los ajustes</a>.</li>
+        <li>Abre <span class="where"><span>Ajustes</span><span>Copia y restauración</span></span>.</li>
+        <li>En <strong>Reiniciar la app</strong> toca <strong>Ajustes iniciales…</strong> junto a «Volver a los ajustes
+          iniciales» y confirma.</li>
+      </ol>
+      <p>Vuelven a como estaban la primera vez el aspecto, los colores, el fondo, el tamaño de las fichas, la voz, el
+        idioma, las opciones de «Toque» y de la frase, la predicción, la impresión, las fuentes de símbolos, la pantalla
+        siempre encendida y la pantalla completa. <strong>Se quedan como están</strong> los tableros, las imágenes y las
+        fotos, los hábitos de uso, las plantillas guardadas, la opción sobre el uso de internet y el PIN. PicSpeak se
+        reinicia y vuelve al modo de comunicación.</p>
+      <h4>Borrar todo y empezar de cero</h4>
+      <p>Para dar el dispositivo a otra persona o empezar de verdad desde el principio, en la misma sección está
+        <strong>Borrar todo…</strong>. Borra de este dispositivo tableros, imágenes y fotos, hábitos de uso, plantillas,
+        símbolos descargados, ajustes y PIN; PicSpeak empieza de nuevo como la primera vez, solo con la pulsación larga de
+        3 segundos.</p>
+      <ol class="steps">
+        <li>El primer aviso recuerda que después todo solo se podrá recuperar desde una copia. Si todavía no la has hecho
+          toca <strong>Primero guardar una copia</strong> (ver <a href="#backup">Hacer una copia</a>).</li>
+        <li>Toca <strong>Continuar</strong>, escribe el PIN actual y la palabra <strong>BORRAR</strong>, luego
+          <strong>Borrar todo</strong>.</li>
+      </ol>
+      <p class="warn">El borrado no se puede deshacer.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="crediti" data-search>
+      <h3>Encontrar créditos y licencias</h3>
+      <p>En el menú de los tres puntos elige <strong>Créditos</strong> (no hace falta el PIN); los mismos textos están en
+        <span class="where"><span>Ajustes</span><span>General</span><span>Créditos y licencias</span></span>. Encontrarás
+        los autores de los símbolos usados, las licencias y la información sobre la privacidad. Una colección o un servicio
+        solo aparece si lo has activado o si ya usas sus imágenes: con las fuentes desactivadas la lista es corta.</p>
+      <p>Si usas los pictogramas de ARASAAC también fuera de PicSpeak (por ejemplo impresos), incluye esta frase:</p>
+      <blockquote>Autor pictogramas: Sergio Palao. Origen: ARASAAC (http://www.arasaac.org). Licencia: CC (BY-NC-SA).
+        Propiedad: Gobierno de Aragón (España).</blockquote>
+      <p>Para las imágenes libres de internet (Openverse, Wikimedia Commons) los Créditos indican, para cada una, la
+        palabra, el autor, la licencia y la dirección de la página original: inclúyelos si usas esas imágenes fuera de
+        PicSpeak.</p>
+      <p>PicSpeak es gratuito y no comercial, y siempre será gratuito; su código tiene licencia GNU AGPL-3.0.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <!-- ===================== AIUTO ===================== -->
+    <h2 class="chapter" data-hide-on-search>Ayuda</h2>
+
+    <section id="novita" data-search>
+      <h3>Versión y novedades</h3>
+      <p>Cada versión de PicSpeak tiene un número con dos partes separadas por un punto, por ejemplo
+        <strong>v1.0</strong>. El primer número sube con los cambios importantes y el segundo con las mejoras más
+        pequeñas, que no cambian la forma de usar PicSpeak.</p>
+      <ul>
+        <li>La versión en uso aparece al final del <a href="#menu">menú de los tres puntos</a> y en
+          <span class="where"><span>Ajustes</span><span>General</span><span>Versión</span></span>. Indícala si pides
+          ayuda.</li>
+        <li>En <span class="where"><span>Ajustes</span><span>General</span><span>Versión</span></span> el botón
+          <strong>Novedades</strong> abre la página con lo que cambia de una versión a otra (por ahora, en español se abre
+          la página en inglés). Se abre también sin internet; «Back to PicSpeak» lleva de vuelta al tablero.</li>
+        <li>Cada copia recuerda con qué versión se creó, y la restauración lo muestra.</li>
+        <li>PicSpeak se actualiza solo cuando el dispositivo está conectado a internet: no hay nada que descargar.</li>
+      </ul>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="stampa-guida" data-search>
+      <h3>Imprimir esta guía</h3>
+      <p>La guía se puede tener en papel, por ejemplo en el cuaderno del logopeda o para dejarla en el colegio.</p>
+      <ol class="steps">
+        <li>Toca <strong>Imprimir</strong> arriba a la derecha en esta página. La guía se prepara para hojas
+          <strong>A4</strong>, con todas las imágenes y el número de página al pie.</li>
+        <li>En la ventana de impresión elige la impresora, o «Guardar como PDF» para tener un archivo. En iPad y iPhone
+          toca el botón de compartir en la vista previa y guarda en la app Archivos.</li>
+        <li>Si la impresora propone otro formato (por ejemplo «Carta»), elige <strong>A4</strong>.</li>
+      </ol>
+      <p class="tip">Para imprimir solo una parte, indica las páginas en la ventana de impresión. En el ordenador también
+        se puede usar el atajo Ctrl+P (en Mac ⌘+P): el resultado es el mismo.</p>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="problemi" data-search>
+      <h3>Si algo no va bien</h3>
+      <dl class="faq">
+        <dt>He olvidado el PIN.</dt>
+        <dd>En la ventana del PIN toca <strong>¿Has olvidado el PIN?</strong> y escribe el código de recuperación.</dd>
+        <dt>He olvidado el PIN y he perdido el código de recuperación.</dt>
+        <dd>El PIN no se puede saltar, pero el trabajo no se pierde si tienes una copia (el PIN nunca entra en las copias):
+          <ol class="steps">
+            <li>En los ajustes del navegador borra los datos del sitio de PicSpeak y luego vuelve a abrirlo: empezará
+              vacío.</li>
+            <li>Elige de nuevo la protección (y, si quieres, un PIN nuevo con su código de recuperación).</li>
+            <li>Con la copia en internet: conecta el mismo Dropbox y, a la pregunta «Perfiles que ya están en Dropbox»,
+              elige el perfil del niño (ver <a href="#backup-online">Copia en internet con Dropbox</a>). Con un archivo de
+              copia: usa <strong>Restaurar…</strong>.</li>
+          </ol>
+          Vuelven los tableros, las fotos, los hábitos, los contextos y los ajustes; la protección sigue siendo la elegida
+          de nuevo.</dd>
+        <dt>El niño ha abierto el menú.</dt>
+        <dd>Si has elegido la suma o el PIN, sin resolverlo solo puede leer los créditos o esta guía; «Cerrar» o «Volver a
+          PicSpeak» llevan de vuelta al tablero. No se cambia nada.</dd>
+        <dt>El menú no se abre.</dt>
+        <dd>Mantén el dedo quieto sobre los tres puntos durante todo el tiempo elegido (al principio 3 segundos), hasta
+          que la barra azul de arriba esté llena.</dd>
+        <dt>El niño abre los ajustes solo.</dt>
+        <dd>En <span class="where"><span>Ajustes</span><span>Seguridad</span></span> elige <strong>Suma</strong> o
+          <strong>PIN</strong>, o alarga la pulsación sobre los tres puntos.</dd>
+        <dt>Las fichas son demasiado pequeñas o demasiado grandes.</dt>
+        <dd>Usa − y + en la barra de arriba con los ajustes abiertos (ver <a href="#misura">Agrandar o reducir</a>). Con
+          la cuadrícula fija el tamaño depende del número de columnas.</dd>
+        <dt>Las imágenes y las palabras de la frase son demasiado pequeñas.</dt>
+        <dd>Haz más alta la franja de la frase (ver <a href="#frase-grande">Agrandar la frase</a>).</dd>
+        <dt>Una ficha solo muestra la palabra.</dt>
+        <dd>El pictograma no se ha descargado: conéctate a internet y usa <strong>Descargar … pictogramas</strong> en
+          <span class="where"><span>Ajustes</span><span>Tableros</span><span>Recuperación</span></span>, o elige un
+          símbolo desde la edición de la ficha.</dd>
+        <dt>No se oye la voz.</dt>
+        <dd>Comprueba el volumen y el interruptor de silencio del dispositivo, y luego prueba la voz en
+          <span class="where"><span>Ajustes</span><span>Voz y frase</span></span>. Con «Solo la frase» las palabras solo
+          se oyen al tocar el altavoz.
+          Si una voz del dispositivo no funciona, PicSpeak vuelve a intentarlo solo con otra voz del dispositivo (o, si no
+          hay, con la predeterminada). Si sigue sin sonar: en Android sube el volumen de <strong>multimedia</strong> (no el
+          del tono de llamada), revisa el motor de síntesis de voz en <strong>Ajustes del teléfono › Accesibilidad ›
+          Salida de texto a voz</strong> (con su prueba de escucha) y cierra y vuelve a abrir el navegador; en iPad y
+          iPhone cierra y vuelve a abrir PicSpeak.</dd>
+        <dt>Una ficha no responde al tocarla.</dt>
+        <dd>Quizá está activado «Mantener para elegir» o «Ignorar toques repetidos» (ver <a href="#tocco">Toque</a>).</dd>
+        <dt>No consigo mover una ficha.</dt>
+        <dd>Está bloqueada: quita «Posición bloqueada» en su edición, o «Bloquear la posición de todas las fichas» (ver
+          <a href="#posizioni">Posiciones</a>).</dd>
+        <dt>He cambiado demasiados ajustes y no encuentro los del principio.</dt>
+        <dd>Mira <a href="#ripristino">Volver a los ajustes iniciales</a>: los tableros, las fotos y el PIN se quedan.</dd>
+        <dt>He cambiado de tableta, o he borrado los datos del navegador.</dt>
+        <dd>Si tienes una copia, usa <a href="#backup">Restaurar</a> en el dispositivo nuevo y elige «Restaurar todo». La
+          protección de los ajustes se elige de nuevo.</dd>
+        <dt>He sustituido los tableros sin querer.</dt>
+        <dd><span class="where"><span>Ajustes</span><span>Tableros</span><span>Recuperación</span><span>Restaurar los tableros anteriores</span></span>.</dd>
+      </dl>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <section id="parole" class="az" data-hide-on-search>
+      <h3>Índice de palabras de la A a la Z</h3>
+      <ul class="az-list">
+        <li><a href="#accesso-guidato">Acceso guiado</a></li>
+        <li><a href="#aspetto">Alto contraste</a></li>
+        <li><a href="#simboli">ARASAAC</a></li>
+        <li><a href="#pulsanti-rapidi">Ayuda (botón)</a></li>
+        <li><a href="#frase-grande">Baja visión</a></li>
+        <li><a href="#aspetto">Blanco y negro</a></li>
+        <li><a href="#posizioni">Bloqueo de las posiciones</a></li>
+        <li><a href="#eliminare">Borrar fichas y carpetas</a></li>
+        <li><a href="#cancellare-copie-online">Borrar las copias de Dropbox</a></li>
+        <li><a href="#ripristino">Borrar todo</a></li>
+        <li><a href="#simboli">Buscar símbolo</a></li>
+        <li><a href="#pin">Candado abierto</a></li>
+        <li><a href="#cartelle">Carpeta</a></li>
+        <li><a href="#cartelle">Carpeta sin voz</a></li>
+        <li><a href="#pin">Código de recuperación</a></li>
+        <li><a href="#colori">Colores por tipo de palabra</a></li>
+        <li><a href="#conservazione">Conservación de los datos</a></li>
+        <li><a href="#contesti">Contextos</a></li>
+        <li><a href="#backup">Contraseña de la copia</a></li>
+        <li><a href="#backup">Copia</a></li>
+        <li><a href="#backup">Copia y restauración</a></li>
+        <li><a href="#crediti">Créditos</a></li>
+        <li><a href="#posizioni">Cuadrícula fija</a></li>
+        <li><a href="#riparte-da-capo">Datos borrados al cerrar</a></li>
+        <li><a href="#non-salva">Datos que no se guardan</a></li>
+        <li><a href="#dati">Datos y privacidad</a></li>
+        <li><a href="#aspetto">Estilos listos</a></li>
+        <li><a href="#modelli">Exportar</a></li>
+        <li><a href="#accesso-guidato">Fijar aplicación (Android)</a></li>
+        <li><a href="#colori">Fitzgerald</a></li>
+        <li><a href="#schermo">Flecha atrás</a></li>
+        <li><a href="#simboli">Fotos y cámara</a></li>
+        <li><a href="#frase-grande">Frase más grande</a></li>
+        <li><a href="#pulsanti-rapidi">Frases rápidas</a></li>
+        <li><a href="#comunicare">Gestos</a></li>
+        <li><a href="#previsione">Hábitos de uso</a></li>
+        <li><a href="#frase">Hablar (cada palabra o solo la frase)</a></li>
+        <li><a href="#previsione">Historial de uso</a></li>
+        <li><a href="#simboli">Imágenes libres de internet</a></li>
+        <li><a href="#modelli">Importar</a></li>
+        <li><a href="#stampa-guida">Imprimir la guía</a></li>
+        <li><a href="#stampa">Imprimir los tableros</a></li>
+        <li><a href="#installare">Instalar como app</a></li>
+        <li><a href="#installare">Internet</a></li>
+        <li><a href="#tocco">Mantener para elegir</a></li>
+        <li><a href="#accesso-guidato">Modo quiosco</a></li>
+        <li><a href="#spostare">Mover las fichas</a></li>
+        <li><a href="#simboli">Mulberry, OpenMoji, Twemoji</a></li>
+        <li><a href="#backup">Nombre del perfil</a></li>
+        <li><a href="#novita">Novedades</a></li>
+        <li><a href="#altre-app">.obf / .obz</a></li>
+        <li><a href="#tessere">Ocultar una ficha</a></li>
+        <li><a href="#altre-app">Open Board Format</a></li>
+        <li><a href="#simboli">Openverse</a></li>
+        <li><a href="#accesso-guidato">Pantalla completa</a></li>
+        <li><a href="#accesso-guidato">Pantalla siempre encendida</a></li>
+        <li><a href="#stampa">PDF</a></li>
+        <li><a href="#profili">Perfiles</a></li>
+        <li><a href="#pin-privacy">PIN de privacidad</a></li>
+        <li><a href="#pin">PIN y protección de los ajustes</a></li>
+        <li><a href="#modelli">Plantillas</a></li>
+        <li><a href="#previsione">Predicción</a></li>
+        <li><a href="#come-iniziare">Primeros pasos</a></li>
+        <li><a href="#pin-privacy">Privacidad de los hábitos</a></li>
+        <li><a href="#promemoria-backup">Recordatorio de la copia</a></li>
+        <li><a href="#schermo">Recorrido</a></li>
+        <li><a href="#schede-pronte">Recuperación (tableros)</a></li>
+        <li><a href="#ripristino">Reiniciar la app</a></li>
+        <li><a href="#ripristino">Restaurar los ajustes</a></li>
+        <li><a href="#backup">Restaurar una copia</a></li>
+        <li><a href="#schede-pronte">Tableros listos</a></li>
+        <li><a href="#misura">Tamaño de las fichas</a></li>
+        <li><a href="#tocco">Temblores</a></li>
+        <li><a href="#pulsanti-rapidi">Uy</a></li>
+        <li><a href="#piu-tessere">Varias fichas a la vez</a></li>
+        <li><a href="#profili">Varias personas en el mismo dispositivo</a></li>
+        <li><a href="#novita">Versión</a></li>
+        <li><a href="#voce">Voz</a></li>
+        <li><a href="#simboli">Wikimedia Commons</a></li>
+      </ul>
+      <p class="to-index"><a href="#indice">↑ Volver al índice</a></p>
+    </section>
+
+    <p class="back-bottom"><a class="back" href="./">‹ Volver a PicSpeak</a></p>
+  </main>
+</body>
+</html>

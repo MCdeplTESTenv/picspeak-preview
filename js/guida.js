@@ -30,7 +30,24 @@
 
   // Minuscole e senza accenti: «perché» si trova anche scrivendo «perche»
   const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const texts = sections.map((s) => normalize(s.textContent));
+  const sectionTexts = sections.map((s) => normalize(s.textContent));
+
+  // Messaggi della ricerca nella lingua della pagina (guida.html, guida-en.html, guida-es.html)
+  const MESSAGES = {
+    it: {
+      none: 'Nessuna sezione trovata. Provate con un’altra parola, per esempio «stampa», «PIN» o «colori».',
+      found: (n) => `${n} ${n === 1 ? 'sezione trovata' : 'sezioni trovate'}. Cancellate la parola per rivedere tutta la guida.`,
+    },
+    en: {
+      none: 'No section found. Try another word, for example “print”, “PIN” or “colours”.',
+      found: (n) => `${n} ${n === 1 ? 'section found' : 'sections found'}. Clear the word to see the whole guide again.`,
+    },
+    es: {
+      none: 'No se ha encontrado ninguna sección. Prueba con otra palabra, por ejemplo «imprimir», «PIN» o «colores».',
+      found: (n) => `${n} ${n === 1 ? 'sección encontrada' : 'secciones encontradas'}. Borra la palabra para volver a ver toda la guía.`,
+    },
+  };
+  const texts = MESSAGES[document.documentElement.lang] || MESSAGES.it;
 
   // ---------- Ricerca ----------
   function apply() {
@@ -43,14 +60,12 @@
     }
     let found = 0;
     sections.forEach((s, i) => {
-      const match = words.every((w) => texts[i].includes(w));
+      const match = words.every((w) => sectionTexts[i].includes(w));
       s.hidden = !match;
       if (match) found += 1;
     });
     others.forEach((n) => { n.hidden = true; });
-    if (status) status.textContent = found === 0
-      ? 'Nessuna sezione trovata. Provate con un’altra parola, per esempio «stampa», «PIN» o «colori».'
-      : `${found} ${found === 1 ? 'sezione trovata' : 'sezioni trovate'}. Cancellate la parola per rivedere tutta la guida.`;
+    if (status) status.textContent = found === 0 ? texts.none : texts.found(found);
   }
 
   function clearSearch() {

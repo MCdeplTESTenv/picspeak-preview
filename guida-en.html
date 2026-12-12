@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Pagina statica: solo stili, immagini e lo script di ricerca del sito stesso -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- Niente indicizzazione finché il tool non avrà un dominio proprio (ROADMAP, Tappa 10) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <title>Guide – PicSpeak</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/guida.css">
+  <script src="js/guida.js" defer></script>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/anteprima.css">
+</head>
+<body>
+  <p class="preview-banner preview-banner--guide">VERSIONE DI PROVA, non per l’uso quotidiano: usa il <a href="https://mcdepltestenv.github.io/picspeak/">sito ufficiale</a>.</p>
+  <!--
+    Guida all'uso in inglese: stessa struttura e stesse àncore di guida.html (italiano) e guida-es.html.
+    Regola di progetto: va aggiornata insieme alla guida italiana, solo con istruzioni d'uso.
+    Le immagini in guida/ sono schermate del tool in italiano con dati di prova, condivise dalle tre guide.
+  -->
+  <header class="guide-top">
+    <a class="back" href="./">‹&nbsp;<span class="long">Back to&nbsp;</span>PicSpeak</a>
+    <div class="top-actions">
+      <a class="top-link" href="#indice">Contents</a>
+      <!-- Stampa: compare solo se il browser esegue lo script (prepara tutte le immagini e apre la stampa) -->
+      <button type="button" class="top-link print-btn" id="guide-print" hidden>
+        <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+        <span>Print</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="guide" id="inizio">
+    <h1>PicSpeak guide</h1>
+    <!-- Le altre lingue della guida: per chi apre il link e preferisce un'altra lingua -->
+    <p class="lang-switch"><a href="guida.html" hreflang="it" lang="it">Italiano</a> · <span aria-current="page">English</span> · <a href="guida-es.html" hreflang="es" lang="es">Español</a></p>
+    <p class="lead">PicSpeak helps people communicate with pictures: you tap the tiles to build a sentence and the
+      device reads it out loud. This guide is for the adults who support the person: parents, teachers,
+      speech therapists and other therapists.</p>
+
+    <!-- Ricerca: compare solo se il browser esegue lo script; senza, restano indice e indice delle parole -->
+    <div class="search" id="guide-search" hidden>
+      <label for="guide-search-input">Search the guide</label>
+      <input type="search" id="guide-search-input" placeholder="E.g.: print, PIN, colours" autocomplete="off" spellcheck="false">
+      <p class="search-status" id="guide-search-status" aria-live="polite"></p>
+    </div>
+
+    <div data-hide-on-search>
+      <section class="essentials" aria-labelledby="essenziali">
+        <h2 id="essenziali">The three things to know</h2>
+        <ol class="cards">
+          <li><strong>The child taps the tiles</strong> and PicSpeak says the word. The child cannot change or delete
+            anything. <a href="#comunicare">Building a sentence</a></li>
+          <li><strong>The adult holds down the three dots</strong> at the top right (3 seconds, to start with): the menu
+            opens with Settings, Credits, Help and Getting started. <a href="#menu">Opening the menu</a></li>
+          <li><strong>You protect the settings the way you prefer</strong>: just the long press, a sum to solve or a PIN.
+            After 5 minutes without touches they close by themselves. The child’s habits can be kept private with a
+            second PIN, the privacy PIN. <a href="#pin">Protecting the settings</a></li>
+        </ol>
+      </section>
+
+      <nav class="toc" id="indice" aria-labelledby="indice-titolo">
+        <h2 id="indice-titolo">How do I…</h2>
+        <div class="toc-groups">
+          <div>
+            <h3>Getting started</h3>
+            <ul>
+              <li><a href="#schermo">Get to know the screen</a></li>
+              <li><a href="#comunicare">Build and read a sentence</a></li>
+              <li><a href="#menu">Open the three-dot menu</a></li>
+              <li><a href="#come-iniziare">See “Getting started” again</a></li>
+              <li><a href="#pin">Protect and unlock the settings</a></li>
+              <li><a href="#pin-privacy">Keep the child’s habits private (privacy PIN)</a></li>
+              <li><a href="#impostazioni">Find an item in the settings</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Preparing the boards</h3>
+            <ul>
+              <li><a href="#schede-pronte">Start from a ready-made board</a></li>
+              <li><a href="#tessere">Add or change a tile</a></li>
+              <li><a href="#piu-tessere">Create several tiles at once</a></li>
+              <li><a href="#spostare">Move tiles</a></li>
+              <li><a href="#eliminare">Delete tiles and folders</a></li>
+              <li><a href="#cartelle">Create and arrange folders</a></li>
+              <li><a href="#simboli">Find a symbol or use a photo</a></li>
+              <li><a href="#colori">Colour words by type</a></li>
+              <li><a href="#posizioni">Keep tiles always in the same place</a></li>
+              <li><a href="#misura">Make tiles bigger or smaller</a></li>
+              <li><a href="#frase-grande">Make the sentence bigger for people with low vision</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Adapting PicSpeak to the person</h3>
+            <ul>
+              <li><a href="#profili">Use PicSpeak with several people (profiles)</a></li>
+              <li><a href="#pulsanti-rapidi">Add “Oops”, “Help” and quick phrases</a></li>
+              <li><a href="#tocco">Help people with tremors or who tap by mistake</a></li>
+              <li><a href="#frase">Decide how the sentence behaves</a></li>
+              <li><a href="#previsione">Suggest the next word</a></li>
+              <li><a href="#combinazioni-base">Get suggestions from day one</a></li>
+              <li><a href="#contesti">Give more weight to the words of a moment (contexts)</a></li>
+              <li><a href="#contesti-pronti">Use the ready-made contexts (home, school, meals…)</a></li>
+              <li><a href="#aspetto">Change how the board looks</a></li>
+              <li><a href="#voce">Choose the voice</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Sharing and printing</h3>
+            <ul>
+              <li><a href="#modelli">Save, export and import boards</a></li>
+              <li><a href="#altre-app">Exchange boards with other apps (.obf, .obz)</a></li>
+              <li><a href="#stampa">Print or save as PDF</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Device, security and data</h3>
+            <ul>
+              <li><a href="#installare">Install as an app and use it offline</a></li>
+              <li><a href="#accesso-guidato">Keep PicSpeak always open and full screen</a></li>
+              <li><a href="#dati">Know where the data is kept</a></li>
+              <li><a href="#backup">Make a backup and restore it</a></li>
+              <li><a href="#backup-cartella">Backup to a folder (computer only)</a></li>
+              <li><a href="#backup-online">Online backup with Dropbox</a></li>
+              <li><a href="#ripristino">Reset the app</a></li>
+              <li><a href="#crediti">Find credits and licences</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Help</h3>
+            <ul>
+              <li><a href="#novita">Version and what’s new</a></li>
+              <li><a href="#stampa-guida">Print this guide</a></li>
+              <li><a href="#problemi">If something goes wrong</a></li>
+              <li><a href="#parole">A to Z word index</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <p class="legend-note"><span class="dot">1</span> The orange numbers in the pictures match the numbers in the
+        list under each picture. Some pictures come from a tablet, others from a phone: the items are the same,
+        sometimes placed one below the other. The pictures show PicSpeak in Italian: in English the buttons and items
+        are in the same places.</p>
+    </div>
+
+    <!-- ===================== INIZIARE ===================== -->
+    <h2 class="chapter" data-hide-on-search>Getting started</h2>
+
+    <section id="schermo" data-search>
+      <h3>Get to know the screen</h3>
+      <p>PicSpeak opens in the browser, with nothing to install and no account. It works on tablets, phones and computers
+        (Safari, Chrome, Edge, Firefox).</p>
+      <figure class="shot">
+        <img src="guida/schermo.webp" width="1200" height="900" alt="PicSpeak main screen: at the top the sentence “I want to eat” with the buttons to read and clear it, below it the Home button and the three dots, then the board of tiles." loading="lazy">
+      </figure>
+      <ol class="legend">
+        <li><strong>Sentence strip</strong>: collects the tiles you tap. It can be moved to the bottom (see
+          <a href="#aspetto">Appearance</a>) and made taller (see <a href="#frase-grande">Make the sentence bigger</a>).</li>
+        <li><strong>Sentence buttons</strong>: speaker (reads the whole sentence), arrow with the × (removes the last
+          word), × (clears everything).</li>
+        <li><strong>Path</strong>: tells you which page you are on (for example “Home › Core words › Colours”).
+          Tap <strong>Home</strong> or the name of a folder to go back there; inside a folder the
+          <strong>← arrow</strong> appears on the left and takes you back to the folder you came from.</li>
+        <li><strong>Three dots</strong>: for the adult only; hold them down to open the menu.</li>
+        <li><strong>Board</strong>: the tiles with picture and word. Grey tiles are <strong>folders</strong>
+          and open another page.</li>
+      </ol>
+      <p class="tip">The child only sees the board and the sentence: no button lets them change or delete
+        tiles.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="comunicare" data-search>
+      <h3>Build and read a sentence</h3>
+      <ol class="steps">
+        <li>Tap a tile: PicSpeak says the word and adds it to the sentence.</li>
+        <li>Tap a <strong>folder</strong> (for example “Food”) to open its page. The
+          <strong>← arrow</strong> goes back one folder; <strong>Home</strong> in the path takes you back to the
+          main page.</li>
+        <li>Tap the <strong>speaker</strong> to hear the whole sentence.</li>
+        <li>To correct, tap the <strong>arrow with the ×</strong> (removes the last word) or the
+          <strong>×</strong> (clears the whole sentence).</li>
+      </ol>
+      <p>Tapping a word that is already in the sentence makes PicSpeak say it again without removing it.</p>
+      <p>Two optional gestures, to turn on in <span class="where"><span>Settings</span><span>Touch</span><span>Gestures</span></span>:</p>
+      <ul>
+        <li><strong>Flick the sentence away</strong>: a firm swipe of the finger on the strip clears it.</li>
+        <li><strong>Shake to start over</strong>: two firm shakes of the tablet or phone go back to Home and
+          clear the sentence. On iPad and iPhone the browser asks for permission to use the sensors.</li>
+      </ul>
+      <p>You can also have the words read only at the end, clear the sentence automatically or go back to Home after
+        each word: see <a href="#frase">Decide how the sentence behaves</a>.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="menu" data-search>
+      <h3>Open the three-dot menu</h3>
+      <ol class="steps">
+        <li>Put your finger on the <strong>three dots</strong> at the top right and <strong>hold them down for 3
+          seconds</strong>. At the top of the screen a blue bar appears and fills up, with the words “Keep
+          holding…”.</li>
+        <li>When the bar is full the menu opens. A quick tap does nothing: this way the child does not open it by
+          mistake.</li>
+        <li>Choose an item, or <strong>Close</strong> (or the Esc key) to go back to the board.</li>
+      </ol>
+      <figure class="shot">
+        <img src="guida/tre-puntini.webp" width="1200" height="234" alt="While the three dots are held down, a blue bar appears at the top and fills up, with the words “Keep holding…”." loading="lazy">
+        <figcaption><span class="dot">1</span> The three dots, to hold down. At the top, the blue bar filling up.</figcaption>
+      </figure>
+      <figure class="shot shot-dialog">
+        <img src="guida/menu.webp" width="880" height="1027" alt="The menu with four items: Settings, Credits, Help, Getting started, and the Close button." loading="lazy">
+      </figure>
+      <ul>
+        <li><strong>Settings</strong>: if you chose it, asks for the sum or the PIN, then lets you change
+          everything (see below).</li>
+        <li><strong>Credits</strong>: symbol authors, licences and privacy. No PIN needed.</li>
+        <li><strong>Help</strong>: opens this page. No PIN needed.</li>
+        <li><strong>Getting started</strong>: the first steps in brief, for whoever sets up PicSpeak (see below). No
+          PIN needed.</li>
+      </ul>
+      <p>At the bottom of the menu you can see the <a href="#novita">version of PicSpeak</a> in use, for example
+        “PicSpeak v1.0”.</p>
+      <p class="tip">The guide also opens from <span class="where"><span>Settings</span><span>General</span><span>Open the guide</span></span>.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="come-iniziare" data-search>
+      <h3>See “Getting started” again</h3>
+      <p>The first time PicSpeak is opened on a device, <strong>Getting started</strong> appears: seven short cards
+        for the adult who sets it up (sentence, installing as an app, menu and protection, profile, boards and tiles,
+        settings, backup). The installation card shows the instructions for the device in use (see
+        <a href="#installare">Install as an app</a>) and does not appear if PicSpeak is already open as an app. It
+        appears by itself only until you have chosen a sum or a PIN to protect the settings.</p>
+      <ol class="steps">
+        <li>Tap <strong>Next</strong> to go to the next card, <strong>Back</strong> to go back to the previous
+          one.</li>
+        <li><strong>Skip</strong> (or the Esc key) closes it straight away. Once skipped or finished, it does not appear
+          again by itself.</li>
+        <li>On the last card, if there is only the long press, <strong>Choose the protection</strong> opens
+          <span class="where"><span>Settings</span><span>Security</span></span> straight away.</li>
+      </ol>
+      <figure class="shot shot-dialog">
+        <img src="guida/come-iniziare.webp" width="1040" height="904" alt="The “Getting started” window at step 1 of 7, with the Skip and Next buttons." loading="lazy">
+      </figure>
+      <p>To see it again: three-dot menu → <strong>Getting started</strong>, or
+        <span class="where"><span>Settings</span><span>General</span><span>User guide</span><span>Getting started</span></span>.
+        After <a href="#ripristino">Reset the app</a> it appears again, as on the first start.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="pin" data-search>
+      <h3>Protect and unlock the settings</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Security</span><span>Settings protection</span></span></p>
+      <p>To open the settings you always hold down the three dots. After the long press you can ask for:</p>
+      <ul>
+        <li><strong>Nothing</strong> (to start with): the settings open straight away. Fine if the child does not try to
+          open the menu.</li>
+        <li><strong>Sum</strong>: a sum to solve appears, different every time and quick: an addition or a subtraction
+          with a one-digit number (for example 34 + 7 or 52 − 6) or a multiplication of two one-digit numbers (for
+          example 7 × 8). An adult solves it straight away, a young child hardly ever. Suitable for young children.</li>
+        <li><strong>PIN</strong>: a number of 4 to 6 digits that you choose. Suitable for older children who can
+          do sums.</li>
+      </ul>
+      <p>In the same section you set <strong>how long to hold</strong> the three dots, from 0 to 10 seconds
+        (3 to start with). With 0 seconds no long press is needed: the menu opens as soon as the three dots are
+        touched, and then the chosen protection applies; this only makes sense if the child does not touch the three
+        dots, or together with the sum or the PIN. Protection and duration change straight away, without confirmation:
+        whoever is in the settings is already in. Choosing another protection removes the PIN.</p>
+      <h4>Choosing the PIN</h4>
+      <ol class="steps">
+        <li>In <span class="where"><span>Settings</span><span>Security</span></span> tap <strong>PIN</strong>.</li>
+        <li>Type a PIN of 4 to 6 digits, repeat it and tap <strong>Confirm</strong>.</li>
+        <li>PicSpeak shows a <strong>recovery code</strong>: write it down or take a photo of it and keep it somewhere
+          safe. You need it if you forget the PIN and it will not be shown again.</li>
+        <li>Tap <strong>I wrote the code down</strong>: the settings are unlocked.</li>
+      </ol>
+      <figure class="shot shot-dialog">
+        <img src="guida/pin.webp" width="880" height="842" alt="“Create the settings PIN” window with the PIN and Repeat the PIN fields and the Cancel and Confirm buttons." loading="lazy">
+      </figure>
+      <h4>Opening the settings</h4>
+      <p>Menu → <strong>Settings</strong> → type the result of the sum or the PIN, if you chose them →
+        <strong>Confirm</strong>.</p>
+      <p class="tip">If the result or the PIN is wrong you can try again straight away, as many times as you like:
+        PicSpeak never locks, not even if the child tries lots of numbers. The child’s communication never stops. This
+        is why you should choose a 6-digit PIN that is hard to guess: avoid 123456, all-identical digits and dates of
+        birth. If you need stronger protection, use the device lock (see <a href="#accesso-guidato">Keep PicSpeak always
+        open and full screen</a>).</p>
+      <h4>With the settings unlocked</h4>
+      <p>A dark bar appears at the top and every tile has a pencil: tapping it opens the tile’s editing. In the
+        opposite corner there is a small <strong>red ✕</strong> to delete it (see <a href="#eliminare">Delete tiles and
+        folders</a>).</p>
+      <figure class="shot">
+        <img src="guida/barra-adulto.webp" width="1200" height="539" alt="With the settings unlocked, there is a dark bar at the top with the minus, 100%, plus, Settings and Back to communication buttons; the tiles have a small pencil." loading="lazy">
+      </figure>
+      <p>The <strong>open padlock</strong> at the start of the bar is not a button: it reminds you that the settings are
+        unlocked (on wide screens the words “Settings unlocked” appear next to it). While you adjust the tile size,
+        “Preview” appears in its place.</p>
+      <ol class="legend">
+        <li><strong>− 100% +</strong>: tile size (see <a href="#misura">Make tiles bigger or smaller</a>).</li>
+        <li><strong>Settings</strong>: opens all the categories.</li>
+        <li><strong>Back to communication</strong> (on the phone <strong>Done</strong>): closes everything and goes back
+          to the child’s mode.</li>
+        <li>Tapping a tile opens its <strong>editing</strong> (see <a href="#tessere">Add or change a
+          tile</a>).</li>
+      </ol>
+      <figure class="shot shot-phone">
+        <img src="guida/telefono-sbloccato.webp" width="780" height="1688" alt="The settings unlocked on a phone: at the top the minus, 100%, plus buttons, the Settings gear and Done." loading="lazy">
+        <figcaption>On the phone: <span class="dot">1</span> size, <span class="dot">2</span> Settings
+          gear, <span class="dot">3</span> Done.</figcaption>
+      </figure>
+      <p class="tip">After 5 minutes without touches PicSpeak goes back to communication mode by itself.</p>
+      <h4>One protection for the whole device</h4>
+      <p>The protection belongs to the device, not to the profile: the same PIN (or the same choice) applies to all
+        profiles. The other choices in the <strong>Security</strong> category also apply to all profiles: the green
+        <strong>All profiles</strong> label next to the title reminds you of this.</p>
+      <p>Protection, press duration, PIN and recovery code are never in the backup, neither in the file nor in the
+        online copy: on another device you choose them again.</p>
+      <h4>Changing the PIN</h4>
+      <p><span class="where"><span>Settings</span><span>Security</span><span>Settings protection</span><span>Change PIN</span></span>: you need the current PIN. The new PIN applies straight away to all profiles.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="pin-privacy" data-search>
+      <h3>Keep the child’s habits private (privacy PIN)</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Security</span><span>Privacy PIN</span></span></p>
+      <div class="tip">
+        <p><strong>The privacy PIN in brief</strong></p>
+        <ul>
+          <li><strong>Why you need it.</strong> With suggestions turned on, PicSpeak learns which words the child uses
+            together and at which moments (the contexts). This is the child’s personal data: it can be read in plain text
+            in Prediction and it is inside every backup. Whoever opens the settings, for example the therapist or
+            another adult, could see it or take it away with a backup. The privacy PIN lets the parent decide who can
+            do this.</li>
+          <li><strong>Where it is asked for.</strong> Only when opening <strong>Prediction</strong> and <strong>Backup and
+            restore</strong> (also the “Save the backup” button of the reminder and the backup offered when a profile is
+            deleted). It is asked for once each time you unlock the settings; when you go back to communication the two
+            sections close again. All the other settings stay as before.</li>
+          <li><strong>How to create it.</strong> The first time you open Prediction, PicSpeak asks “Who can see the
+            private data?”: choose <strong>Privacy PIN</strong>, type a PIN of 4 to 6 digits twice and write down the
+            recovery code. Or, at any time, in <span class="where"><span>Settings</span><span>Security</span><span>Privacy PIN</span></span>.</li>
+        </ul>
+      </div>
+      <p><strong>It is a second PIN, separate from the settings PIN.</strong> The settings PIN (if you use it) opens
+        the settings; the privacy PIN only opens Prediction and Backup and restore. Each one has its own recovery code.
+        You can have one, the other, both or neither: for example the therapist may know the settings PIN but not the
+        privacy PIN. The window that asks for it is always titled “Privacy PIN” and reminds you that it is not the
+        settings PIN.</p>
+      <p>The two choices:</p>
+      <ul>
+        <li><strong>None</strong>: Prediction and Backup and restore open like the rest of the settings. This is the
+          most common choice, for example when the parent wants the therapist to see the habits.</li>
+        <li><strong>Privacy PIN</strong>: without that PIN the habits cannot be seen and no backup can be made (neither
+          to a file nor to Dropbox). The backup file is not encrypted because of this: its password stays optional as
+          always. An online backup to Dropbox that is already on keeps working by itself.</li>
+      </ul>
+      <p class="tip"><strong>Create it yourself first.</strong> Until there is a privacy PIN, whoever enters the settings
+        could create it in your place. If you want to use it, choose it straight away, before giving the device to other
+        adults. The privacy PIN can be the same as the settings PIN, but if it is different, someone who only knows the
+        settings PIN cannot see the private data. With the privacy PIN, the context button in the top bar does not show
+        the name of the active context until you enter it.</p>
+      <p>To remove or change the privacy PIN you need the privacy PIN itself. It applies to all profiles on this device
+        and never goes into backups.</p>
+      <p class="tip">Suggestion outlines and shading on the tiles can always be seen, even with the privacy PIN: they
+        hint at frequent words, but do not show the habits in plain text. If you do not want them to be seen, turn them
+        off in Prediction before giving the device to others.</p>
+      <h4>If you forget the privacy PIN</h4>
+      <p class="tip"><strong>Important: keep the recovery code and make regular backups.</strong> Without the privacy PIN
+        and without the recovery code PicSpeak cannot show the habits to anyone, not even to you: they can only be
+        <strong>erased for good</strong>, and the only way to get them back is to restore a backup made earlier. If you
+        do not have a backup, the habits and contexts of all profiles on the device are lost. This is the price of
+        protection: if there were another way, anyone could use it. PicSpeak reminds you of this when it shows the
+        recovery code and asks for a written confirmation before erasing.</p>
+      <ol class="steps">
+        <li>In the privacy PIN window tap <strong>Forgot your PIN?</strong> and type the <strong>recovery
+          code</strong> you received when you created it: then choose a new privacy PIN.</li>
+        <li>If you do not have the code either, tap <strong>I don’t have the code: erase the habits</strong>, read the
+          warning and type the confirmation word: the habits and contexts of all profiles on this device can only be
+          erased, and the privacy PIN with them. The <a href="#backup-online">online backup</a> is also disconnected:
+          the copies stay in your Dropbox and to get them back you have to reconnect the account. Boards, tiles, photos
+          and settings stay.</li>
+        <li>If you have a backup, Backup and restore now opens without a PIN: <a href="#backup">restore it</a> to get the
+          habits back, then create the privacy PIN again in Settings › Security.</li>
+      </ol>
+      <p class="tip">Restoring a backup on its own does not remove the privacy PIN, because the PIN is never in the
+        backup: this is why, without the recovery code, you first erase the habits and then restore. Keep the recovery
+        code somewhere safe and make regular backups.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="impostazioni" data-search>
+      <h3>Find an item in the settings</h3>
+      <p>The settings are divided into categories, listed on the left (on the phone one below the other: tap one
+        to open it and <strong>Back</strong> to go back to the list).</p>
+      <figure class="shot">
+        <img src="guida/impostazioni.webp" width="1200" height="900" alt="The Settings page: on the left the list of categories, on the right the content of the General category; at the top the Back button." loading="lazy">
+      </figure>
+      <ol class="legend">
+        <li>The <strong>categories</strong>.</li>
+        <li><strong>Back</strong>: goes back to the board (with the settings still unlocked).</li>
+      </ol>
+      <table class="map">
+        <caption>What you find in each category</caption>
+        <tbody>
+          <tr><th scope="row">General</th><td>language, online symbol search, installing as an app, guide, credits, version</td></tr>
+          <tr><th scope="row">Profiles</th><td>the people who use PicSpeak on this device: use, add, duplicate, rename, delete a profile</td></tr>
+          <tr><th scope="row">Appearance</th><td>ready-made styles, colours, background, symbols, text, cells, sentence position</td></tr>
+          <tr><th scope="row">Touch</th><td>“Oops” and “Help” buttons, quick phrases, press time, repeated touches, touch highlight, gestures</td></tr>
+          <tr><th scope="row">Boards</th><td>ready-made boards, my templates, import and export, other apps, print, layout and positions, colours by word type</td></tr>
+          <tr><th scope="row">Prediction</th><td>next-word suggestions and usage habits</td></tr>
+          <tr><th scope="row">Symbols</th><td>ARASAAC, Twemoji, free images from the internet (Openverse, Wikimedia Commons), Mulberry, OpenMoji, personal photos</td></tr>
+          <tr><th scope="row">Voice and sentence</th><td>voice, speed, pitch, how to get a more natural voice, sentence behaviour, folder names</td></tr>
+          <tr><th scope="row">Security</th><td>settings protection (nothing, sum or PIN) and press duration, keep the screen on, full screen, locking the device on PicSpeak (Guided Access, screen pinning)</td></tr>
+          <tr><th scope="row">Backup and restore</th><td>local backup (with optional password), restoring a backup, online backup with Dropbox, resetting the app (initial settings, delete everything)</td></tr>
+          <tr><th scope="row">Coming soon</th><td>the features planned for the next versions</td></tr>
+        </tbody>
+      </table>
+      <figure class="shot shot-phone">
+        <img src="guida/telefono-impostazioni.webp" width="780" height="1688" alt="On the phone the settings categories are a list: General, Appearance, Touch, Boards, Prediction, Symbols, Voice and sentence, Security, Backup and restore, Coming soon." loading="lazy">
+        <figcaption>On the phone the categories are a list.</figcaption>
+      </figure>
+      <h4>Opening and closing sections with the arrow</h4>
+      <p>Each settings section has a title with an arrow in front of it. Tap the title to open it (the arrow
+        becomes <strong>▾</strong>) and tap it again to close it (<strong>▸</strong>). When you enter a category they
+        are all closed to start with: this way you see straight away the list of what it contains and open only what you
+        need.</p>
+      <p>Each section stays as you left it the next times too: if you open one, you find it open again; if you close
+        it, it stays closed. Closing a section changes nothing: the choices made inside it still apply.</p>
+      <p>On the page of a context, the name, <strong>When it applies</strong> and <strong>The context’s
+        combinations</strong> are open to start with; the save buttons always stay visible.</p>
+      <h4>The explanations under the items</h4>
+      <p>Under each item a short sentence says what it is for. When an item has several choices (for example
+        <strong>Automatic</strong> or <strong>Fixed grid</strong>), the sentence describes each one in a few words, so
+        you know what changes before you tap it.</p>
+      <p>Under the title of many sections there is the <strong>Guide ›</strong> link: it opens the part of this guide
+        that talks about it, in a window over the settings. With <strong>Close</strong> you go back where you were, with
+        the settings still unlocked.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <!-- ===================== PREPARARE LE SCHEDE ===================== -->
+    <h2 class="chapter" data-hide-on-search>Preparing the boards</h2>
+
+    <section id="schede-pronte" data-search>
+      <h3>Start from a ready-made board</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Boards</span><span>Ready-made boards</span></span></p>
+      <p>These are starting points built following the advice of Augmentative and Alternative Communication experts: a
+        few <strong>core</strong> words (I, want, more, stop, help, yes, no, where?…) that are useful in every situation,
+        always <strong>in the same place</strong> so that the hand learns where to go, <strong>coloured by word
+        type</strong>, and <strong>folders</strong> for everything else (food, toys, people, places, body, clothes,
+        school…).</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/schede-pronte.webp" width="764" height="1530" alt="The ready-made boards in the settings: each board has a preview, the name, a description and the Use and Export buttons." loading="lazy">
+      </figure>
+      <table class="map">
+        <caption>Which one to choose</caption>
+        <tbody>
+          <tr><th scope="row">First steps · 9 tiles</th><td>a 3×3 page with first requests. To get started, from age 3.</td></tr>
+          <tr><th scope="row">First steps · 16 tiles and 4 folders</th><td>4×4 page with Food, Toys, People and How I feel.</td></tr>
+          <tr><th scope="row">Core words · 36 tiles and 7 folders</th><td>6×6 grid, for a tablet or a phone in landscape.</td></tr>
+          <tr><th scope="row">Core words · 60 tiles and 12 folders</th><td>10×6 grid for tablet and PC, with questions.</td></tr>
+          <tr><th scope="row">Core words · 36 tiles, folders on top</th><td>6×6 grid with the folders in the first
+            row, people on the left, yes / finished / no at the bottom left and questions on the right.</td></tr>
+          <tr><th scope="row">Core words · 60 tiles, folders on top</th><td>10×6 grid with the same layout
+            as the 36 “folders on top”: moving from the 36 to the 60 the words stay in the same places. Animals and colours
+            are inside Toys.</td></tr>
+        </tbody>
+      </table>
+      <p class="tip">The two “Core words” series are alternatives: try both and keep the one that works best.
+        If you change your mind, <strong>Recovery</strong> always has <strong>Restore previous boards</strong>. The
+        <strong>small words</strong> folder contains the linking words (and, with, for, of, the, a…).
+        Places (home, school, park…) are tiles in the <strong>places</strong> folder, so “I want to go home” is
+        completed with one tap; everyday actions are where they are needed: washing and waking up in
+        <strong>body</strong>, getting dressed in <strong>clothes</strong>, breakfast, lunch and dinner in
+        <strong>food</strong>. School objects and people are in the <strong>school things</strong> folder.
+        The ready-made boards are a starting point: the choice of words should be adapted to the child, ideally
+        together with the speech therapist.</p>
+      <ol class="steps">
+        <li>Tap <strong>Use</strong> under the chosen board.</li>
+        <li>Choose <strong>Make them the child’s boards</strong> (they replace the current ones) or
+          <strong>Add as a folder on Home</strong> (the current boards stay and a folder is added).</li>
+        <li>PicSpeak downloads the pictograms only once (internet is needed, about 10 KB per image). From then on
+          it also works offline.</li>
+      </ol>
+      <figure class="shot shot-dialog">
+        <img src="guida/usa-scheda.webp" width="880" height="840" alt="“Use First steps 16 tiles and 4 folders?” window with the choices Make them the child’s boards and Add as a folder on Home." loading="lazy">
+      </figure>
+      <p>Each tile of a ready-made board can then be changed, hidden or removed like all the others.</p>
+      <p class="tip"><strong>Replaced by mistake?</strong> On the same page, in the <strong>Recovery</strong> section,
+        there is <strong>Restore previous boards</strong>. If there was no internet the tiles only show the word: as soon
+        as you are connected tap <strong>Download … pictograms</strong> in the Recovery section. With online search set
+        to <em>Wi-Fi only</em>, if PicSpeak cannot tell which network you are using it does not download anything: you
+        download the pictograms yourself from Recovery when you are on Wi-Fi.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="tessere" data-search>
+      <h3>Add or change a tile</h3>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a>.</li>
+        <li>Tap the tile to change, or the <strong>+</strong> tile at the end of the page to create a
+          new one (choosing <strong>Tile</strong> or <strong>Folder</strong>). The editing window opens.</li>
+        <li>Type the <strong>Word</strong> and choose the <strong>Image</strong> (<em>Search symbol</em> or
+          <em>Image from device</em>, or <em>Take a photo</em> on tablets and phones).</li>
+        <li>Tap <strong>Save</strong>.</li>
+      </ol>
+      <div class="split">
+        <figure class="shot shot-tall">
+          <img src="guida/modifica-tessera.webp" width="708" height="3584" alt="The Edit tile window: Word, Image, the Word type and colour and More options parts open (Spoken word, Hidden, Position locked, It is in, Before and After), Delete, Cancel and Save." loading="lazy">
+        </figure>
+        <dl class="fields">
+          <dt>Word</dt><dd>the text under the image.</dd>
+          <dt>Image</dt><dd><em>Search symbol</em>, <em>Image from device</em>, <em>Take a photo</em> (on tablets and phones), or <em>Remove
+            image</em> to leave only the word.</dd>
+          <dt>Word type and colour</dt><dd>part closed to start with: tap the arrow to open it. The
+            <strong>word type</strong> sets the colour (see <a href="#colori">Colour words by type</a>) and is
+            suggested automatically while you type or choose an ARASAAC symbol. In <strong>Colour</strong>, “A” uses the
+            colour of the word type; you can choose another one (then the part opens by itself).</dd>
+          <dt>More options</dt><dd>part closed to start with, with the choices you need less often. It opens by itself if
+            one of them is different from usual (for example a hidden or locked tile), so it does not go unnoticed.</dd>
+          <dt>Spoken word</dt><dd>(in More options) optional: if the voice should say something different from what is
+            written.</dd>
+          <dt>Hidden</dt><dd>(in More options) takes the tile out of view without deleting it.</dd>
+          <dt>Position locked</dt><dd>(in More options) the tile cannot be moved, and does not move even when you
+            drag the others. If <strong>Lock the position of all tiles</strong> is on, the item is grey and cannot be
+            tapped: underneath it says which setting it depends on; to change it here, first remove that lock.</dd>
+          <dt>It is in</dt><dd>(in More options) the folder the tile is in: choose another one to move it
+            there.</dd>
+          <dt>← Before / After →</dt><dd>(in More options) moves the tile by one place (they do not appear if the position
+            is locked).</dd>
+          <dt>Delete</dt><dd>at the bottom, outside the parts that close: deletes the tile (asks for confirmation). You can
+            also tap the <strong>✕</strong> in the corner of the tile, without opening the editing (see
+            <a href="#eliminare">Delete tiles and folders</a>).</dd>
+        </dl>
+      </div>
+      <p>For a <strong>folder</strong> (a tile that opens another page) see
+        <a href="#cartelle">Create and arrange folders</a>.</p>
+      <h4 id="piu-tessere">Create several tiles at once</h4>
+      <p>Useful to fill a folder in one go (for example “Transport”: car, bicycle, motorbike,
+        plane, train).</p>
+      <ol class="steps">
+        <li>Go into the folder (or stay on Home) and tap <strong>+</strong>, then <strong>Several tiles at
+          once…</strong>.</li>
+        <li>Type the words separated by a <strong>comma</strong> or <strong>one per line</strong> (at most 40 at a
+          time; you can also paste a list) and tap <strong>Search</strong>.</li>
+        <li>For each word the symbols from <strong>all active collections</strong> appear (those already on the device,
+          ARASAAC and the others), with the first one already chosen and outlined in blue. Tap another one to change it,
+          or <strong>Word only</strong> for a tile without an image. Scroll the row sideways to see them all.</li>
+        <li>Words without symbols are written in orange: correct them in the field at the top and tap
+          <strong>Search</strong> again (the choices already made for the other words stay), or tap
+          <strong>Remove</strong> so as not to create them.</li>
+        <li>Tap <strong>Create … tiles</strong>: the tiles are added at the end of the open page, in the order in
+          which you wrote the words. A page can hold at most 400 tiles: any extra ones are not created and PicSpeak
+          says so (put them in a folder).</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/piu-tessere.webp" width="860" height="1650" alt="The Several tiles at once window: at the top the field with apple, banana, bread, pizza, granny Pina and the Search button; below, for each word, the chosen symbol outlined in blue and the Word only box; granny Pina in orange because it has no symbols; at the bottom Cancel and Create 5 tiles." loading="lazy">
+      </figure>
+      <p class="tip">Here you only choose the image. The word type (and therefore the colour) is suggested
+        automatically as for a single tile; colour, voice, locked position and the other options are changed later by
+        tapping each tile. Without internet, or with online search off, only the symbols already on the device and in
+        downloaded packs appear. When you tap <strong>Search</strong> the words are sent to ARASAAC to find the
+        pictograms: for people’s names (for example “granny Pina”) it is better to use a photo.</p>
+      <p class="tip">With the settings unlocked, tapping an image in the sentence strip removes it from the sentence.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="spostare" data-search>
+      <h3>Move tiles</h3>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a>.</li>
+        <li>Hold a tile down for half a second: it “comes loose” and follows your finger (or the mouse).</li>
+        <li>Drag it where you want: the others move to make room. Locked tiles always stay still: the others
+          shift around them. With <a href="#posizioni">fixed rows</a> you can also leave it in an
+          empty cell.</li>
+        <li>Let go: the new order is saved automatically.</li>
+      </ol>
+      <p>A short tap, instead, opens the editing. Alternatively use <strong>← Before</strong> and <strong>After →</strong>
+        in the tile’s editing.</p>
+      <p><strong>Into or out of a folder:</strong> drag the tile <strong>onto the centre of a folder</strong>:
+        the folder turns blue and, when you let go, the tile goes inside (at the end of its page). To take it
+        <strong>out</strong>, drag it onto the <strong>← arrow</strong> or onto an item of the path at the top (for
+        example <strong>Home</strong>). On the edge of a folder, instead, after a moment the two tiles swap places as
+        usual. At the bottom “Moved to…” appears for a moment. The same goes for folders: a folder can be put inside
+        another one with all its content (not inside itself or inside one of its own folders).</p>
+      <p class="tip">Tiles with a locked position have a <strong>padlock</strong> in the top left corner
+        and do not move. In the ready-made boards, the Home tiles are all locked. Holding down a locked tile opens a
+        window that explains this and lets you <strong>unlock this tile</strong> or
+        <strong>all tiles on the page</strong>; then you can move it like the others (see also
+        <a href="#posizioni">Keep tiles always in the same place</a>).</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="eliminare" data-search>
+      <h3>Delete tiles and folders</h3>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a>.</li>
+        <li>Tap the <strong>red ✕</strong> in the top left corner of the tile or folder (the pencil is in
+          the opposite corner).</li>
+        <li>A confirmation question appears: tap <strong>Delete</strong> to delete it, or
+          <strong>Cancel</strong> if you tapped it by mistake.</li>
+        <li>At the bottom “Deleted: …” appears for a moment. To remove others, repeat with the ✕ of each one: the page
+          stays open and you do not need to open the editing.</li>
+      </ol>
+      <p><strong>Folders:</strong> deleting a folder also deletes everything it contains. The confirmation question says
+        how many tiles and inner folders disappear with it (for example “12 tiles and 2 folders”). If an inner page also
+        opens from another folder, that page stays.</p>
+      <p class="tip">Tiles with a <strong>locked position</strong> have no ✕ (that corner has the
+        padlock), and the ✕ does not appear on any tile if the lock on all positions is on: this way they are not deleted
+        by mistake. To delete one, tap it and use <strong>Delete</strong> in its editing, or remove the lock first. If
+        you only want to take it out of the child’s view, choose <strong>Hidden</strong> instead: the tile stays and you
+        can put it back whenever you like.</p>
+      <p class="tip">Deleting cannot be undone. Before a big clean-up it is a good idea to make a
+        <a href="#backup">backup</a>.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="cartelle" data-search>
+      <h3>Create and arrange folders</h3>
+      <p>A folder is a tile that opens another page of tiles (for example “Food”). Folders can contain other
+        folders.</p>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a>.</li>
+        <li>Tap <strong>+</strong>, choose <strong>Folder</strong> at the top of the window, type the name and save. If
+          the folder needs a grid different from the general one, you can choose it right here, in
+          <strong>More options</strong> › <strong>Folder grid</strong>.</li>
+        <li><strong>Tap the folder</strong> to go into it (even with the settings unlocked) and add its tiles with
+          <strong>+</strong>.</li>
+        <li>To change the folder’s name, image or colour tap the <strong>blue pencil in its corner</strong>.</li>
+      </ol>
+      <dl class="fields">
+        <dt>Open the folder</dt><dd>at the top of the folder window: goes into the folder.</dd>
+        <dt>Say its name when opened</dt><dd>(in More options, like the items below except Open the folder) <strong>Yes</strong>: when the folder opens the voice says its name.
+          <strong>No</strong>: the folder opens silently (useful for folders with long names, like those of the
+          ready-made boards). Ready-made boards added as a folder on Home start on <strong>No</strong>. To give the
+          same choice to all folders at once: <span class="where"><span>Settings</span><span>Voice and sentence</span><span>Sentence</span><span>Folder names</span></span>.</dd>
+        <dt>Folder grid</dt><dd><strong>Same as general</strong> or <strong>Custom</strong>, with
+          layout, columns and rows for this folder only. It is also in the new folder window (see <a href="#posizioni">Keep tiles always in the
+          same place</a>).</dd>
+        <dt>Save as template</dt><dd>under the folder grid: saves a copy of the folder, with
+          all the folders it contains, in <a href="#modelli">My templates</a>. See below.</dd>
+        <dt>It is in</dt><dd>moves the whole folder, with all its content, into another folder or onto Home.
+          The folders inside this one cannot be chosen.</dd>
+      </dl>
+      <h4 id="cartella-modello">Save a folder as a template</h4>
+      <p>A well-prepared folder (for example “Transport” or “Snack time”) can be reused for another child or
+        in another profile.</p>
+      <ol class="steps">
+        <li>With the settings unlocked tap the folder’s <strong>blue pencil</strong>.</li>
+        <li>Open <strong>More options</strong>, tap <strong>Save as template</strong>, check the name (to start with it is the folder’s) and
+          tap <strong>Save</strong>.</li>
+        <li>The template appears in <strong>Settings › Boards › My templates</strong>, like those saved from there:
+          it can be used, exported to a file or deleted.</li>
+      </ol>
+      <p>The template also remembers <strong>how the folder looks</strong>: image, colour and whether the name is read
+        when it opens. When you use it with <strong>Add as a folder on Home</strong>, the folder comes back the same as
+        the one it came from, with the name you gave the template. Templates saved before this version do not
+        remember it: to get it, save the folder again with the same name.</p>
+      <p>The template is a <strong>copy</strong>: if you change the folder afterwards, the template stays as it was. The
+        template is not edited from the settings: to update it, change the folder and save it again with the same name.
+        PicSpeak asks whether to <strong>replace</strong> the previous template or <strong>keep both</strong>.</p>
+      <p class="tip">To put the folder in another profile: save it as a template, switch to the other profile and in
+        <strong>My templates</strong> tap <strong>Use</strong> and then <strong>Add as a folder on
+        Home</strong>. The folder’s personal photos also go into the other profile’s boards this way.</p>
+      <p>To move tiles into or out of a folder by dragging them, see <a href="#spostare">Move
+        tiles</a>.</p>
+      <p class="tip">The path at the top always shows where you came from: the <strong>← arrow</strong> goes back to the
+        previous folder, <strong>Home</strong> to the main page.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="simboli" data-search>
+      <h3>Find a symbol or use a photo</h3>
+      <ol class="steps">
+        <li>In the tile’s editing tap <strong>Search symbol</strong>.</li>
+        <li>Type a simple word, preferably in the singular (“apple”, “drink”), and tap <strong>Search</strong>.</li>
+        <li>First the symbols <strong>already on the device</strong> appear (straight away, even without internet), then
+          those of ARASAAC and of the other active collections. If you have already typed the word in the tile, the
+          search starts by itself as soon as the window opens, online too: you do not need to tap
+          <strong>Search</strong> again. The word is sent to ARASAAC only to look for the pictogram; for people’s names
+          it is better to use a photo.</li>
+        <li>Tap the chosen image: it is saved on the device and will work offline too.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/cerca-simbolo.webp" width="860" height="570" alt="The Search symbol window with the word “apple” and the result already on the device." loading="lazy">
+      </figure>
+      <p>For a <strong>photo</strong> (the person’s real people, objects and places) tap <strong>Image from
+        device</strong> instead, or, on tablets and phones, <strong>Take a photo</strong> to open the camera straight
+        away.</p>
+      <h4>Choosing the symbol collections</h4>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Symbols</span></span></p>
+      <p>The collections are divided into four groups; tap the title of a group to open or close it. Under each
+        collection there is the link to the <strong>publisher’s website</strong> and to its <strong>licence</strong>: they
+        open in a separate browser window. They are only in the settings, so the child does not see them.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/fonti-simboli.webp" width="780" height="5158" alt="Settings, Symbols: the groups Online sources (ARASAAC and Twemoji), Images from the internet (Openverse and Wikimedia Commons), Free downloadable sources (Mulberry, OpenMoji and Tawasol pending) and Photos and camera (Images from device and Camera), with the On and Off buttons and, under each collection, the links to the website and the licence." loading="lazy">
+      </figure>
+      <h5>Online sources</h5>
+      <p>The search happens online <strong>every time</strong>, so you need a connection (and the “Online search”
+        switch in <span class="where"><span>Settings</span><span>General</span></span> must allow it). The symbol you
+        choose is saved on the device: on the tiles it works without internet too, and in the search it appears again
+        among those already on the device.</p>
+      <ul>
+        <li><strong>ARASAAC</strong>: colourful pictograms, a widely used standard in AAC. Recommended as a base. Some
+          ARASAAC pictograms are already included in PicSpeak and can be found even without internet.</li>
+        <li><strong>Twemoji</strong>: colourful emoji in the style of phones, familiar to many young people. Only the
+          emoji you choose is saved. The images come from the jsDelivr service, which does not receive the word you
+          searched for but sees which emoji are shown.</li>
+      </ul>
+      <h5>Images from the internet</h5>
+      <p>A separate group, because here there are no symbols but <strong>freely licensed photos and drawings</strong>,
+        useful when you need a real or generic object that the symbols do not have (for example a snack bar, a toy, a
+        means of transport). Both sources are <strong>off to start with</strong>: you turn them on if you need them.
+        For a specific product from your home <strong>Take a photo</strong> is still simpler.</p>
+      <ul>
+        <li><strong>Openverse</strong>: the largest archive of free images. Adult content is filtered by Openverse and
+          PicSpeak also discards images with unsuitable words; still, always look at the image before choosing
+          it.</li>
+        <li><strong>Wikimedia Commons</strong>: more free photos and drawings, useful if Openverse finds nothing or does
+          not respond. Commons has no filter for adult content: PicSpeak discards images with unsuitable words in the
+          title, description or categories, but check more carefully.</li>
+      </ul>
+      <p>In the <em>Search symbol</em> window these images appear at the bottom, in one group per source, with the
+        author’s name under each image. They only arrive after you tap <strong>Search</strong>, not while you are
+        typing, at most 20 per source at a time. If you do not find the right one, under the images tap
+        <strong>Next ›</strong>: the next page appears (you can see <em>Page 2</em>, <em>Page 3</em> and so on) and the
+        window goes back by itself to the start of the images from the internet; with <strong>‹ Previous</strong> you go
+        back to those already seen, without waiting. On the first page <strong>‹ Previous</strong> is greyed out and a
+        line says these are the first images; when there are no more, <strong>Next ›</strong> is greyed out and
+        <em>There are no more images</em> appears. You can go up to page 10 at most; a new search starts again from the
+        first. The chosen image is shrunk to the size of a tile (like photos from the device), saved on the device and
+        from then on works without internet too; author and licence go automatically into the
+        <a href="#crediti">Credits</a> and into printouts. In <em>Several tiles at once</em> these images are not used:
+        they are chosen one by one. If you are offline, or if online search is off in
+        <span class="where"><span>Settings</span><span>General</span></span>, a notice appears under the two sources and
+        in the search you only see the symbols already on the device.</p>
+      <h5>Free downloadable sources</h5>
+      <p>Complete collections that are downloaded <strong>only once</strong>, when you turn them on; from then on they
+        can be searched even without internet. Turning them off frees up space (symbols already used on tiles stay).</p>
+      <ul>
+        <li><strong>Mulberry</strong>: clean drawings, suitable for adults too (about 3.8 MB).</li>
+        <li><strong>OpenMoji</strong>: line emoji, great for emotions, food and objects (about 3.1 MB).</li>
+        <li><strong>Tawasol</strong>, marked “Pending”: a collection that will arrive later and cannot be turned on
+          for now.</li>
+      </ul>
+      <h5>Photos and camera</h5>
+      <ul>
+        <li><strong>Images from device</strong>: shows the <em>Image from device</em> button in the tile’s editing, to
+          use photos and images already saved. Photos work best for people who recognise real things more
+          easily.</li>
+        <li><strong>Camera</strong>: shows the <em>Take a photo</em> button, which opens the camera straight away (only
+          on tablets and phones). On some devices the camera can also be opened from <em>Image from device</em>: to
+          remove it completely turn both off.</li>
+      </ul>
+      <p>Photos stay only on this device and in the backups you make.</p>
+      <p class="tip">If you cannot find a symbol, try a synonym or a simpler word, or look among the free images from
+        the internet. You can also save the tile with just the word, or with a photo.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="colori" data-search>
+      <h3>Colour words by type</h3>
+      <p>Each tile takes the colour of its word type (modified Fitzgerald key): it helps to build the sentence and to
+        find tiles again.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/colori-parole.webp" width="704" height="1892" alt="Colour legend: People yellow, Actions green, Things orange, Describing blue, Social pink, Negations red, Questions purple, Little words grey, Folders dark grey. Under Actions the palette with twelve colours is open, the Fitzgerald colour marked with F and the Other colour button; at the bottom the Restore Fitzgerald colours button." loading="lazy">
+        <figcaption>The legend is in <span class="where"><span>Settings</span><span>Boards</span><span>Colours by word type</span></span> (tap the title to open it). Here the “Actions” palette is open.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>Open the tile’s editing.</li>
+        <li>In <strong>Word type</strong> choose People, Actions, Things, Describing, Social, Negations, Questions or
+          Little words.</li>
+        <li>Leave <strong>Colour</strong> on “A” to use the type’s colour, or choose another one.</li>
+        <li>Tap <strong>Save</strong>.</li>
+      </ol>
+      <p class="tip">For known words the type is suggested automatically. To remove colours from all tiles choose
+        the “Neutral” colour mode in <span class="where"><span>Settings</span><span>Appearance</span></span>.</p>
+      <h4>Choosing other colours for the word types</h4>
+      <p>The suggested colours are those of the Fitzgerald key, but they can be changed: for example to follow the
+        colour scheme used at school or in therapy, or to tell two similar colours apart more easily.</p>
+      <ol class="steps">
+        <li>Open <span class="where"><span>Settings</span><span>Boards</span><span>Colours by word type</span></span>.</li>
+        <li>Tap the type to change (for example <strong>Actions</strong>): a small palette opens underneath.</li>
+        <li>Tap one of the suggested colours, or <strong>Other colour</strong> to choose any colour. The Fitzgerald
+          colour of that type is marked with an <strong>F</strong>.</li>
+      </ol>
+      <p>All the tiles of that type change colour straight away, on every board. Tiles you gave a colour by hand in the
+        tile’s editing stay as they are. Under the type the words “Custom colour” appear. Also when you create or edit a
+        tile, the colours suggested in <strong>Colour</strong> and those of the word types are yours; after “Restore
+        Fitzgerald colours” the method’s colours come back.</p>
+      <p>To go back to the method’s colours tap <strong>Restore Fitzgerald colours</strong> and confirm: all types
+        take the Fitzgerald colours again. To put back the Fitzgerald colour for one type only, tap the colour with the
+        F in its palette.</p>
+      <p class="tip">The chosen colours apply to the profile in use (each child can have their own), go into the backup
+        together with the appearance and also stay in printouts and in boards exported for other apps.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="posizioni" data-search>
+      <h3>Keep tiles always in the same place</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Boards</span><span>Layout and positions</span></span></p>
+      <p>When a word is always in the same spot, over time the hand goes there by itself, as on a keyboard.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/disposizione.webp" width="704" height="1916" alt="The Layout and positions section: the fixed general grid with 6 columns and 4 fixed rows, the list of folders with a custom grid (Food, Toys) and the Lock the position of all tiles switch." loading="lazy">
+      </figure>
+      <p>Here you choose the <strong>general grid</strong>: it applies to Home and to all folders that do not have
+        their own. The grid of a single folder is changed from the folder’s <strong>pencil</strong> (see
+        below).</p>
+      <h4>General grid (Home and folders)</h4>
+      <ol class="steps">
+        <li>In <strong>Layout</strong> choose:
+          <ul>
+            <li><strong>Automatic</strong>: the tiles adapt to the screen (few tiles = big tiles);</li>
+            <li><strong>Fixed grid</strong>: each tile stays in its row and column and you choose how many
+              <strong>Columns</strong>. If you hide or delete a tile its place stays empty and the others do not
+              move.</li>
+          </ul>
+        </li>
+        <li>With the fixed grid, in <strong>Rows</strong>:
+          <ul>
+            <li><strong>Free</strong>: the rows grow with the tiles;</li>
+            <li><strong>Fixed</strong>: you also choose how many rows. The page becomes a complete grid that does not
+              grow (for example 6 × 4): each tile is in its own cell and you can leave empty cells even in the
+              middle.</li>
+          </ul>
+        </li>
+      </ol>
+      <p>The general grid applies to Home, to the folders that follow it and to new folders. Below there is the list
+        of <strong>folders with a custom grid</strong>, with their names: those do not change. If a folder has more
+        tiles than fit in the chosen grid, it keeps them all in extra rows and appears in the list <strong>Folders with
+        more tiles than the grid</strong>: no tile is removed.</p>
+      <h4>A folder’s grid</h4>
+      <ol class="steps">
+        <li>With the settings unlocked tap the folder’s <strong>blue pencil</strong>. For a new folder the same item is
+          already in the creation window, in <strong>More options</strong>.</li>
+        <li>In <strong>Folder grid</strong> choose <strong>Same as general</strong>, or
+          <strong>Custom</strong> and then layout, columns and rows for this folder only (for example
+          Home 6 × 4 and a folder 6 × 2). “Custom” starts from the values of the general grid.</li>
+        <li>Tap <strong>Save</strong>. To bring it back to the general grid choose <strong>Same as
+          general</strong> again.</li>
+      </ol>
+      <p>With fixed rows you cannot choose fewer rows than are needed for the folder’s tiles: the − button stops and a
+        note says how many rows are needed. To have fewer, first move or delete some tiles.</p>
+      <h4>Grid full</h4>
+      <p>With fixed rows the grid does not grow. When all the cells are taken, with the settings unlocked the notice
+        <strong>Grid full</strong> (for example “4 × 2”) appears above the tiles and the <strong>+</strong> tile is no
+        longer there. In a full folder you cannot drag tiles in either, and “grid full” appears in “It is in”. To make
+        room, increase the rows from the folder’s pencil, or delete or move some tiles. The child sees no notice.</p>
+      <h4>Empty cells and locked spaces (fixed rows)</h4>
+      <p>With fixed rows and the settings unlocked, each free cell shows a <strong>+</strong> (the first one also the
+        word “Add”). Tap one: the new tile window opens and the tile (or folder) goes exactly in that cell.</p>
+      <p>With a fixed grid the free spaces stay free by themselves: each tile stays where you put it and, if you remove
+        one, the others do not move. On the child’s tablet the free cells are just empty spaces. A free cell is only
+        filled when you add a tile without choosing the place: with the <strong>+</strong> “Add”, with “Several tiles at
+        once” or by moving a tile from another folder, the tile goes into the first free cell. To be sure a space always
+        stays empty, lock it.</p>
+      <p>To leave the cell empty, in the same window choose <strong>Lock this empty space</strong>: the cell stays empty
+        for good, even when you move or add other tiles. It is shown striped with the padlock; the child only sees a
+        space. Tapping it you can unlock it or put a tile there.</p>
+      <h4>Empty space with the automatic grid</h4>
+      <p>With the automatic grid too, the new tile window has <strong>Lock this empty space</strong>: a space stays in
+        place of the tile, like a gap between one tile and the next. With the settings unlocked it is shown striped
+        with the padlock. Note: here the columns change with the screen, so the gap may fall in different places on the
+        tablet and on the phone. If the space must always be in the same place, use the fixed grid with fixed rows.</p>
+      <p>Tapping the space you can unlock it (it disappears and the following tiles move closer) or put a tile there,
+        which takes its place.</p>
+      <h4>Locking positions</h4>
+      <p>A single tile is locked from its editing (“Position locked”): it never moves, not even when you drag the
+        others. <strong>Lock the position of all tiles</strong> instead locks everything, on every page: nobody will be
+        able to move the tiles by mistake. With the settings unlocked, locked tiles show a padlock.</p>
+      <h4>Narrow screens</h4>
+      <p>On a screen too narrow for the chosen columns (for example a phone in portrait with a grid of 6 or 10
+        columns) <strong>Fixed grid on narrow screens</strong> decides:</p>
+      <ul>
+        <li><strong>Fit the screen</strong> (initial choice): the tiles stay big and in the same order, but with fewer
+          columns;</li>
+        <li><strong>Keep the grid</strong>: same columns and same positions, with smaller tiles that are harder to
+          tap. Useful for example for whoever prepares the boards on the phone; for the child a tablet or the phone in
+          landscape is better.</li>
+      </ul>
+      <p>The choice applies to Home and to all folders, including those with a custom grid: the folder window shows
+        it, but it is only changed here. When on the screen you are using the chosen columns give tiles that are too
+        small, a notice appears under the grid.</p>
+      <p class="tip">For a large grid always use the same tablet, the same way round. With the fixed grid the − and +
+        buttons do not change the size. In the ready-made boards the Home tiles are already locked.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="misura" data-search>
+      <h3>Make tiles bigger or smaller</h3>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a>.</li>
+        <li>In the dark bar at the top tap <strong>−</strong> or <strong>+</strong>: the tiles change in steps of 10%.</li>
+        <li>While you adjust, the page shows exactly as the child will see it (the bar says “Preview”). The first
+          tap outside − and + goes back to editing.</li>
+      </ol>
+      <p>Tapping the percentage goes back to the automatic size (100%, which fills the screen). The tiles never become
+        smaller than a finger.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="frase-grande" data-search>
+      <h3>Make the sentence bigger for people with low vision</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Appearance</span><span>Sentence strip and path</span><span>Sentence strip height</span></span></p>
+      <p>The − and + make the board’s tiles bigger. To make the <strong>sentence</strong> bigger too, choose the height
+        of the strip:</p>
+      <ul>
+        <li><strong>Normal</strong>: as at the start.</li>
+        <li><strong>Large</strong>: bigger pictures and words in the sentence.</li>
+        <li><strong>Extra large</strong>: for people with low vision; the words of the sentence can be read from a distance.</li>
+      </ul>
+      <figure class="shot">
+        <img src="guida/frase-grande.webp" width="1180" height="820" alt="Tablet in landscape with the “Extra large” sentence strip: at the top the tiles I, want, not, more with big pictures and words; below, the board with three rows of tiles." loading="lazy">
+      </figure>
+      <p>The board’s tiles adapt by themselves to the space left. On a phone in portrait with “Extra large” you see two
+        or three words at a time in the strip: you reach the others by scrolling the strip. On a phone in landscape the
+        screen is short: the board scrolls up and down instead of making the tiles smaller.</p>
+      <p>If you change the ready-made style, the chosen height stays.</p>
+      <p class="tip">For people with low vision, combine the taller strip with the “High contrast” style and “Large” or
+        “Extra large” text (see <a href="#aspetto">Appearance</a>).</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <!-- ===================== ADATTARE ===================== -->
+    <h2 class="chapter" data-hide-on-search>Adapting PicSpeak to the person</h2>
+
+    <section id="profili" data-search>
+      <h3>Use PicSpeak with several people (profiles)</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Profiles</span></span></p>
+      <p>The same device can be used by several people, for example the children supported by a therapist or a
+        teacher. Each <strong>profile</strong> has its own boards, contexts, usage habits, appearance, voice and touch
+        and sentence options. There is only one PIN for the whole device, the adult’s (<a href="#pin">see
+        above</a>).</p>
+      <p><strong>Personal photos</strong> also belong to each profile: when searching for a symbol you only find the
+        photos uploaded in that profile or already used in its boards, never those of another child. The symbols from
+        the collections (ARASAAC and the others), instead, are shared and are downloaded only once.</p>
+      <p>PicSpeak always opens on the <strong>last profile used</strong>, without asking anything: the person
+        communicating only sees their own boards and cannot change profile. When there is more than one profile, the
+        name of the profile in use appears in the unlocked settings bar, so you always edit the right person’s
+        boards.</p>
+      <p>In <strong>Settings</strong> too, next to the title at the top, there is always the name of the profile in use,
+        written in capitals on a light blue background: the choices you make (appearance, voice, prediction and the
+        others) apply only to that profile. If the profile does not have a name yet, <strong>NO NAME</strong> appears:
+        to give it one tap <strong>Rename</strong> on the Profiles page.</p>
+      <figure class="shot">
+        <img src="guida/profili.webp" width="1176" height="758" alt="The Profiles page with two profiles: Luca, with the Use this profile, Duplicate, Rename and Delete buttons, and Luca big, highlighted with the In use label and the Duplicate, Rename and Delete buttons. Below, the Add a profile button." loading="lazy">
+      </figure>
+      <ol class="steps">
+        <li><strong>Switch to another profile</strong>: tap <strong>Use this profile</strong> next to the name.
+          PicSpeak reopens on its boards and stays on the Profiles page, without asking for the PIN again.</li>
+        <li><strong>Add a new profile</strong>: tap <strong>Add a profile</strong>, type the name and tap
+          <strong>Create and use this profile</strong>. It starts from the boards of the first opening, with the initial
+          appearance and voice; ready-made boards, such as Core words 36 or 60, are then chosen in Boards.</li>
+        <li><strong>Duplicate a profile</strong>: tap <strong>Duplicate</strong> next to the profile to copy, even if it
+          is not the one in use, type the name and tap <strong>Duplicate</strong>. The new profile is the same as the
+          original (boards with the tiles in the same places, contexts, usage habits, appearance and voice) and appears
+          in the list; the original does not change. To use it tap <strong>Use this profile</strong>.</li>
+        <li><strong>Change the name</strong>: tap <strong>Rename</strong>. Only the adult sees the name: a nickname or
+          initials are better than first name and surname.</li>
+        <li><strong>Delete a profile</strong>: tap <strong>Delete…</strong>. Its boards, contexts, usage habits,
+          appearance and voice are deleted for good, as well as the photos used only by that profile; the other
+          profiles and the shared images stay. For the profile in use PicSpeak first offers to save a backup of it; for
+          the others, if you want to keep a copy, first use that profile and save a backup. To confirm you need the PIN
+          and the word <strong>DELETE</strong>. If you delete the profile in use, PicSpeak switches to another profile.
+          With only one profile the button is not there: to start again from scratch there is
+          <a href="#ripristino">Delete everything</a>.</li>
+      </ol>
+      <p class="tip"><strong>Let the board grow with the person.</strong> For everyday changes stay on the same
+        profile: add tiles or hide them and show them a little at a time, without moving the ones the person already
+        knows (see <a href="#posizioni">Keep tiles always in the same place</a>). For a bigger step, for example a grid
+        with many more tiles, use <strong>Duplicate</strong>: the copy has the tiles in the same places and the same
+        usage habits, so suggestions do not start from zero. Prepare the copy calmly and switch to it when the person
+        is ready; the previous profile stays as a spare until you delete it.</p>
+      <p>The backup saves the profile in use. When restoring a backup you can choose whether to create a new profile
+        from it, without touching the one in use, or to put it in place of the profile in use
+        (see <a href="#backup">Make a backup and restore it</a>).</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="pulsanti-rapidi" data-search>
+      <h3>Add “Oops”, “Help” and quick phrases</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Touch</span><span>Quick buttons</span></span></p>
+      <p>These are buttons that are always visible, on every page, next to the “Home” path (on the phone in a row
+        below). They speak straight away and do not go into the sentence. They are off to start with.</p>
+      <figure class="shot">
+        <img src="guida/pulsanti-rapidi.webp" width="1200" height="223" alt="Next to the Home button the Oops button appears, then the quick phrases Wait, Stop, Toilet, I don’t know and the red Help button." loading="lazy">
+      </figure>
+      <ol class="legend">
+        <li><strong>Oops</strong>: says “Oops, my mistake” and removes the last word from the sentence. A simple way to
+          correct yourself.</li>
+        <li><strong>Quick phrases</strong>: up to 6 short phrases to say on the spot.</li>
+        <li><strong>Help</strong> (red): says “I need help!”. With the <strong>alarm sound</strong> three loud notes play
+          first, so as to be heard from a distance. Turn up the device volume.</li>
+      </ol>
+      <ol class="steps">
+        <li>Set the buttons you want to <strong>Yes</strong>: «Oops» button, «Help» button (and, if you like, Alarm
+          sound), Quick phrases.</li>
+        <li>For quick phrases: change the text by typing in the fields, tap <strong>Remove</strong> to remove one,
+          type in the last field and tap <strong>Add</strong> to add one.</li>
+        <li>Go back to communication: the buttons are in the path row. If they do not all fit, the row scrolls sideways.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/impostazioni-pulsanti-rapidi.webp" width="764" height="1966" alt="The Quick buttons section: switches for Oops, Help, Alarm sound and Quick phrases, then the list of phrases with the Remove buttons and the field to add a new one." loading="lazy">
+      </figure>
+      <figure class="shot shot-phone">
+        <img src="guida/telefono.webp" width="780" height="1688" alt="On a phone the quick buttons Oops, Wait, Stop and Help are in a row under the Home button." loading="lazy">
+        <figcaption>On the phone: <span class="dot">1</span> three dots, <span class="dot">2</span> row of quick buttons.</figcaption>
+      </figure>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="tocco" data-search>
+      <h3>Help people with tremors or who tap by mistake</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Touch</span><span>Choosing a tile</span></span></p>
+      <figure class="shot shot-narrow">
+        <img src="guida/impostazioni-tocco.webp" width="764" height="1210" alt="The Touch section with the choices A tile is chosen (on release or on touch), Hold to select (from 0.3 to 1.5 seconds) and Ignore repeated touches (from 0.5 to 2 seconds)." loading="lazy">
+      </figure>
+      <ul>
+        <li><strong>A tile is chosen</strong> “on release” (when the finger is lifted: you can still slide away if you
+          made a mistake) or “on touch” (as soon as the finger is put down: faster).</li>
+        <li><strong>Hold to select</strong> (0.3 – 1.5 seconds): to choose, the finger must stay on the tile; meanwhile
+          the tile fills with light blue from the bottom. Lifting the finger earlier does nothing. Small movements of the
+          finger are tolerated.</li>
+        <li><strong>Ignore repeated touches</strong> (0.5 – 2 seconds): after a choice, other touches do not count.
+          This avoids double words when the finger bounces.</li>
+        <li><strong>Touch highlight</strong> (Normal, Strong or None): the tapped tile lights up for a moment,
+          so the child sees that the touch has registered.</li>
+      </ul>
+      <p class="tip">These rules only apply while the child is communicating: with the settings unlocked the tiles
+        open with a normal tap.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="frase" data-search>
+      <h3>Decide how the sentence behaves</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Voice and sentence</span><span>Sentence</span></span></p>
+      <ul>
+        <li><strong>Speak</strong>: “Each word” (each tile is heard straight away) or “Sentence only” (the tiles are
+          added silently and are heard by tapping the speaker). Useful for people who build long sentences.
+          With “Each word”, if several tiles are tapped in a row the words are heard one after the other, without the
+          second cutting off the first. When many tiles are tapped in quick succession the voice skips some words so as
+          not to fall behind; the speaker (read the sentence) and the bin (clear) stop the voice straight away.</li>
+        <li><strong>Clear after reading</strong>: when the voice has finished reading the sentence, the strip empties by
+          itself.</li>
+        <li><strong>Back to Home</strong>: after a word taken from a folder (for example “apple” in “Food”) you go back
+          automatically to the main page.</li>
+        <li><strong>Folder names</strong>: whether the voice says the name of a folder when it is opened is decided
+          folder by folder, in its editing window (“Say its name when opened”). Here you see in how many folders the
+          name is read, and with <strong>Read in all</strong> or <strong>Read in none</strong> you give the same choice
+          to all folders of the profile. PicSpeak asks for confirmation first, because the choice replaces those made
+          folder by folder (including deliberate ones); afterwards you can always change a single folder.
+          With “Sentence only” folder names are never read.</li>
+      </ul>
+      <p>The position of the strip (top or bottom) and of its buttons (right or left, for left-handed users) is chosen
+        in <span class="where"><span>Settings</span><span>Appearance</span><span>Sentence strip and path</span></span>.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="previsione" data-search>
+      <h3>Suggest the next word</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Prediction</span></span></p>
+      <p>PicSpeak learns which words the child puts one after the other (for example “I → want → eat”) and can
+        <strong>highlight with a blue border</strong> the tiles they will probably use next, or the folder that
+        contains them. The tiles do not move and do not change size.</p>
+      <p>These habits stay on the device. If you wish, the privacy PIN, separate from the settings PIN, stops other
+        adults from opening this page and the backup (see <a href="#pin-privacy">Keep the child’s habits private</a>).</p>
+      <figure class="shot">
+        <img src="guida/previsione.webp" width="1200" height="900" alt="After the words “I want” the Eat tile has a blue border: it is the suggestion for the next word." loading="lazy">
+        <figcaption>After “I want” the <strong>Eat</strong> tile is highlighted with the blue border.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>Set <strong>Show suggestions</strong> to <strong>Yes</strong> (it is off to start with).</li>
+        <li>In <strong>Suggestion style</strong> choose how to show them (see below).</li>
+        <li>With <strong>Other tiles transparent</strong> on <strong>Yes</strong> the tiles not suggested become pale:
+          this can be added to the outline or to the graded style, and the effects add up.</li>
+        <li>Just below, in <strong>Transparency</strong>, choose how pale they should become with the
+          <strong>−</strong> and <strong>+</strong> buttons, from 10% to 90% (50% to start with): with a higher
+          percentage the tiles not suggested are less visible. The sample tiles at the end of the section show the
+          effect straight away.</li>
+        <li>In <strong>Outline thickness</strong> and <strong>Outline colour</strong> adjust the border: thicker is
+          easier to see; choose a colour different from those of the tiles.</li>
+        <li>In <strong>Highlighted tiles</strong> choose how many: from 1 to 3 with the simple outline, 3, 5 or 10 with
+          the other styles.</li>
+        <li>Leave <strong>Record habits</strong> on (it is on from the start): suggestions appear after a sequence has
+          been used at least a couple of times recently.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/impostazioni-previsione.webp" width="744" height="2644" alt="The Suggestions section: Show suggestions, Suggestion style (Outline, Graded, Suggested only), Other tiles transparent, outline thickness and colour, number of tiles and three sample tiles with an increasingly light border." loading="lazy">
+      </figure>
+      <table class="map">
+        <caption>The suggestion styles</caption>
+        <tbody>
+          <tr><th scope="row">Outline</th><td>a border around the suggested tiles (from 1 to 3).</td></tr>
+          <tr><th scope="row">Graded</th><td>up to 10 tiles: the border is stronger for the words used most often and
+            lighter for the others, so it is less distracting.</td></tr>
+          <tr><th scope="row">Suggested only</th><td>only the suggested tiles can be seen; the others disappear but leave
+            their place empty, so no tile moves or changes size. The <strong>All</strong> button next to the sentence
+            shows the whole board again until the next word. If there are no suggestions that are reliable enough, the
+            board stays whole.</td></tr>
+        </tbody>
+      </table>
+      <p>With <strong>Other tiles transparent</strong> the tiles not suggested become pale but stay in their place and
+        can be tapped; how pale is up to you with <strong>Transparency</strong>. For a child who is easily distracted a
+        high percentage may help; if instead they also need to find the other words, it is better to stay around 50%.
+        Together with <strong>Graded</strong>, the most likely words stand out more and the others are still within
+        reach.</p>
+      <figure class="shot">
+        <img src="guida/sfumato-trasparenza.webp" width="1180" height="820" alt="Graded with other tiles transparent: after “I want” Eat, Drink and Play have the border, strongest for Eat; the other tiles are pale." loading="lazy">
+        <figcaption>“Graded” with <strong>Other tiles transparent</strong>: the border is stronger for the most likely
+          word and the tiles not suggested are pale.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="guida/solo-suggerite.webp" width="1180" height="820" alt="Suggested only style: after “I want” only Eat, Drink and Play remain visible, in their usual place; at the top right the All button." loading="lazy">
+        <figcaption>“Suggested only”: after “I want” <strong>Eat</strong>, <strong>Drink</strong> and
+          <strong>Play</strong> remain, in their usual place. <strong>All</strong> shows the whole board again.</figcaption>
+      </figure>
+      <ul>
+        <li>Only tiles tapped during communication are recorded, never during editing.</li>
+        <li>Recent habits count more; old ones fade away by themselves within a few weeks (for example, once the
+          beach holiday is over). The time of day and the <a href="#contesti">contexts</a> also count.</li>
+        <li>PicSpeak does not record every single tap: for each day it only keeps how many times each pair of words
+          was used in each hour. This way the archive stays light even after years.</li>
+        <li>On the same page you can see how many words have been recorded, how many days of use and how much space
+          they take, the context active at that moment, and you can <strong>delete the recorded habits</strong> (contexts,
+          core combinations and those of the ready-made contexts stay).</li>
+      </ul>
+      <h4 id="combinazioni-base">Start straight away with the core combinations</h4>
+      <p>At the start PicSpeak does not know the child’s habits yet, so it does not suggest anything. To get
+        suggestions from day one:</p>
+      <ol class="steps">
+        <li>In <span class="where"><span>Prediction</span><span>Usage habits</span></span> set
+          <strong>Core combinations</strong> to <strong>Yes</strong> (it is off to start with).</li>
+      </ol>
+      <ul>
+        <li>About 120 combinations of core words are added, chosen among those most used by young children and at
+          school: for example “I → want”, “want → drink”, “not → want”, “more → play”, “it hurts → tummy”.</li>
+        <li>They have low weights (2, 3 or 4): two or three real uses are enough for the child’s habits to take the lead.
+          Combinations the child does not use fade away by themselves within a few weeks.</li>
+        <li>They work with the <strong>Core words</strong> ready-made boards (36 or 60 tiles), in the language chosen for
+          PicSpeak (Italian, English or Spanish). If a word is not on your board, that combination simply does not
+          appear.</li>
+        <li>Setting <strong>No</strong> removes them all; setting <strong>Yes</strong> again starts them from scratch. If
+          you change PicSpeak’s language, set <strong>No</strong> and then <strong>Yes</strong> again to get them in the
+          new language (the same goes for the ready-made contexts: delete them and add them again).</li>
+        <li>They do not appear among <strong>Most frequent sequences</strong>, which only shows the child’s real
+          habits.</li>
+      </ul>
+      <h4>Preparing priority words (for the therapist)</h4>
+      <p>The <strong>Export and import habits</strong> section opens by tapping its title (with the
+        <strong>▸</strong> arrow).</p>
+      <ol class="steps">
+        <li>In <strong>Export and import habits</strong> tap <strong>Export habits (CSV)</strong>: a file is
+          downloaded that opens with Excel, Numbers or Google Sheets.</li>
+        <li>Each row has four columns: <strong>previous word</strong>, <strong>word</strong>, <strong>weight</strong>
+          and <strong>context</strong>. “(start)” means the start of the sentence. The higher the weight, the sooner the
+          word is suggested; a suggestion appears from about 1.5 upwards. Weight 0 removes the pair.</li>
+        <li>With the <strong>context</strong> column empty, the row always applies. If you write the name of a context
+          (for example “SCHOOL”; upper and lower case do not matter), the row applies to that context, as if you had
+          changed it on its page; the context must already exist on this device. Three-column files, exported earlier,
+          can still be imported.</li>
+        <li>Add or change rows and always save the file as CSV.</li>
+        <li>Tap <strong>Import habits from file</strong> and choose <strong>Add to current</strong> (only the pairs
+          in the file change) or <strong>Replace the weights</strong> (the weights imported in the past and the changes
+          made by hand in the contexts are removed first). The day-by-day usage history is never deleted by the
+          import.</li>
+      </ol>
+      <p class="tip">Words are written as on the tiles (upper and lower case do not matter). Imported weights also
+        fade over time like real habits, if the child does not use those words.</p>
+      <p class="warn">The file contains the child’s habits: share it only with people you trust.</p>
+      <h4>Moving habits and contexts to another device</h4>
+      <p>Usage habits and contexts travel with the <a href="#backup">full backup</a>, together with the boards. On the
+        new device open the backup with <strong>Restore…</strong>; if you only want to bring back this part, choose
+        <strong>Choose what to restore</strong> and keep only <strong>Usage habits and contexts</strong>. With
+        <strong>Restore…</strong> you can also open the “history and contexts” files saved with earlier versions of
+        PicSpeak.</p>
+      <h4 id="previsione-esempi">How it works, with a few examples</h4>
+      <p>PicSpeak keeps a single archive of <strong>habits</strong>: for each day and each hour, how many times each pair
+        of words was used. Suggestions come from there. <a href="#contesti">Contexts</a> do not have an archive of
+        their own: they are a filter on these same habits, which raises the words of a certain moment.</p>
+      <ul>
+        <li><strong>Habits on their own.</strong> Every morning around 8 the child builds “want → milk”. After a
+          couple of days, when they tap “want” at that time, <strong>Milk</strong> is suggested first. In the
+          afternoon they build “want → play”: the same “want” tile leads to a different suggestion depending on the
+          time. If a habit is lost, for example they no longer ask for the bottle, it weighs less and less and
+          disappears from the suggestions.</li>
+        <li><strong>A weekly context.</strong> Create “SCHOOL” from Monday to Friday from 8 to 13, switching on
+          automatically. At those times it switches on by itself and raises the combinations the child uses at school,
+          such as “go → toilet” or “finished → snack”, including those from last year. There is nothing to teach it: it
+          learns from what the child says at those times.</li>
+        <li><strong>A period of the year.</strong> Create “BEACH” as a period from 1 July to 31 August and, in
+          <strong>Learns from</strong>, choose the exact period of last year’s two weeks at the beach. Back on the
+          beach, “want → bucket” or “let’s go → water” come back, words that are not used at home.</li>
+        <li><strong>A new word.</strong> “Classmates” is not in the habits yet: add it by hand to SCHOOL with
+          <strong>Add a combination</strong> and a higher weight, and it will be suggested straight away. When the child
+          starts really using it, their own use will take over.</li>
+        <li><strong>A context prepared by someone else.</strong> The speech therapist creates “THERAPY”, adds the
+          combinations they are working on and taps <strong>Export this context</strong>. At home you import it: before
+          confirming you see the name, times, how much it counts and the prepared combinations (see
+          <a href="#contesto-condiviso">Give a context to another person</a>).</li>
+      </ul>
+      <p class="tip">Everything is calculated on this device, even without internet: no data is sent.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="contesti" data-search>
+      <h3>Give more weight to the words of a moment (contexts)</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Prediction</span><span>Contexts</span></span></p>
+      <p>A <strong>context</strong> is a recurring moment in the child’s life: school from Monday to Friday, speech
+        therapy on Tuesday afternoon, the beach holidays. When a context is on, the word combinations used at that
+        moment are suggested more. Other words are never excluded.</p>
+      <ol class="steps">
+        <li>Tap <strong>New context</strong> and give it a name, for example “SCHOOL”: the name is always written in
+          capitals, even if you type in lower case.</li>
+        <li>In <strong>When it applies</strong> choose <strong>Days and times</strong> (the days of the week and the
+          hours, from… to…, in one-hour slots; a slot can go past midnight, for example from 18 to 6: the hours after
+          midnight belong to the day the slot starts, so “Friday from 18 to 6” applies until Saturday morning) or
+          <strong>Period of the year</strong> (for example from 1 to 15 June, every year).</li>
+        <li>If the context applies at several moments, tap <strong>Add a time slot</strong>: each slot has its own days
+          and times. For example “MEALS” from 12 to 14 and from 19 to 20, or “PLAY” from Monday to Friday from 16 to 19
+          and on Saturday and Sunday from 9 to 12. You can have up to 6 slots; <strong>Remove this time slot</strong>
+          removes one. The context is on when the time falls in any of its slots.</li>
+        <li>In <strong>Switching on</strong> choose <strong>Automatic</strong> (the context switches on by itself on those
+          days and times), <strong>Always on</strong> (for example on the first day at the beach, if the dates are
+          different this year) or <strong>Off</strong>.</li>
+        <li>In <strong>Learns from</strong> leave <strong>The same days and times</strong> to take the words used on the
+          same days and times, or choose <strong>An exact period</strong> and enter the dates, for example last year’s
+          two weeks at the beach.</li>
+        <li>In <strong>How much it counts</strong> choose how much the context’s words should weigh:
+          <strong>Low</strong>, <strong>Medium</strong> or <strong>High</strong> (see below).</li>
+        <li>Tap <strong>Save the context</strong>.</li>
+      </ol>
+      <p class="tip"><strong>Learns from</strong> and <strong>How much it counts</strong> are in the <strong>Which
+        data</strong> section, closed to start with: tap the title to open it. If you do not change it, the context uses
+        the history of the same days and times as its rule, with <strong>How much it counts</strong> on
+        <strong>Medium</strong>: that is fine to start with.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/contesti.webp" width="510" height="510" alt="The context’s combinations: (start) → I with weight 9, changed; I → want; want → play added by hand; want → more crossed out because removed from the context. Each row has the Weight and Remove buttons, or Put back." loading="lazy">
+        <figcaption>A context’s combinations: they can be changed, removed or added.</figcaption>
+      </figure>
+      <h4 id="contesti-pronti">Start from a ready-made context</h4>
+      <p>At the bottom of the contexts page, <strong>Ready-made contexts</strong> offers eight typical contexts already
+        prepared: HOME, SCHOOL, MEALS, PLAY, BATHROOM AND HYGIENE, OUTDOORS AND PARK, THERAPY and SUMMER AND BEACH. Each
+        one has sample times and from 11 to 22 word combinations suited to that moment, with low weights. If the section
+        is closed, tap its title, with the <strong>▸</strong> arrow, to see the list.</p>
+      <ol class="steps">
+        <li>Tap <strong>Add</strong> next to the context you need: it appears in the list of your contexts, marked
+          “Ready-made context”, and switches on by itself at its times.</li>
+        <li>Tap <strong>Edit</strong> and adapt it: times, slots, name, how much it counts, combinations. If you do not
+          need it yet, set <strong>Switching on</strong> to <strong>Off</strong>.</li>
+        <li>To go back to how it was at the start tap <strong>Restore original</strong>: the initial name, times and
+          combinations come back and the changes made are lost (the recorded habits stay). If you want to keep your
+          version, first tap <strong>Export this context</strong>.</li>
+      </ol>
+      <ul>
+        <li>Ready-made contexts start with <strong>How much it counts</strong> on <strong>Low</strong>: they help at the
+          start, then what the child really uses at that moment counts most. A single use in the context is enough to
+          overtake a ready-made combination.</li>
+        <li>Like the core combinations, they are designed for the <strong>Core words</strong> ready-made boards.</li>
+        <li>If you already have a context with the same name, rename yours to add the ready-made one.</li>
+        <li>Once a ready-made context is deleted, you can add it again from the list: it starts again as it was at the
+          beginning.</li>
+        <li>If you bring back habits and contexts from a <a href="#backup">backup</a>, the ready-made contexts arrive as
+          normal contexts (without <strong>Restore original</strong>) and the core combinations as normal weights. If you
+          need them as ready-made again, add them from the list.</li>
+      </ul>
+      <h4>Seeing and correcting the context’s words</h4>
+      <p>On the context’s page, <strong>The context’s combinations</strong> shows the word pairs the child used in the
+        chosen period, from the most used. The list changes straight away when you change days, times or dates.</p>
+      <ul>
+        <li><strong>Weight</strong>: type a number from 0 to 1000; the higher it is, the more the combination is
+          suggested. Each recent use is worth about 1.</li>
+        <li><strong>Remove</strong>: the combination no longer gets the context’s boost (it can still be suggested as
+          before). <strong>Put back</strong> brings it back.</li>
+        <li><strong>Add a combination</strong>: for words the child learned later, type the previous word (empty for
+          the start of the sentence), the word and the weight.</li>
+        <li><strong>Undo the changes and go back to the history</strong>: removes all corrections made by hand.</li>
+      </ul>
+      <p>The list already appears while you are creating the context and changes as soon as you change days, times or
+        dates. If there are many combinations you see 30, from the heaviest; <strong>Show more</strong> adds 30 at a
+        time and <strong>Show fewer</strong> goes back to the first 30.</p>
+      <p>A context’s words fade much more slowly than the others: last summer’s beach words still count the following
+        summer.</p>
+      <h4>How “How much it counts” works</h4>
+      <p>When the context is on, the weight of each of its combinations is multiplied and added to the normal weight:
+        by 2 with <strong>Low</strong>, by 4 with <strong>Medium</strong>, by 8 with <strong>High</strong>. For example, if
+        “want → beach” has weight 3 in the Beach context and “want → eat” has weight 10 in general, with
+        <strong>Low</strong> eat stays ahead (6 against 10), with <strong>Medium</strong> beach catches up (12 against 10),
+        with <strong>High</strong> beach clearly takes the lead (24 against 10). The other words can always be suggested.
+        When the context is off it does not count at all.</p>
+      <h4>Several contexts on at the same time</h4>
+      <p>Two or more contexts can be on at the same time, for example “HOME” every day and “SPEECH THERAPY” on Tuesday
+        afternoon. Each context boosts its own combinations. If the same combination is in several contexts that are on
+        together, the boosts <strong>do not add up</strong>: only the strongest counts. For example, if “want → water” is
+        worth 8 in HOME and 12 in SPEECH THERAPY, when both are on it gets 12, not 20. This way two similar contexts do
+        not inflate the same words too much.
+        The names appear starting from the context that counts most: at most two on tablets and computers
+        (“SPEECH THERAPY · HOME”, or “SPEECH THERAPY · HOME +2” if there are two more) and only one on phones
+        (“SPEECH THERAPY +3”). The full list, with “Active now” next to each one, is in
+        <span class="where"><span>Prediction</span><span>Contexts</span></span>. There is no limit, but with more than
+        three contexts on together a notice appears: many words are pushed up together and the effect of each context
+        is diluted; one or two contexts at a time are usually enough.</p>
+      <p>On a context’s card, under the list of combinations, a line warns if some of them are also in another context
+        that switches on at the same times, for example “12 combinations are also in SCHOOL, at the same times”. If there
+        is more than one context in common, the line lists them all with the number in brackets (“HOME (2),
+        GRANDPARENTS (1)”). It is for information only: you do not need to change anything. If the contexts switch on at
+        different times the line does not appear. A context set to <strong>Always on</strong> counts as on at every
+        hour.</p>
+      <h4>Seeing which context is on</h4>
+      <p>In adult mode, in the top bar, the <strong>Context</strong> button shows the context on at that moment and
+        opens this page. On the narrowest phones the button is not there: the context on can be read in
+        <span class="where"><span>Prediction</span><span>Usage habits</span></span>.</p>
+      <p>If you want to see the context on while the child is communicating too, in
+        <span class="where"><span>Prediction</span><span>Contexts</span></span> set <strong>Show the context on the child’s screen</strong> to <strong>Yes</strong>
+        (it is off to start with). The name appears small and pale next to the three dots, for reading only: tapping it
+        does nothing and the child cannot change the context. If no context is on nothing appears; on phones a long name
+        is shortened with dots.</p>
+      <h4 id="contesto-condiviso">Give a context to another person</h4>
+      <p>A context can be passed from home to school, from the speech therapist to the family or between two families.
+        The file only contains the rule, the dates, how much it counts and the combinations prepared by hand:
+        <strong>never the child’s history</strong> of whoever created it.</p>
+      <ol class="steps">
+        <li>On the context’s page tap <strong>Export this context</strong> and send the file.</li>
+        <li>On the other device, in <span class="where"><span>Prediction</span><span>Contexts</span></span>, tap
+          <strong>Import a context from a file</strong>.</li>
+        <li>Before importing you see what is in the file: the name, when it applies, how much it counts, how many
+          combinations have been prepared and the most important ones. If there are none, the context will take the
+          words from the habits already recorded on that device.</li>
+        <li>If you do not have a context with the same name tap <strong>Import</strong>. If there is one already, choose
+          <strong>Replace</strong> (yours takes the file’s version) or <strong>Keep both</strong> (the file’s one arrives
+          with a number after the name, for example “SCHOOL 2”: you can compare them and then delete the one you do not
+          need).</li>
+      </ol>
+      <p>A ready-made context is never replaced: the file’s one is added next to it with a number after the name, so
+        you can keep both the original and the customised version. The recorded habits do not change with the import.
+        To move <strong>all</strong> the contexts together with the habits use the <a href="#backup">full backup</a>; if
+        you choose a backup file or an old “history and contexts” file by mistake, PicSpeak reminds you to open it from
+        <strong>Restore…</strong>.</p>
+      <p class="tip">Deleting a context does not delete the child’s usage history.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="aspetto" data-search>
+      <h3>Change how the board looks</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Appearance</span></span></p>
+      <ol class="steps">
+        <li>In <strong>Ready-made styles</strong> tap the style closest to what you are looking for.</li>
+        <li>If needed, change the details further down: each choice can be seen straight away.</li>
+      </ol>
+      <figure class="shot shot-narrow">
+        <img src="guida/stili-pronti.webp" width="764" height="1784" alt="The ready-made styles: Card, Large card, Sheets, Full colour, Clean, Essential, High contrast, Black and white, Night, Words only." loading="lazy">
+      </figure>
+      <ul>
+        <li><strong>Colour mode</strong> (Card, Sheets, Full colour, Coloured border, Neutral) and <strong>background
+          colour</strong>.</li>
+        <li><strong>Symbols</strong>: colour, black and white or with more contrast; image and word, image only or
+          word only; word above or below.</li>
+        <li><strong>Text</strong>: UPPERCASE, lowercase or as written; size; high-legibility font.</li>
+        <li><strong>Cells</strong>: spacing, borders, corners, transparency (touch highlight is in <a href="#tocco">Touch</a>).</li>
+        <li><strong>Sentence strip and path</strong>: sentence strip at the top or bottom, sentence strip height,
+          buttons on the right or left; <strong>Path at the top</strong> shown or hidden (hiding it also removes the
+          HOME button and the back arrow); <strong>Space around the path</strong> (Tight, Normal or Wide: the white
+          space above and below the path row, the same on both sides; with “Tight” there is more room for the tiles);
+          <strong>Path size</strong> (with “Large” the back arrow and the HOME button are taller and easier to tap).
+          These two choices stay even when you change the ready-made style.</li>
+      </ul>
+      <p>The “Shake to start over” and “Flick the sentence away” gestures are in
+        <span class="where"><span>Settings</span><span>Touch</span><span>Gestures</span></span>.</p>
+      <p>Each section opens by tapping its title, with the <strong>▸</strong> arrow.</p>
+      <p class="tip">Think about the person: someone distracted by colours does better with “Black and white” or
+        “Essential”; someone with low vision with “High contrast”; in the evening “Night”; a person who reads can move on
+        to “Words only”. The appearance can grow with the person.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="voce" data-search>
+      <h3>Choose the voice</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Voice and sentence</span></span></p>
+      <ol class="steps">
+        <li>Choose the <strong>Voice</strong> from the list (“Automatic” takes the best one on the device; only if the
+          device has none for that language does it use an online voice).</li>
+        <li>Adjust <strong>Speed</strong> and <strong>Pitch</strong> (pitch makes the voice higher or lower).</li>
+        <li>Tap <strong>▶ Test the voice</strong>.</li>
+      </ol>
+      <p>PicSpeak uses the voices already on the device. If the voice sounds robotic, on the same page you will find the
+        steps to install a more natural voice for free (iPad and iPhone, Mac, Android, Windows). After installing it,
+        close and reopen PicSpeak and choose it.</p>
+      <p>Voices marked “internet only” (for example Google’s on Chrome or “Online” on Edge) often sound better, but they
+        send the text to be read to the browser maker. PicSpeak only uses them if you choose them from the list, or if the
+        device has no voice for that language: in that case the voice page says so, and it is a good idea to install a
+        device voice with the steps shown there.</p>
+      <p>Speed changes with every voice, pitch does not: many voices, often the most natural or “internet only” ones,
+        ignore it. If you move the pitch slider, tap <strong>▶ Test the voice</strong> and hear no difference, nothing is
+        broken: that voice does not allow it. Leave the pitch at 1.00× or choose another voice.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <!-- ===================== CONDIVIDERE ===================== -->
+    <h2 class="chapter" data-hide-on-search>Sharing and printing</h2>
+
+    <section id="modelli" data-search>
+      <h3>Save, export and import boards</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Boards</span><span>My templates</span></span></p>
+      <figure class="shot shot-narrow">
+        <img src="guida/modelli.webp" width="764" height="722" alt="The My templates section with the buttons Save current boards as a template, Export current boards to a file and Import a template from a file." loading="lazy">
+      </figure>
+      <ul>
+        <li><strong>Save current boards as a template</strong>: keeps a copy on this device, to reuse (for another
+          child or to start again). Up to 20 templates. If a template with the same name already exists, PicSpeak asks
+          whether to replace it or keep both.</li>
+        <li><strong>A single folder</strong>: is saved as a template from its editing window, with
+          <strong>Save as template</strong> (see <a href="#cartella-modello">Save a folder as a
+          template</a>).</li>
+        <li><strong>Export current boards to a file</strong>: creates a file with all the boards, images and photos.
+          You find it among your downloads (on iPad and iPhone in the Files app) and you can send it home, to school or
+          to the therapist. Every ready-made board and every template also has its own <strong>Export</strong>.</li>
+        <li><strong>Import a template from a file</strong>: opens a file exported from PicSpeak; you can save it among
+          the templates or use it straight away.</li>
+      </ul>
+      <p class="warn">The file contains personal photos: share it only with people you trust. It does not contain the
+        PIN or the child’s usage habits.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="altre-app" data-search>
+      <h3>Exchange boards with other apps (.obf, .obz)</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Boards</span><span>Share with other apps</span></span></p>
+      <p>The Open Board Format is an open format used by several communication apps (for example CoughDrop, Global Symbols’ Board
+        Builder, Asterics Grid). An <strong>.obf</strong> file
+        contains one board; an <strong>.obz</strong> file is a package with several linked boards and their images.</p>
+      <p>If the section is closed, tap its title, with the <strong>▸</strong> arrow, to open it.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/open-board.webp" width="764" height="964" alt="The Share with other apps section with the buttons Import an .obf or .obz file, Export all boards (.obz) and Export this board (.obf)." loading="lazy">
+      </figure>
+      <h4>Importing</h4>
+      <ol class="steps">
+        <li>Tap <strong>Import an .obf or .obz file</strong> and choose the file.</li>
+        <li>PicSpeak says how many boards and tiles it contains and whether anything could not be brought over.</li>
+        <li>Save it among your templates or use it straight away.</li>
+      </ol>
+      <ul>
+        <li>Positions, colours, words and spoken phrases stay as in the other app; the word type is suggested
+          automatically.</li>
+        <li>The other app’s command tiles (clear, speak, home…) are not imported: PicSpeak already has them.</li>
+        <li>Boards with more than 12 columns are rearranged on 12 columns.</li>
+        <li>Images given only as an internet address are not downloaded (except ARASAAC pictograms): those tiles show
+          the word and you can choose a symbol yourself.</li>
+        <li>The author and licence of each image appear in the Credits. If an image does not state a licence, PicSpeak
+          tells you: check that you are allowed to use it before sharing the boards.</li>
+      </ul>
+      <h4>Exporting</h4>
+      <ul>
+        <li><strong>Export all boards (.obz)</strong>: all the child’s boards, with images and folders.</li>
+        <li><strong>Export this board (.obf)</strong>: only the open board.</li>
+      </ul>
+      <p>Each image carries its author and licence. Word type, locked tiles and fixed grid come back the same if you
+        reopen the file in PicSpeak.</p>
+      <p class="warn">ARASAAC pictograms are licensed CC BY-NC-SA: the files can be shared but not used for commercial
+        purposes. They also contain personal photos: share them only with people you trust.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="stampa" data-search>
+      <h3>Print or save as PDF</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>Boards</span><span>Print</span></span></p>
+      <p>A paper board is useful when the tablet is flat, at the beach, at the swimming pool or at school.</p>
+      <figure class="shot shot-narrow">
+        <img src="guida/stampa.webp" width="764" height="1080" alt="The Print section with the choices This board or All boards, the tile size (Fit, 3, 4 or 5 cm) and the Print or save as PDF button." loading="lazy">
+      </figure>
+      <ol class="steps">
+        <li>Choose <strong>This board</strong> (the open one) or <strong>All boards</strong> (one per sheet, starting
+          from Home).</li>
+        <li>Choose the <strong>tile size</strong>: “Fit” fills the sheet; 3, 4 or 5 cm give tiles of an exact size,
+          also useful for cutting a keyguard.</li>
+        <li>Tap <strong>Print or save as PDF</strong>: the browser’s print window opens.</li>
+        <li>For a PDF choose “Save as PDF” as the printer; on iPad and iPhone tap the share button in the preview and
+          save to the Files app.</li>
+      </ol>
+      <p>Tiles keep their position and colours; hidden ones are not printed. At the bottom of each sheet there is the
+        pictogram credit, as the licence requires.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <!-- ===================== DISPOSITIVO, SICUREZZA, DATI ===================== -->
+    <h2 class="chapter" data-hide-on-search>Device, security and data</h2>
+
+    <section id="installare" data-search>
+      <h3>Install as an app and use it offline</h3>
+      <p class="where-line"><span class="where"><span>Settings</span><span>General</span><span>Install PicSpeak as an app</span></span></p>
+      <p>Installed as an app, PicSpeak has its own icon on the Home Screen (or on the desktop), opens full screen
+        without the browser bars and also works offline. Nothing is downloaded from an app store: it is free and no
+        account is needed. In that settings item, and in the “Getting started” card, PicSpeak already shows the
+        instructions for your device; here you have them all.</p>
+      <p class="tip"><strong>Install it straight away, before preparing the boards.</strong> On iPad and iPhone the app
+        added to the Home Screen has its own data, separate from Safari’s: boards prepared in Safari cannot be seen in
+        the app. If you have already prepared them, make a <a href="#backup">backup to a file</a> in Safari and restore it
+        in the installed app. On Android and on computers, instead, the app and the browser use the same data.</p>
+      <figure class="shot shot-dialog">
+        <img src="guida/installa-app.webp" width="1040" height="1404" alt="The “Install PicSpeak as an app” card of Getting started, at step 2 of 7, with the instructions for iPad: Share button, Add to Home Screen, Add." loading="lazy">
+      </figure>
+      <h4>iPad and iPhone (Safari)</h4>
+      <ol class="steps">
+        <li>Open PicSpeak in <strong>Safari</strong>.</li>
+        <li>Tap the <strong>Share</strong> button (the square with the up arrow). If you cannot see it, first tap
+          <strong>…</strong> next to the address.</li>
+        <li>Scroll down and choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+        <li>From then on always open PicSpeak from the icon on the Home Screen.</li>
+      </ol>
+      <h4>Android (Chrome)</h4>
+      <ol class="steps">
+        <li>Open PicSpeak in <strong>Chrome</strong>.</li>
+        <li>Tap <strong>Install PicSpeak</strong> in Settings › General, if it is there, or the <strong>⋮</strong> menu at
+          the top right and choose <strong>Install app</strong> (or <strong>Add to Home screen</strong>).</li>
+        <li>Confirm with <strong>Install</strong>: the icon appears among the apps and on the Home screen.</li>
+      </ol>
+      <h4>Windows or Mac computer (Chrome or Edge)</h4>
+      <ol class="steps">
+        <li>Press <strong>Install PicSpeak</strong> in Settings › General, if it is there, or the install icon on the
+          right of the address bar.</li>
+        <li>If you cannot see it, open the browser menu (⋮ or …) and choose “Install PicSpeak”, or “Cast, save and
+          share → Install page as app” or “Apps → Install this site as an app”.</li>
+        <li>PicSpeak opens in its own window and appears among the programs (Start menu, Launchpad or Dock).</li>
+      </ol>
+      <h4>Mac (Safari)</h4>
+      <ol class="steps">
+        <li>In Safari’s <strong>File</strong> menu choose <strong>Add to Dock</strong>, then <strong>Add</strong>.</li>
+      </ol>
+      <p class="tip">Firefox does not allow web apps to be installed: open PicSpeak’s address with Chrome, Edge or
+        Safari, or add it to your bookmarks. To remove the app, do as for any other app on the device; make a backup
+        first, because the app’s data may be lost together with the icon.</p>
+      <p>Installed as an app, PicSpeak more easily gets <a href="#conservazione">data retention</a> from the
+        browser.</p>
+      <h4>Internet and data usage</h4>
+      <p>PicSpeak always works offline with the symbols already saved. Internet is only needed to search for new symbols
+        and for updates (a few KB). In <span class="where"><span>Settings</span><span>General</span><span>Online search for new symbols</span></span>
+        choose <em>On</em>, <em>Wi-Fi only</em> or <em>Off</em>. With “Wi-Fi only”, on iPad, iPhone and PC PicSpeak asks
+        for confirmation before using the internet.</p>
+      <h4 id="lingua">Language</h4>
+      <p>In <span class="where"><span>Settings</span><span>General</span><span>Language</span></span> you choose between
+        <strong>Italiano</strong>, <strong>English</strong> and <strong>Español</strong>. The language applies to the menus,
+        to the voice (PicSpeak looks for a device voice in that language) and to everything added from then on:
+        ready-made boards, core combinations and ready-made contexts for prediction, symbol search.</p>
+      <ul>
+        <li>Tiles and boards already made <strong>stay as they are</strong>: PicSpeak does not translate work already
+          prepared. To have the boards in the new language, choose a ready-made board again in
+          <span class="where"><span>Settings</span><span>Boards</span><span>Ready-made boards</span></span>.</li>
+        <li>Before switching to Spanish, check that the device has a Spanish voice: in
+          <span class="where"><span>Settings</span><span>Voice and sentence</span></span> tap <strong>▶ Test the voice</strong>.
+          If there is none, the same page explains how to install one for free.</li>
+        <li>The Spanish words of the ready-made boards are those used in Spain (for example “zumo”, “coche”, “plátano”):
+          they can be changed tile by tile, as always.</li>
+        <li>This guide is available in Italian, English and Spanish: it opens in the language chosen for PicSpeak, and
+          the links at the top of the page lead to the other languages.</li>
+      </ul>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="accesso-guidato" data-search>
+      <h3>Keep PicSpeak always open and full screen</h3>
+      <p>Everything is in <span class="where"><span>Settings</span><span>Security</span><span>App always open, visible and full screen</span></span>.
+        There PicSpeak recognises the device and shows the right instructions first, already open; those for the other
+        systems open when you tap their name.</p>
+      <h4>PicSpeak’s two options</h4>
+      <ul>
+        <li><strong>Keep the screen on</strong>: as long as PicSpeak is open and in the foreground, the screen does not
+          turn off by itself. It uses more battery, so it is best to keep the device charging. If power saving prevents
+          it, it switches on again at the next touch.</li>
+        <li><strong>Full screen</strong>: hides the browser and system bars. If you leave it (Esc key or a system
+          gesture), PicSpeak goes back to full screen at the next touch; while the settings are open it does not force
+          it.</li>
+      </ul>
+      <p class="tip">Some browsers do not allow one of the two options (for example full screen on iPhone): in that
+        case a sentence under the option explains it, and the device settings described below apply. Installing
+        PicSpeak as an app (see above) already removes the address bar.</p>
+      <h4>iPad and iPhone: Guided Access</h4>
+      <p>Prevents leaving PicSpeak without a passcode.</p>
+      <ol class="steps">
+        <li>Add PicSpeak to the Home Screen and open it from there.</li>
+        <li>Open Settings → Accessibility → <strong>Guided Access</strong> and turn it on.</li>
+        <li>In “Passcode Settings” choose a passcode (it can be different from the PicSpeak PIN).</li>
+        <li>In “Display Auto-Lock” choose “Never”, so the screen stays on during Guided Access.</li>
+        <li>Open PicSpeak and triple-click the side button (iPhone), the top button (iPad) or the Home button.</li>
+        <li>In “Options” you can turn off the volume buttons, then tap “Start”.</li>
+        <li>To leave, triple-click again, enter the passcode and tap “End”.</li>
+      </ol>
+      <h4>Android: App pinning</h4>
+      <ol class="steps">
+        <li>Install PicSpeak and open it from its icon.</li>
+        <li>Open Android Settings → Security (or “Security &amp; privacy”) → Advanced or “More settings” →
+          <strong>App pinning</strong> and turn it on, together with asking for the PIN to unpin.</li>
+        <li>Open PicSpeak, then the recent apps screen: swipe up from the bottom to the middle of the screen and hold,
+          or tap the ▢ button.</li>
+        <li>Tap the PicSpeak icon at the top and choose “Pin”.</li>
+        <li>To leave, swipe up and hold (with buttons: Back and ▢ together), then enter the phone PIN.</li>
+      </ol>
+      <p class="tip">Menu names vary a little between brands: if you cannot find the item, type “pin” in the Settings
+        search.</p>
+      <h4>Windows and Mac: full-screen app</h4>
+      <ol class="steps">
+        <li>Install PicSpeak as an app and open it from its icon.</li>
+        <li>Turn on “Full screen” and “Keep the screen on” in PicSpeak (on Windows the F11 key also turns on full
+          screen; on the Mac the green button at the top left of the window).</li>
+        <li>So that the screen never turns off: on Windows, Settings → System → Power (or “Power &amp; battery”) and
+          choose “Never” for turning off the screen; on the Mac, Apple menu → System Settings → Lock Screen and choose
+          “Never” in the items that turn the display off when inactive.</li>
+        <li>To leave full screen press Esc.</li>
+      </ol>
+      <p class="tip">Windows also has a kiosk mode (“Assigned access”, only in the Pro, Enterprise and Education
+        editions), but in that mode Microsoft Edge deletes the data at every exit and the child’s boards would be lost:
+        this is why we do not recommend it with PicSpeak. The Mac has no feature to lock a single app: if you need a real
+        lock, the safest choice is an iPad with Guided Access.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="dati" data-search>
+      <h3>Know where the data is kept</h3>
+      <p>Tiles, photos and settings of all profiles stay <strong>only on this device</strong>, in the browser. There are
+        no accounts and none of the person’s data is sent over the internet: when you search for a symbol only the word
+        searched for leaves the device. The only exception is your decision: if you connect the
+        <a href="#backup-online">online backup</a>, a copy goes into <strong>your</strong> Dropbox, and only there.</p>
+      <p>PicSpeak <strong>does not use cookies</strong> and has no statistics or advertising: this is why no consent
+        request appears. Voices marked “internet only” send the text to be read to the browser maker: PicSpeak only uses
+        them if you choose them or if the device has no voices for the language (see <a href="#voce">Choose the
+        voice</a>). All the details are on the privacy page (Settings › Online backup › Privacy › Read).</p>
+      <h4 id="conservazione">Data retention</h4>
+      <p>When space on the device runs low, the browser may delete websites’ data by itself. This is why PicSpeak
+        <strong>always</strong> asks the browser to keep its data. It is a fixed choice, for maximum safety: it cannot be
+        turned off. On Firefox a browser question may appear, which should be accepted.</p>
+      <p><strong>Installing PicSpeak as an app</strong> (or adding it to the Home Screen, which is the same thing; see
+        <a href="#installare">Install as an app</a>) helps the browser grant data retention.</p>
+      <p>To see whether the browser has granted it, open
+        <span class="where"><span>Settings</span><span>Security</span><span>Keep the data</span></span>:</p>
+      <ul>
+        <li><strong>Protected</strong>: the browser does not delete the data by itself.</li>
+        <li><strong>Not protected yet</strong>: the browser has not granted it for now. Install PicSpeak as an app,
+          if you have not done so already; PicSpeak asks again by itself once a week.</li>
+        <li><strong>This browser does not allow asking</strong>: everything works anyway, but without this extra
+          protection.</li>
+      </ul>
+      <p class="warn">Retention does not protect against deletion done by hand: clearing the browser’s browsing data for
+        this site also deletes the customised tiles. Save a full backup every now and then (see
+        <a href="#backup">Make a backup and restore it</a>) and keep it somewhere safe.</p>
+      <h4 id="non-salva">If “PicSpeak cannot save on this device” appears</h4>
+      <p>This happens rarely: for example when the computer wakes up after many hours, with the disk almost full or in
+        private browsing. Usually there is nothing to do: PicSpeak tries again by itself and, as soon as the browser
+        responds again, saves the changes made in the meantime and the notice disappears. It only saves them if it is
+        sure they match the most recent work; otherwise it keeps the work already saved, without mixing different
+        versions.</p>
+      <p>While the notice is there, visible only with the settings unlocked (the child does not see it), backup, restore,
+        online backup and folder backup are paused, so the last good copy is not touched. If needed, PicSpeak reloads
+        by itself at a moment when the child is not using it. If the problem is already there when it opens, PicSpeak
+        does not know whether a PIN was chosen: for safety the settings do not open until everything is back to
+        normal.</p>
+      <p>Only if the notice stays for a long time:</p>
+      <ol class="steps">
+        <li>close PicSpeak completely and reopen it (the latest changes might be lost, the saved work will not);</li>
+        <li>check that you are not in private browsing and that there is free space on the device.</li>
+      </ol>
+      <p>If one day the boards seem to have disappeared:</p>
+      <ul>
+        <li>open PicSpeak from the <strong>same address</strong> and with the <strong>same browser</strong> as always:
+          each browser, and each different address, has its own data;</li>
+        <li>look in <span class="where"><span>Settings</span><span>Profiles</span></span> to see if there is another
+          profile with your work;</li>
+        <li>check that the browser is not set to delete site data when it closes, and that there is no clean-up program
+          doing it;</li>
+        <li>do not use “Delete everything”: restore the latest backup (see
+          <a href="#backup">Make a backup and restore it</a>).</li>
+      </ul>
+      <h4 id="riparte-da-capo">If PicSpeak starts from scratch every time it opens</h4>
+      <p>If every time you open PicSpeak you find the sample boards again, without your profile, it is almost always
+        the browser deleting site data when you close it. It does so because of a browser option or a clean-up program
+        (for example the “browser clean-up” of some antivirus programs). PicSpeak cannot prevent this, but it notices:
+        with the app installed on a computer or Android, the notice “PicSpeak opened without your saved data” appears at
+        the top of the settings, with the buttons <strong>How to prevent it</strong> (leads here) and
+        <strong>Load a backup</strong>.</p>
+      <p>To prevent it you do not need to turn off the clean-up: just add PicSpeak to the exceptions, so the browser keeps
+        deleting other sites’ data but not PicSpeak’s. The same advice, in brief, is also in
+        <span class="where"><span>Settings</span><span>Security</span></span>, under “Keep the data”.</p>
+      <ul>
+        <li><strong>Edge:</strong> type <strong>edge://settings/clearBrowsingDataOnClose</strong> in the address bar
+          (or <span class="where"><span>Settings</span><span>Privacy, search, and services</span><span>Choose what to
+          clear every time you close the browser</span></span>). Open the item “Cookies and other site data” and, next to
+          “Don’t clear”, tap “Add” and type <strong>mcdepltestenv.github.io</strong>. The exception is under “Cookies”
+          even though PicSpeak does not use cookies: for Edge that item covers all the data a site saves on the device,
+          including PicSpeak’s boards.</li>
+        <li><strong>Chrome:</strong> type <strong>chrome://settings/content/siteData</strong> in the address bar (or
+          <span class="where"><span>Settings</span><span>Privacy and security</span><span>Site
+          settings</span><span>On-device site data</span></span>). In the list of sites that can always save data, that
+          is whose data is not deleted when closing, tap “Add” and type <strong>mcdepltestenv.github.io</strong>.</li>
+        <li><strong>Clean-up programs:</strong> remove the browser from the automatic clean-up, or at least the site
+          data.</li>
+      </ul>
+      <p>Then load the latest backup (see <a href="#backup">Make a backup and restore it</a>): from then on PicSpeak
+        remembers everything even after closing.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="backup" data-search>
+      <h3>Make a backup and restore it</h3>
+      <p>The backup is a single <strong>.picspeak</strong> file with all the work done: boards with images and photos,
+        usage habits and contexts, saved templates, appearance and settings. It is there so you lose nothing and to move
+        to another device. The <strong>PIN never goes</strong> into the file. With the
+        <a href="#pin-privacy">privacy PIN</a> this page only opens after you enter it, because the backup contains the
+        child’s habits.</p>
+      <h4>Saving a backup</h4>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a> and open
+          <span class="where"><span>Settings</span><span>Backup and restore</span></span>.</li>
+        <li>In <strong>Local backup</strong> tap <strong>Save backup…</strong>.</li>
+        <li>Type the <strong>profile name</strong>: a nickname or initials are better than first name and surname. It
+          appears in the file name, together with date and time (for example
+          <code>PicSpeak-Luca-2026-11-23-2130.picspeak</code>), so you can tell straight away whose backup it is and when
+          it was made.</li>
+        <li>If you wish, type a <strong>password</strong> (at least 4 characters, better 8 or more) and repeat it. It is
+          optional: leaving both fields empty saves the backup without a password. Even with the password, the profile
+          name and the date stay readable, to help you recognise the file.</li>
+        <li>Tap <strong>Save backup</strong>. The file goes into the Downloads folder; on iPad and iPhone you choose
+          where to keep it in the Files app.</li>
+      </ol>
+      <p>When the file is ready, “Backup prepared at…” appears in green under the button, with the time. If something
+        goes wrong, the text is red and gives the reason. While it is working the button turns grey and says
+        “Saving…”, so it is not tapped twice by mistake. The same happens with the folder’s <strong>Save now</strong>
+        and with Dropbox’s <strong>Update now</strong> and <strong>Save a copy</strong>.</p>
+      <p>Before handing over the file, PicSpeak reopens it by itself, as a restore would, and checks that all the boards,
+        all the templates and all the images are there. If something does not add up it makes the backup again from the
+        start; only if that does not work either does a notice appear and the file is not saved.</p>
+      <p>Under the button you see the date of the last backup saved from this device for the profile in use. The profile
+        name can also be changed with <strong>Change…</strong>, next to “Profile name”.</p>
+      <h4 id="promemoria-backup">Backup reminder</h4>
+      <p>If the profile does not have the <a href="#backup-online">online backup</a> connected on this device, PicSpeak
+        reminds you to save a backup (a working <a href="#backup-cartella">folder backup</a> also makes it unnecessary):
+        the first time after a week of use, then when the last backup is more than a month old. Only the adult sees the
+        reminder, never the child: an orange dot on the <strong>Settings</strong> button and a box at the top of the
+        settings with <strong>Save a backup</strong> and <strong>Later</strong>. “Later” puts it off for a week; after a
+        backup it disappears by itself.</p>
+      <h4 id="backup-fermo">When an automatic backup stops</h4>
+      <p>If the <a href="#backup-cartella">folder backup</a> has been stopped for more than a day (the browser asks for
+        permission again, or the folder can no longer be found), or the <a href="#backup-online">Dropbox backup</a> needs
+        reconnecting, is full or has been failing for more than a day, an <strong>orange dot</strong> appears on the
+        settings gear. Inside, the dot is also next to <strong>Backup and restore</strong> and then on the title of the
+        section to fix, which opens by itself: just follow the dots. Once the problem is solved, they disappear by
+        themselves. The child never sees them. Short problems, such as the network being down for a few hours, solve
+        themselves and make nothing appear.</p>
+      <p class="warn">The file contains the child’s photos and habits: keep it carefully. If you set a password and forget
+        it, the backup can no longer be opened: nobody can recover it.</p>
+      <h4>Restoring a backup</h4>
+      <ol class="steps">
+        <li>In <strong>Restore</strong> tap <strong>Restore…</strong>. If you have connected Dropbox, choose
+          <strong>A file on the device</strong>; then choose the .picspeak file.</li>
+        <li>If the backup has a password, type it.</li>
+        <li>PicSpeak shows whose backup it is, when and from which device it was saved, with which
+          <a href="#novita">version of PicSpeak</a> (for example “Created with PicSpeak v1.0”; older backups do not have
+          it) and what it contains, and asks where to restore it:
+          <ul>
+            <li><strong>In a new profile</strong>: a profile is created with the backup’s name and all its content; the
+              profile in use stays as it is and you find it again in <a href="#profili">Profiles</a>. This is the
+              highlighted choice when the backup belongs to another person. If there is already a profile with that
+              name, the new one gets a number, for example “Luca (2)”.</li>
+            <li><strong>In the profile in use</strong>: the backup takes the place of the profile in use. This is the
+              highlighted choice when the backup has the same name as the profile in use.</li>
+          </ul>
+        </li>
+        <li>In the profile in use, then choose <strong>Restore everything</strong> or <strong>Choose what to restore</strong>.</li>
+      </ol>
+      <p><strong>Restore everything</strong> replaces everything there is with the content of the backup. Before
+        confirming you can tap <strong>First save a backup of the current state</strong>. The PIN stays the device’s.</p>
+      <p>With <strong>Choose what to restore</strong> you decide part by part; those left on “No” do not change:</p>
+      <ul>
+        <li><strong>Boards</strong>: <em>Replace</em> (the current boards can be recovered from
+          <span class="where"><span>Boards</span><span>Recovery</span><span>Restore previous boards</span></span>) or
+          <em>Add</em> (the backup’s boards come in as a folder on Home, with the profile name and the date).</li>
+        <li><strong>Usage habits and contexts</strong>: <em>Merge</em> (contexts with the same name are updated; counts
+          are added up only if the backup belongs to another profile: if it belongs to the same profile, for example the
+          copy in the folder or on Dropbox, touches already there are not counted twice and the statistics stay right)
+          or <em>Replace</em>.</li>
+        <li><strong>Saved templates</strong>: are added to those already there.</li>
+        <li><strong>Appearance</strong> and <strong>Other settings</strong>: take the place of the current ones.</li>
+      </ul>
+      <p>Restoring never gets stuck: if the file is damaged (for example during a copy), PicSpeak recovers everything it
+        can and at the end says what was missing. Tiles with a damaged image show the word and the image can be put back
+        from the tile’s editing.</p>
+      <p>At the end PicSpeak restarts. Left out of the backup are the choice about internet use, which stays the
+        device’s, and downloaded symbol packs (Mulberry, OpenMoji): if they are needed, a notice reminds you to download
+        them again from <span class="where"><span>Settings</span><span>Symbols</span></span>. Twemoji emoji and free
+        images from the internet (Openverse, Wikimedia Commons), which are searched online, also stay on or off as they
+        were on this device: if they were on in the backup, a notice reminds you and they can be turned on from the same
+        page.</p>
+      <h4>Resuming automatic copies after a restore</h4>
+      <p>The backup also remembers whether the profile saved copies by itself in a <a href="#backup-cartella">folder</a>
+        or on <a href="#backup-online">Dropbox</a> (together with <strong>Other settings</strong>). The permission to
+        write to the folder, the connection to Dropbox and the copies’ password, instead, are never in the file: after
+        the restore they have to be given again, and PicSpeak reminds you.</p>
+      <ul>
+        <li>In the final restore window a notice says which automatic copies there were.</li>
+        <li>A dot on the gear leads to <span class="where"><span>Settings</span><span>Backup and restore</span></span>.
+          There, in the folder or Dropbox section, an orange line says where the profile used to save.</li>
+        <li>For the folder tap <strong>Choose folder…</strong> and choose it again (if the copies had a password, type it
+          again). For Dropbox tap <strong>Connect Dropbox</strong>, or <strong>Turn on for this profile</strong> if
+          Dropbox is already connected for another profile. The <strong>Manual</strong> or <strong>Automatic</strong>
+          choice comes back by itself as it was in the backup.</li>
+        <li>As soon as the copy starts again the line disappears. If you no longer need that copy tap <strong>No longer
+          needed</strong>.</li>
+      </ul>
+      <p>The child’s screen never shows these notices.</p>
+      <p>For a copy on Dropbox, which can also save itself, see <a href="#backup-online">Online backup with Dropbox</a>.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="backup-cartella" data-search>
+      <h3>Backup to a folder (computer only)</h3>
+      <p>On a computer PicSpeak can save the backup in a folder you choose: a folder on the computer, a USB stick, an
+        external drive or a folder already synced with a service you use (for example OneDrive or Google Drive). It is
+        the same <strong>.picspeak</strong> file as the backup to a file, with the optional password. By default it
+        updates by itself a few minutes after each change, straight away when you leave the settings and when the app
+        is closed or hidden; if you prefer, it only saves when you ask (see <a href="#cartella-manuale">Manual or
+        automatic</a>). It also works together with the <a href="#backup-online">online backup with Dropbox</a>.</p>
+      <p class="warn">It can be done <strong>only on PC and Mac, with Chrome or Edge</strong>. It cannot be done on
+        phones and tablets, neither Android nor iPad or iPhone, nor with Safari or Firefox: there the section says so and
+        points to the online backup with Dropbox.</p>
+      <h4>A copy online too, always working locally</h4>
+      <p>If you already have the <strong>OneDrive</strong>, <strong>Google Drive</strong>, <strong>iCloud Drive</strong>
+        or <strong>Dropbox</strong> program installed on the computer, choose as the backup folder a folder that program
+        syncs (for example inside “OneDrive” or “Google Drive”). PicSpeak only writes on the computer; it is then the
+        service’s program that takes the copy online by itself, as it does with your other files. This way you have a
+        safe copy even if the computer breaks, without connecting any account to PicSpeak. The file contains the child’s
+        personal data: in a synced folder a password is even more advisable.</p>
+      <h4>Turning it on</h4>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a> and open
+          <span class="where"><span>Settings</span><span>Backup and restore</span><span>Backup to a folder</span></span>.</li>
+        <li>Tap <strong>Choose folder…</strong>. A window reminds you what is in the file and asks for an optional
+          <strong>password</strong> (at least 4 characters, repeated twice), as for the backup to a file.</li>
+        <li>Choose the folder and confirm that PicSpeak can edit its files.</li>
+        <li>The first copy is saved straight away. Below appear the folder, the file name, the time of the last copy and
+          whether the file is password-protected.</li>
+      </ol>
+      <p class="warn">The file contains <strong>the child’s personal data</strong>: boards with photos, usage habits
+        (which words they use, when and where) and contexts. Anyone who opens the folder can read it, including on a sync
+        service such as OneDrive or Google Drive, if it has no password. Choose a folder that is only yours and, better
+        still, a password: you need it to restore the file and, if you forget it, nobody can recover it. The password is
+        not written down anywhere: on the computer there is only a key that PicSpeak uses for the copies. The password
+        protects the files in the folder (USB stick, OneDrive, Google Drive…), not the computer: whoever uses PicSpeak on
+        this computer still sees the boards, as always. With the <a href="#pin-privacy">privacy PIN</a> the folder choice
+        only opens after you enter it. To change the password tap <strong>Change…</strong> and choose the folder
+        again.</p>
+      <p>In the folder PicSpeak only writes its own files, one per profile, with the profile name:
+        <code>PicSpeak-Luca-automatico-3fa2.picspeak</code>, always the latest version, and one copy per day
+        (<code>PicSpeak-Luca-automatico-3fa2-2026-11-28.picspeak</code>), of which it keeps the last 7. The last four
+        letters or digits tell apart two profiles with the same name. The other files in the folder, including backups
+        saved by hand, are never touched. Each profile chooses its own folder.</p>
+      <h4 id="cartella-manuale">Manual or automatic</h4>
+      <p>In <strong>Updating</strong> choose how the copy in the folder is saved, with the same two choices as the
+        <a href="#backup-online">online backup with Dropbox</a>. For the folder it starts on <strong>Automatic</strong>.</p>
+      <ul>
+        <li><strong>Automatic</strong>: the copy saves itself, as described above.</li>
+        <li><strong>Manual</strong>: PicSpeak does not write in the folder until you tap <strong>Save now</strong>.
+          If there are changes not yet saved, the line at the top says “Changes waiting to be saved” and the button turns
+          blue. The browser permission is only asked for when you tap <strong>Save now</strong>.
+          If you do not save for more than a month, the <a href="#promemoria-backup">backup reminder</a> comes back.</li>
+      </ul>
+      <p>The choice applies to the profile in use on this computer, stays even when you change folder and goes into the
+        backup. When you go back to <strong>Automatic</strong> the pending changes are saved straight away.</p>
+      <h4>Not having to give permission every time</h4>
+      <p>To protect your files, after the browser has been closed and reopened Chrome and Edge may ask again for
+        permission to write to the folder. PicSpeak never asks for it in front of the child: it asks when the adult
+        enters the settings, or you give it again with <strong>Allow</strong> in the section. Meanwhile the changes are
+        still to be saved and are not lost.</p>
+      <ul>
+        <li>When the browser asks for permission, choose <strong>Allow on every visit</strong>: from then on it will not
+          ask again.</li>
+        <li>If that choice does not appear, install PicSpeak as an app (the install icon on the right of the address
+          bar, see <a href="#installare">install PicSpeak</a>), open it from the app and choose the folder again:
+          installed apps keep the permission.</li>
+        <li>If you removed the permission in the browser settings, or moved or deleted the folder, the section says so:
+          tap <strong>Allow</strong> or <strong>Change…</strong> to choose another one.</li>
+      </ul>
+      <p><strong>Save now</strong> saves straight away, for example before removing the USB stick: under the button
+        “Saved at…” appears in green with the time, or in red the reason if the copy failed (for example folder not
+        reachable). <strong>Stop</strong> stops the copies of this profile; files already saved stay in the folder. To
+        go back to a copy you use <strong>Restore…</strong> and choose the file from the folder, as for
+        <a href="#backup">a backup to a file</a>, typing the password if there is one.</p>
+      <p>So as not to slow things down, when only the child’s taps change (the habits) the file is rewritten at most once
+        an hour, during a pause by the child, and in any case straight away when the app is closed or hidden; after the
+        adult’s changes, every few minutes and straight away when leaving the settings.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="backup-online" data-search>
+      <h3>Online backup with Dropbox</h3>
+      <p>With the online backup PicSpeak saves a copy of everything in your Dropbox: boards with images and photos,
+        usage habits and contexts, saved templates, appearance and settings. The PIN never goes into the copy. A Dropbox
+        account is all you need, even a free one.</p>
+      <p>PicSpeak uses <strong>only its own folder</strong> <code>Apps/PicSpeak</code> in your Dropbox: it does not see,
+        change or delete any other file. Dropbox itself guarantees this.</p>
+      <p class="tip">The copies on Dropbox do not have their own password: your Dropbox account protects them. Use a
+        strong password and turn on Dropbox’s two-step verification. The copies take up space (up to 10 daily copies,
+        plus named copies): if Dropbox is full, PicSpeak says so and stops saving until you free up space.</p>
+      <h4>Connecting Dropbox</h4>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a> and open
+          <span class="where"><span>Settings</span><span>Backup and restore</span></span>.</li>
+        <li>In <strong>Online backup</strong> tap <strong>Connect Dropbox</strong>. The Dropbox page opens in a new
+          tab.</li>
+        <li>Sign in with your Dropbox account and tap <strong>Allow</strong>. Dropbox shows a code.</li>
+        <li>Copy the code, go back to PicSpeak, paste it in the <strong>Paste the Dropbox code</strong> window and tap
+          <strong>Connect</strong>. The first copy starts straight away.</li>
+      </ol>
+      <p>The online backup applies to the <strong>profile in use</strong> and only on this device. If there are other
+        profiles on the same device (for example other children), their copies do not go to Dropbox until you decide:
+        in their profile tap <strong>Turn on for this profile</strong> and choose the account.</p>
+      <ul>
+        <li>You can use an account already connected on this device (the same Dropbox as another profile)…</li>
+        <li>…or <strong>Connect another Dropbox account</strong>, for example another family’s on a school tablet.
+          When connecting you give it a name (for example “Smith family Dropbox”) to recognise it: PicSpeak does not ask
+          Dropbox for the name or the email.</li>
+      </ul>
+      <p><strong>Disconnect</strong> turns off the online backup only for that profile; if no other profile uses the
+        same account, PicSpeak also loses access to that Dropbox. On another device you connect it the same way.</p>
+      <p>Among the first items of the section there is <strong>Privacy</strong>: <strong>Read</strong> opens the page
+        that explains where the online copies go, who can see them and how to protect them. The page is in the language
+        chosen for PicSpeak (Italian, English or Spanish); at the bottom there are links to read it in the other
+        languages.</p>
+      <h4>Manual or automatic</h4>
+      <p>In <strong>Updating</strong> choose how the copy is saved. It starts on <strong>Manual</strong>.</p>
+      <ul>
+        <li><strong>Manual</strong>: PicSpeak does not send or receive anything by itself. Tap <strong>Update now</strong>
+          when you want to save the changes to Dropbox and get those from the other devices straight away;
+          <strong>Save a copy</strong> also saves a named copy. Under the button a green line with the time confirms
+          that the copy is on Dropbox; if it is red it says why it failed (for example no internet). If you forget, the
+          copy on Dropbox falls behind: the line at the top says “Changes waiting to be sent”. If you do not update the
+          copy for more than a month, the <a href="#promemoria-backup">backup reminder</a> comes back.</li>
+        <li><strong>Automatic</strong>: the copy saves itself and, with several devices, changes also reach the others by
+          themselves.</li>
+      </ul>
+      <p>The choice applies to the profile in use on this device: for example the home tablet on Automatic and the phone
+        on Manual. With several devices on Manual, if you change the boards on two of them before updating, PicSpeak is
+        more likely to ask you which version to keep.</p>
+      <h4>How copies are saved</h4>
+      <ul>
+        <li><strong>Up-to-date copy</strong>: on Automatic it saves itself a couple of minutes after a change, and in any
+          case at most every 5 minutes while PicSpeak is in use, and straight away when you leave adult mode. Without
+          internet the changes wait and are sent as soon as the connection is back. If for internet you chose
+          <strong>Wi-Fi only</strong> and the device knows it is on mobile data (this happens on Android), automatic
+          copies wait for Wi-Fi. On Manual, and on Automatic too whenever you like, you save it with
+          <strong>Update now</strong>.</li>
+        <li><strong>Daily copies</strong>: each day on which the copy is saved, a copy of that day is also kept. The last
+          10 are kept; older ones are deleted by themselves.</li>
+        <li><strong>Named copies</strong>: with <strong>Save a copy</strong> you make a copy of everything as it is now,
+          with a name if you like (for example “before the holidays”). It stays on Dropbox until you delete it (see
+          <a href="#cancellare-copie-online">Delete the copies you do not need</a>).</li>
+        <li>Before a restore or <strong>Delete everything</strong> PicSpeak also saves a safety copy (the last 5 are
+          kept).</li>
+      </ul>
+      <p>Each profile has its own copies, in a folder with the profile name, for example <code>Luca B</code>: this way on
+        Dropbox you can tell straight away which child they belong to. If two profiles have the same name, the second
+        becomes <code>Luca B (2)</code>. If you change the profile name, the folder is renamed by itself. The name can be
+        seen on Dropbox: if you prefer, use only the first name and the initial of the surname (it is changed in
+        <a href="#profili">Profiles</a>). Do not rename or move by hand the folders and files inside
+        <code>Apps/PicSpeak</code>.</p>
+      <p>Under the title you see the date of the last copy and whether there are pending changes. PicSpeak does not ask
+        Dropbox for your name or email.</p>
+      <h4>Going back to a copy</h4>
+      <ol class="steps">
+        <li>In <strong>Restore</strong> tap <strong>Restore…</strong> and choose <strong>A copy on Dropbox</strong>.</li>
+        <li>If there are several profiles on Dropbox, choose the one to restore.</li>
+        <li>Choose the copy. Under each item there is the date and what it is for:
+          <ul>
+            <li><strong>The latest copy</strong>: everything as it was at the last automatic copy. It is the right choice
+              to get everything back on a new device or after <strong>Delete everything</strong>. If you restore the
+              profile you are using, it appears at the bottom as <strong>Latest copy (same as now)</strong>, because it
+              is almost the same as what you already have.</li>
+            <li><strong>Copy “…”</strong>: the copies you saved, with the name you wrote.</li>
+            <li><strong>Daily copy</strong>: how it was on the morning of that day, to go back to before a wrong
+              change.</li>
+            <li><strong>Automatic copy before a restore or an erase</strong>: to undo that operation.</li>
+          </ul>
+          Choosing does not change anything yet: first you see what the copy contains and confirm.</li>
+        <li>From here you continue as in <a href="#backup">Restoring a backup</a>: in a new profile or in the one in
+          use, everything or part by part.</li>
+      </ol>
+      <p>On a new device, or after <strong>Delete everything</strong>, connect Dropbox and use <strong>A copy on
+        Dropbox</strong> as above. Then choose the settings protection again.</p>
+      <h4 id="cancellare-copie-online">Delete the copies you do not need</h4>
+      <p>Named copies stay until you delete them, and daily and safety copies can also be removed before they are
+        deleted by themselves. From the app you can only delete the copies of the profile you are using: those of other
+        profiles can be restored, but not deleted.</p>
+      <ol class="steps">
+        <li>In <strong>Restore</strong> tap <strong>Restore…</strong> and choose <strong>A copy on Dropbox</strong>.</li>
+        <li>If there are several profiles on Dropbox, choose the one in use (it is marked “this profile”).</li>
+        <li>Next to each copy that can be deleted there is the <strong>bin</strong>. Tap it and confirm with
+          <strong>Delete</strong>. The list updates and you can delete others, or close.</li>
+      </ol>
+      <p>The latest copy has no bin: it keeps the profile up to date and serves the other devices. To stop using Dropbox
+        there is <strong>Disconnect</strong>. Deleting a copy changes nothing on the device. If you made a mistake, the
+        copy stays for a while in the Dropbox bin (usually 30 days) and you can recover it from there.</p>
+      <p><strong>From the Dropbox website or app</strong> you can delete the copies of any profile:</p>
+      <ol class="steps">
+        <li>Go into your Dropbox and open the <code>Apps/PicSpeak</code> folder (in Italian
+          <code>Applicazioni/PicSpeak</code>).</li>
+        <li>Open the folder with the profile name, for example <code>Luca B</code>.</li>
+        <li>Delete the files you do not need: <code>foto-…</code> are the named copies, <code>giorno-…</code> the daily
+          copies, <code>prima-…</code> the safety copies. The name contains the date, for example
+          <code>foto-2026-11-25-…</code>.</li>
+      </ol>
+      <p class="tip">If that profile is still connected to Dropbox on some device, do not delete
+        <code>profilo.json</code>, <code>attuale-completo.picspeak</code>, <code>attuale-abitudini.picspeak</code> or the
+        <code>abitudini-…</code> files: they are needed for copies and syncing. A profile you no longer use can be
+        removed completely by deleting its folder. Deleted files stay in the Dropbox bin for a while (usually 30
+        days).</p>
+      <h4>The same profile on several devices</h4>
+      <p>If the child uses PicSpeak on several devices (for example the home tablet and the school one), you can make
+        them have the same boards and have suggestions take into account the words used on all of them.</p>
+      <ol class="steps">
+        <li>On the first device the profile’s online backup must already be on.</li>
+        <li>On the other device, in <strong>Online backup</strong>, tap <strong>Open a profile</strong> (if Dropbox is not
+          connected yet, connect it: the list appears by itself).</li>
+        <li>Choose the child’s profile. A new profile is created with everything as it is on Dropbox: boards, photos,
+          contexts and settings. The profile you were using stays as it was, and nothing changes on Dropbox.</li>
+      </ol>
+      <p>The list only shows profiles that are not yet on this device, with the date of the last copy and the device that
+        made it. With <strong>From another Dropbox account</strong> you can also open the profile of a child saved on
+        another Dropbox, for example the parents’ one on the therapist’s tablet.</p>
+      <p>From then on:</p>
+      <ul>
+        <li><strong>Boards, photos, contexts and settings</strong>: when you change them on one device, they also reach
+          the others (on Manual, after <strong>Update now</strong> on both). So as not to disturb the child while using
+          them, they only arrive when PicSpeak opens or comes back to the foreground, or when an adult leaves adult mode.
+          The screen choices (keep the screen on, full screen), instead, stay specific to each device.</li>
+        <li><strong>Words used</strong>: each device only counts the words tapped on it and reads those of the others.
+          Each use counts only once: if the child says “want biscuit” 3 times at home and 2 at school, both devices count
+          5, however many times they exchange copies. Contexts too (for example “SCHOOL”, Monday to Friday in the
+          morning) use the words from all devices, each on the day and at the hour it was used.</li>
+        <li><strong>Two different versions</strong>: if the boards are changed on two devices while one of them is
+          offline, when they meet again PicSpeak does not choose by itself. As soon as an adult enters adult mode the
+          <strong>Two different versions</strong> window appears: choose <strong>Keep the one on this device</strong> or
+          <strong>Keep the one on Dropbox</strong>. The one you do not choose is not lost: it stays among the copies as
+          <strong>Automatic copy before a restore or an erase</strong>. Until you choose, the same question stays in
+          <strong>Online backup</strong> with the <strong>Choose which to keep</strong> button. The words used by the
+          child keep being exchanged.</li>
+        <li>If you delete the profile from a device, the words from the other devices that it had downloaded are also
+          deleted from that device. The copies stay on Dropbox.</li>
+      </ul>
+      <h4>If a device is lost or stolen</h4>
+      <p>With the PIN nobody can change boards or settings. Whoever finds the device could, however, tap the tiles and
+        change the suggestions on the other devices. To stop this:</p>
+      <ol class="steps">
+        <li>On another device, in <strong>Online backup</strong>, tap <strong>See the devices</strong>. For each device
+          you see the name (or the type, for example “iPad, Safari”) and when it last sent something. With
+          <strong>Give a name</strong> on “This device” you can call it, for example, “School tablet”: the name can only
+          be changed from the device itself.</li>
+        <li>Tap <strong>Exclude</strong> next to the lost one and confirm. The words used on it stop counting
+          straight away, including those that have already arrived, and as soon as it connects it stops syncing.</li>
+        <li>To also remove its connection to Dropbox: on the Dropbox website open <strong>Settings</strong>, then
+          <strong>Connected apps</strong> (address <code>dropbox.com/account/connected_apps</code>), and remove
+          <strong>PicSpeak</strong>. This removes the connection from all devices: on the others tap <strong>Connect
+          Dropbox</strong> again (the copies on Dropbox stay).</li>
+        <li>If someone changed the boards (only possible with the PIN), go back to an earlier <strong>Daily
+          copy</strong> with <strong>Restore…</strong> → <strong>A copy on Dropbox</strong>.</li>
+      </ol>
+      <p>The profile on the excluded device stays as it was. If you find it again, on that device tap
+        <strong>Open a profile</strong> and reopen the child’s profile; the old one can be deleted from
+        <strong>Profiles</strong>.</p>
+      <h4>A new device</h4>
+      <p>On the new device connect the same Dropbox. If there are already profiles there, PicSpeak asks straight away
+        whether you want to continue with one of them: the list shows the name, the date of the last copy and the device
+        that made it. Choose the child’s profile: boards, photos, contexts and settings arrive from Dropbox, and from then
+        on the new device syncs with the others. Nothing is replaced on Dropbox. For a different child choose
+        <strong>No, save as a new profile</strong> instead. Other children are then added with <strong>Open a
+        profile</strong>.</p>
+      <h4>Disconnecting</h4>
+      <p>With <strong>Disconnect</strong> PicSpeak stops saving and loses access to Dropbox. Copies already saved stay in
+        your Dropbox. If Dropbox asks you to reconnect (for example after removing the permission from the Dropbox
+        website), tap <strong>Reconnect</strong> and repeat the connection steps.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="ripristino" data-search>
+      <h3>Reset the app</h3>
+      <p>In the <strong>Reset the app</strong> section of
+        <span class="where"><span>Settings</span><span>Backup and restore</span></span> there are two commands. To
+        recover a backup, use <a href="#backup">Restore</a> instead.</p>
+      <h4>Going back to the initial settings</h4>
+      <p>If you have tried many adjustments and want to start again:</p>
+      <ol class="steps">
+        <li><a href="#pin">Unlock the settings</a>.</li>
+        <li>Open <span class="where"><span>Settings</span><span>Backup and restore</span></span>.</li>
+        <li>In <strong>Reset the app</strong> tap <strong>Initial settings…</strong> next to “Back to the initial
+          settings” and confirm.</li>
+      </ol>
+      <p>Appearance, colours, background, tile size, voice, language, the “Touch” and sentence choices, prediction,
+        printing, symbol sources, keep the screen on and full screen go back to how they were at the first opening.
+        Boards, images and photos, usage habits, saved templates, the choice about internet use and the PIN
+        <strong>stay as they are</strong>. PicSpeak restarts and goes back to communication mode.</p>
+      <h4>Deleting everything and starting from scratch</h4>
+      <p>To hand the device over to another person or really start again from the beginning, the same section has
+        <strong>Delete everything…</strong>. It deletes from this device boards, images and photos, usage habits,
+        templates, downloaded symbols, settings and PIN; PicSpeak starts again as the first time, with just the 3-second
+        long press.</p>
+      <ol class="steps">
+        <li>The first warning reminds you that afterwards everything can only be recovered from a backup. If you have not
+          made one yet tap <strong>First save a backup</strong> (see <a href="#backup">Make a backup</a>).</li>
+        <li>Tap <strong>Continue</strong>, type the current PIN and the word <strong>DELETE</strong>, then
+          <strong>Delete everything</strong>.</li>
+      </ol>
+      <p class="warn">Deleting cannot be undone.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="crediti" data-search>
+      <h3>Find credits and licences</h3>
+      <p>From the three-dot menu choose <strong>Credits</strong> (no PIN needed); the same texts are in
+        <span class="where"><span>Settings</span><span>General</span><span>Credits and licences</span></span>. You find the
+        authors of the symbols used, the licences and the privacy information. A collection or service only appears if you
+        have turned it on or already use its images: with the sources off the list stays short.</p>
+      <p>If you use ARASAAC pictograms outside PicSpeak too (for example printed), include this sentence:</p>
+      <blockquote>Pictogram author: Sergio Palao. Origin: ARASAAC (http://www.arasaac.org). Licence: CC (BY-NC-SA).
+        Owner: Government of Aragon (Spain).</blockquote>
+      <p>For free images from the internet (Openverse, Wikimedia Commons) the Credits list, for each one, the word, the
+        author, the licence and the address of the original page: include them if you use those images outside
+        PicSpeak.</p>
+      <p>PicSpeak is free and non-commercial, and will always stay free; its code is licensed under GNU AGPL-3.0.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <!-- ===================== AIUTO ===================== -->
+    <h2 class="chapter" data-hide-on-search>Help</h2>
+
+    <section id="novita" data-search>
+      <h3>Version and what’s new</h3>
+      <p>Each version of PicSpeak has a number with two parts separated by a dot, for example <strong>v1.0</strong>.
+        The first number goes up with important changes, the second with smaller improvements, which do not change the
+        way PicSpeak is used.</p>
+      <ul>
+        <li>The version in use is written at the bottom of the <a href="#menu">three-dot menu</a> and in
+          <span class="where"><span>Settings</span><span>General</span><span>Version</span></span>. Mention it if you ask
+          for help.</li>
+        <li>In <span class="where"><span>Settings</span><span>General</span><span>Version</span></span> the
+          <strong>What’s new</strong> button opens the page with what changes from one version to the next, in
+          PicSpeak’s language (with Spanish, for now, the English one). It opens even without internet; “Back to
+          PicSpeak” takes you back to the board.</li>
+        <li>Each backup remembers which version it was created with, and restoring shows it.</li>
+        <li>PicSpeak updates itself when the device is connected to the internet: there is nothing to download.</li>
+      </ul>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="stampa-guida" data-search>
+      <h3>Print this guide</h3>
+      <p>The guide can be kept on paper, for example in the speech therapy notebook or to leave at school.</p>
+      <ol class="steps">
+        <li>Tap <strong>Print</strong> at the top right of this page. The guide is prepared for <strong>A4</strong>
+          sheets, with all the pictures and the page number at the bottom.</li>
+        <li>In the print window choose the printer, or “Save as PDF” to get a file. On iPad and iPhone tap the share
+          button in the preview and save to the Files app.</li>
+        <li>If the printer offers another format (for example “Letter”), choose <strong>A4</strong>.</li>
+      </ol>
+      <p class="tip">To print only a part, enter the pages in the print window. On a computer you can also use the
+        Ctrl+P shortcut (⌘+P on a Mac): the result is the same.</p>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="problemi" data-search>
+      <h3>If something goes wrong</h3>
+      <dl class="faq">
+        <dt>I forgot the PIN.</dt>
+        <dd>In the PIN window tap <strong>Forgot your PIN?</strong> and type the recovery code.</dd>
+        <dt>I forgot the PIN and lost the recovery code.</dt>
+        <dd>The PIN cannot be bypassed, but the work is not lost if you have a backup (the PIN never goes into backups):
+          <ol class="steps">
+            <li>In the browser settings delete the PicSpeak site data, then reopen it: it will start empty.</li>
+            <li>Choose the protection again (and, if you like, a new PIN with its recovery code).</li>
+            <li>With the online backup: connect the same Dropbox and, at the question “Profiles already on Dropbox”, choose
+              the child’s profile (see <a href="#backup-online">Online backup with Dropbox</a>). With a backup file: use
+              <strong>Restore…</strong>.</li>
+          </ol>
+          Boards, photos, habits, contexts and settings come back; the protection stays the one chosen again.</dd>
+        <dt>The child opened the menu.</dt>
+        <dd>If you chose the sum or the PIN, without solving it they can only read the credits or this guide; “Close” or
+          “Back to PicSpeak” take them back to the board. Nothing is changed.</dd>
+        <dt>The menu does not open.</dt>
+        <dd>Keep your finger still on the three dots for the whole time chosen (3 seconds to start with), until the blue
+          bar at the top is full.</dd>
+        <dt>The child opens the settings by themselves.</dt>
+        <dd>In <span class="where"><span>Settings</span><span>Security</span></span> choose <strong>Sum</strong> or
+          <strong>PIN</strong>, or make the press on the three dots longer.</dd>
+        <dt>The tiles are too small or too big.</dt>
+        <dd>Use − and + in the top bar with the settings unlocked (see <a href="#misura">Make tiles bigger or
+          smaller</a>). With the fixed grid the size depends on the number of columns.</dd>
+        <dt>The pictures and words of the sentence are too small.</dt>
+        <dd>Make the sentence strip taller (see <a href="#frase-grande">Make the sentence bigger</a>).</dd>
+        <dt>A tile only shows the word.</dt>
+        <dd>The pictogram was not downloaded: connect to the internet and use <strong>Download … pictograms</strong> in
+          <span class="where"><span>Settings</span><span>Boards</span><span>Recovery</span></span>, or choose a symbol
+          from the tile’s editing.</dd>
+        <dt>The voice cannot be heard.</dt>
+        <dd>Check the volume and the device’s silent switch, then test the voice in
+          <span class="where"><span>Settings</span><span>Voice and sentence</span></span>. With “Sentence only” the words
+          are heard only by tapping the speaker.
+          If a device voice does not work, PicSpeak tries again by itself with another device voice (or, if there are
+          none, with the default one). If it stays silent: on Android turn up the <strong>media</strong> volume (not the
+          ringer), check the speech engine in <strong>Phone settings › Accessibility › Text-to-speech output</strong>
+          (with its listening test) and close and reopen the browser; on iPad and iPhone close and reopen PicSpeak.</dd>
+        <dt>A tile does not respond to touch.</dt>
+        <dd>Perhaps “Hold to select” or “Ignore repeated touches” is on (see <a href="#tocco">Touch</a>).</dd>
+        <dt>I cannot move a tile.</dt>
+        <dd>It is locked: remove “Position locked” from its editing, or “Lock the position of all tiles”
+          (see <a href="#posizioni">Positions</a>).</dd>
+        <dt>I changed too many settings and cannot find the original ones.</dt>
+        <dd>See <a href="#ripristino">Going back to the initial settings</a>: boards, photos and PIN stay.</dd>
+        <dt>I changed tablet, or I deleted the browser data.</dt>
+        <dd>If you have a backup, use <a href="#backup">Restore</a> on the new device and choose “Restore everything”.
+          The settings protection is chosen again.</dd>
+        <dt>I replaced the boards by mistake.</dt>
+        <dd><span class="where"><span>Settings</span><span>Boards</span><span>Recovery</span><span>Restore previous boards</span></span>.</dd>
+      </dl>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <section id="parole" class="az" data-hide-on-search>
+      <h3>A to Z word index</h3>
+      <ul class="az-list">
+        <li><a href="#accesso-guidato">App pinning (Android)</a></li>
+        <li><a href="#simboli">ARASAAC</a></li>
+        <li><a href="#schermo">Back arrow</a></li>
+        <li><a href="#backup">Backup</a></li>
+        <li><a href="#backup">Backup and restore</a></li>
+        <li><a href="#backup">Backup password</a></li>
+        <li><a href="#promemoria-backup">Backup reminder</a></li>
+        <li><a href="#frase-grande">Bigger sentence</a></li>
+        <li><a href="#aspetto">Black and white</a></li>
+        <li><a href="#colori">Colours by word type</a></li>
+        <li><a href="#contesti">Contexts</a></li>
+        <li><a href="#crediti">Credits</a></li>
+        <li><a href="#dati">Data and privacy</a></li>
+        <li><a href="#riparte-da-capo">Data deleted on closing</a></li>
+        <li><a href="#conservazione">Data retention</a></li>
+        <li><a href="#non-salva">Data that is not saved</a></li>
+        <li><a href="#ripristino">Delete everything</a></li>
+        <li><a href="#cancellare-copie-online">Deleting copies on Dropbox</a></li>
+        <li><a href="#eliminare">Deleting tiles and folders</a></li>
+        <li><a href="#modelli">Export</a></li>
+        <li><a href="#colori">Fitzgerald</a></li>
+        <li><a href="#posizioni">Fixed grid</a></li>
+        <li><a href="#cartelle">Folder</a></li>
+        <li><a href="#cartelle">Folder without voice</a></li>
+        <li><a href="#simboli">Free images from the internet</a></li>
+        <li><a href="#accesso-guidato">Full screen</a></li>
+        <li><a href="#comunicare">Gestures</a></li>
+        <li><a href="#come-iniziare">Getting started</a></li>
+        <li><a href="#accesso-guidato">Guided Access</a></li>
+        <li><a href="#pulsanti-rapidi">Help (button)</a></li>
+        <li><a href="#tessere">Hiding a tile</a></li>
+        <li><a href="#aspetto">High contrast</a></li>
+        <li><a href="#tocco">Hold to select</a></li>
+        <li><a href="#modelli">Import</a></li>
+        <li><a href="#installare">Installing as an app</a></li>
+        <li><a href="#installare">Internet</a></li>
+        <li><a href="#accesso-guidato">Keep the screen on</a></li>
+        <li><a href="#accesso-guidato">Kiosk mode</a></li>
+        <li><a href="#posizioni">Locking positions</a></li>
+        <li><a href="#frase-grande">Low vision</a></li>
+        <li><a href="#spostare">Moving tiles</a></li>
+        <li><a href="#simboli">Mulberry, OpenMoji, Twemoji</a></li>
+        <li><a href="#altre-app">.obf / .obz</a></li>
+        <li><a href="#pulsanti-rapidi">Oops</a></li>
+        <li><a href="#altre-app">Open Board Format</a></li>
+        <li><a href="#pin">Open padlock</a></li>
+        <li><a href="#simboli">Openverse</a></li>
+        <li><a href="#schermo">Path</a></li>
+        <li><a href="#stampa">PDF</a></li>
+        <li><a href="#simboli">Photos and camera</a></li>
+        <li><a href="#pin">PIN and settings protection</a></li>
+        <li><a href="#previsione">Prediction</a></li>
+        <li><a href="#stampa">Printing the boards</a></li>
+        <li><a href="#stampa-guida">Printing the guide</a></li>
+        <li><a href="#pin-privacy">Privacy of habits</a></li>
+        <li><a href="#pin-privacy">Privacy PIN</a></li>
+        <li><a href="#backup">Profile name</a></li>
+        <li><a href="#profili">Profiles</a></li>
+        <li><a href="#pulsanti-rapidi">Quick phrases</a></li>
+        <li><a href="#schede-pronte">Ready-made boards</a></li>
+        <li><a href="#aspetto">Ready-made styles</a></li>
+        <li><a href="#schede-pronte">Recovery (boards)</a></li>
+        <li><a href="#pin">Recovery code</a></li>
+        <li><a href="#ripristino">Reset the app</a></li>
+        <li><a href="#backup">Restoring a backup</a></li>
+        <li><a href="#ripristino">Restoring the settings</a></li>
+        <li><a href="#simboli">Search symbol</a></li>
+        <li><a href="#profili">Several people on the same device</a></li>
+        <li><a href="#piu-tessere">Several tiles at once</a></li>
+        <li><a href="#frase">Speak (each word or sentence only)</a></li>
+        <li><a href="#modelli">Templates</a></li>
+        <li><a href="#misura">Tile size</a></li>
+        <li><a href="#tocco">Tremors</a></li>
+        <li><a href="#previsione">Usage habits</a></li>
+        <li><a href="#previsione">Usage history</a></li>
+        <li><a href="#novita">Version</a></li>
+        <li><a href="#voce">Voice</a></li>
+        <li><a href="#novita">What’s new</a></li>
+        <li><a href="#simboli">Wikimedia Commons</a></li>
+      </ul>
+      <p class="to-index"><a href="#indice">↑ Back to contents</a></p>
+    </section>
+
+    <p class="back-bottom"><a class="back" href="./">‹ Back to PicSpeak</a></p>
+  </main>
+</body>
+</html>
